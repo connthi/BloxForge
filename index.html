@@ -3,359 +3,214 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BLOXFORGE — The Master Guide to Building &amp; Monetizing Roblox Games with AI</title>
-<meta name="description" content="A complete, end-to-end operating manual for vibecoding Roblox games with Claude, shipping them, monetizing them, and turning the engine you build into a product you sell to other developers.">
-<link rel="stylesheet" href="assets/css/theme.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230b0d19'/><rect x='28' y='28' width='44' height='44' rx='8' fill='%2322d3ee'/></svg>">
+<title>BLOXFORGE — building a Roblox studio in public</title>
+<meta name="description" content="A year-long build log: shipping Roblox games with Claude, and packaging every system built along the way into products sold to other developers. Filmed from day zero, including the parts that break.">
+<link rel="stylesheet" href="assets/css/core.css">
+<link rel="stylesheet" href="assets/css/log.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
 </head>
-<body>
+<body data-assets="assets/">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="index.html">
-      <svg class="mark" viewBox="0 0 100 100" fill="none">
-        <rect width="100" height="100" rx="24" fill="url(#bg1)"/>
-        <rect x="26" y="26" width="48" height="48" rx="10" fill="url(#bg2)"/>
-        <defs>
-          <linearGradient id="bg1" x1="0" y1="0" x2="100" y2="100">
-            <stop stop-color="#1b1f3a"/><stop offset="1" stop-color="#0b0d19"/>
-          </linearGradient>
-          <linearGradient id="bg2" x1="26" y1="26" x2="74" y2="74">
-            <stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      BLOXFORGE
-    </a>
-    <div class="nav-links">
-      <a href="index.html" class="active">Home</a>
-      <a href="pages/01-strategy.html">Strategy</a>
-      <a href="pages/02-setup.html">Setup</a>
-      <a href="pages/03-vibecoding.html">Vibecoding</a>
-      <a href="pages/04-prompts.html">Prompts</a>
-      <a href="pages/05-games.html">Games</a>
-      <a href="pages/06-timeline.html">Timeline</a>
-      <a href="pages/07-monetization.html">Money</a>
-      <a href="pages/08-growth.html">Growth</a>
-      <a href="pages/09-backend.html">The Product</a>
-      <a href="pages/10-luau.html">Luau</a>
-      <a href="pages/11-costs.html">Costs</a>
-      <a href="pages/12-resources.html">Resources</a>
-    </div>
-  </div>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">◆ Operating Manual · v1.0 · Built August 2026</span>
-    <h1>Build Roblox games with AI.<br><span class="gradient-text">Then sell the machine that built them.</span></h1>
-    <p class="lede">
-      This is the entire playbook: the exact toolchain, the autonomous agent setup, the prompt library,
-      a 52-week timeline, the real economics of Robux, and the business model that turns one working game
-      into a product thousands of aspiring developers will pay for.
-    </p>
-    <div class="pillrow" style="margin-top:26px">
-      <span class="badge cyan">Claude Code + Studio MCP</span>
-      <span class="badge violet">Rapid prototype portfolio</span>
-      <span class="badge lime">Near-zero startup capital</span>
-      <span class="badge pink">Backend-as-a-Service exit</span>
-      <span class="badge amber">12 chapters</span>
-    </div>
-  </div>
+<header class="top">
+  <a class="brand" href="index.html">Bloxforge</a>
+  <nav>
+    <a href="index.html" aria-current="page">Log</a>
+    <a href="pages/02-setup.html">Chapters</a>
+    <a href="pages/04-prompts.html">Prompts</a>
+    <a href="pages/09-backend.html">The Kit</a>
+    <a href="pages/12-resources.html">Resources</a>
+  </nav>
 </header>
 
-<div class="wrap">
+<main id="main" class="wrap">
 
-<!-- ============ HERO ART ============ -->
-<figure class="art-frame" style="margin-top:10px">
-<svg viewBox="0 0 1200 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Bloxforge flywheel: prototypes become a hit game, which becomes proof, which becomes a product.">
-  <defs>
-    <linearGradient id="h1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0d1024"/><stop offset="1" stop-color="#07080f"/>
-    </linearGradient>
-    <linearGradient id="gcv" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/>
-    </linearGradient>
-    <linearGradient id="gvp" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#f472b6"/>
-    </linearGradient>
-    <linearGradient id="gpl" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#a3e635"/>
-    </linearGradient>
-    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="9" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div>
+      <span class="eyebrow lbl">Week 00 · started 9 August 2026</span>
+      <h1>Building a Roblox studio in public.</h1>
+      <p class="dek">
+        One year. Ship small games with Claude, let retention pick the winner, and sell every
+        system built along the way to the developers who quit in week one because the
+        infrastructure beat them.
+      </p>
+      <p class="dek" style="margin-top:16px">
+        Filmed from day zero — including the weeks where nothing works.
+      </p>
+      <a class="cta" href="#log">Read the log</a>
+    </div>
 
-  <rect width="1200" height="420" fill="url(#h1)"/>
-  <g opacity="0.13" stroke="#8b92b8" stroke-width="1">
-    <path d="M0 60H1200M0 120H1200M0 180H1200M0 240H1200M0 300H1200M0 360H1200"/>
-    <path d="M60 0V420M180 0V420M300 0V420M420 0V420M540 0V420M660 0V420M780 0V420M900 0V420M1020 0V420M1140 0V420"/>
-  </g>
+    <figure class="m m--slot"
+            data-fmt="video · 4 min"
+            data-who="connor"
+            data-need="Devlog 01 — screen capture of the first part appearing in Studio via the MCP bridge, plus a face-to-camera intro. This is the single highest-value asset on the site.">
+      <figcaption><span class="n">Hero</span> The film that makes this a build log rather than a blog.</figcaption>
+    </figure>
+  </section>
 
-  <!-- connecting arcs -->
-  <path d="M195 210 C 260 130, 320 130, 385 210" stroke="url(#gcv)" stroke-width="2.5" fill="none" stroke-dasharray="6 6" opacity="0.7"/>
-  <path d="M485 210 C 550 130, 610 130, 675 210" stroke="url(#gvp)" stroke-width="2.5" fill="none" stroke-dasharray="6 6" opacity="0.7"/>
-  <path d="M775 210 C 840 130, 900 130, 965 210" stroke="url(#gpl)" stroke-width="2.5" fill="none" stroke-dasharray="6 6" opacity="0.7"/>
-  <path d="M1065 250 C 1120 340, 700 400, 150 300" stroke="#a3e635" stroke-width="2" fill="none" stroke-dasharray="4 8" opacity="0.45"/>
-  <text x="600" y="392" fill="#a3e635" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle" opacity="0.8">profits fund the next round of prototypes</text>
+  <!-- ============ HONEST STATUS ============ -->
+  <section class="status" aria-label="Current status">
+    <div>
+      <span class="k lbl">Games shipped</span>
+      <span class="v pending">0</span>
+      <span class="note">Nothing published yet. Phase 0 is stack verification.</span>
+    </div>
+    <div>
+      <span class="k lbl">Revenue</span>
+      <span class="v pending">$0</span>
+      <span class="note">No place, no passes, no Creator Store listing.</span>
+    </div>
+    <div>
+      <span class="k lbl">Studio MCP bridge</span>
+      <span class="v pending">Unverified</span>
+      <span class="note">Nothing listening on <code>:3004</code> as of 9 Aug. Blocks everything downstream.</span>
+    </div>
+    <div>
+      <span class="k lbl">Products for sale</span>
+      <span class="v pending">0</span>
+      <span class="note">The kit exists as a spec, not as code.</span>
+    </div>
+  </section>
 
-  <!-- node 1 -->
-  <g filter="url(#glow)">
-    <rect x="90" y="160" width="105" height="105" rx="24" fill="#0f1428" stroke="#22d3ee" stroke-width="2"/>
-  </g>
-  <g transform="translate(120,190)">
-    <rect x="0" y="14" width="14" height="30" rx="3" fill="#22d3ee" opacity="0.55"/>
-    <rect x="16" y="6" width="14" height="38" rx="3" fill="#22d3ee" opacity="0.8"/>
-    <rect x="32" y="0" width="14" height="44" rx="3" fill="#22d3ee"/>
-  </g>
-  <text x="142" y="300" fill="#e9ecfb" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Prototype</text>
-  <text x="142" y="322" fill="#8b92b8" font-family="Inter, sans-serif" font-size="12.5" text-anchor="middle">3–5 small bets, fast</text>
-
-  <!-- node 2 -->
-  <g filter="url(#glow)">
-    <rect x="382" y="160" width="105" height="105" rx="24" fill="#141029" stroke="#a78bfa" stroke-width="2"/>
-  </g>
-  <g transform="translate(408,186)" stroke="#a78bfa" stroke-width="3" fill="none" stroke-linecap="round">
-    <path d="M6 26 L18 38 L46 8"/>
-    <circle cx="26" cy="24" r="25" opacity="0.28"/>
-  </g>
-  <text x="434" y="300" fill="#e9ecfb" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Find the hit</text>
-  <text x="434" y="322" fill="#8b92b8" font-family="Inter, sans-serif" font-size="12.5" text-anchor="middle">retention decides, not you</text>
-
-  <!-- node 3 -->
-  <g filter="url(#glow)">
-    <rect x="672" y="160" width="105" height="105" rx="24" fill="#22102a" stroke="#f472b6" stroke-width="2"/>
-  </g>
-  <g transform="translate(700,188)">
-    <path d="M24 0 L48 14 L48 34 L24 48 L0 34 L0 14 Z" fill="none" stroke="#f472b6" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="24" cy="24" r="7" fill="#f472b6"/>
-  </g>
-  <text x="724" y="300" fill="#e9ecfb" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Scale it</text>
-  <text x="724" y="322" fill="#8b92b8" font-family="Inter, sans-serif" font-size="12.5" text-anchor="middle">updates + creators + ads</text>
-
-  <!-- node 4 -->
-  <g filter="url(#glow)">
-    <rect x="962" y="160" width="105" height="105" rx="24" fill="#141f10" stroke="#a3e635" stroke-width="2"/>
-  </g>
-  <g transform="translate(990,188)">
-    <rect x="0" y="8" width="48" height="34" rx="6" fill="none" stroke="#a3e635" stroke-width="3"/>
-    <path d="M14 8 V2 a10 10 0 0 1 20 0 V8" fill="none" stroke="#a3e635" stroke-width="3"/>
-    <circle cx="24" cy="25" r="4" fill="#a3e635"/>
-  </g>
-  <text x="1014" y="300" fill="#e9ecfb" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Sell the engine</text>
-  <text x="1014" y="322" fill="#8b92b8" font-family="Inter, sans-serif" font-size="12.5" text-anchor="middle">kits · backend · prompts</text>
-
-  <text x="600" y="52" fill="#c3c8e6" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700" text-anchor="middle">THE FLYWHEEL</text>
-  <text x="600" y="76" fill="#646b91" font-family="JetBrains Mono, monospace" font-size="11.5" letter-spacing="2" text-anchor="middle">EVERY STEP MAKES THE NEXT ONE CHEAPER</text>
-</svg>
-<figcaption>The whole business on one screen. Chapters 5–9 are each one of these boxes.</figcaption>
-</figure>
-
-<!-- ============ STATS ============ -->
-<div class="grid g4" style="margin:44px 0 10px">
-  <div class="card stat accent-cyan">
-    <span class="n gradient-text">$0.0038</span>
-    <span class="l">USD per earned Robux at standard DevEx — the number that governs everything</span>
+  <!-- ============ THE LOG ============ -->
+  <div class="shead">
+    <h2 id="log">The log</h2>
+    <span class="lbl">Newest first · every entry carries its evidence</span>
   </div>
-  <div class="card stat accent-lime">
-    <span class="n" style="color:var(--lime)">100%</span>
-    <span class="l">of net proceeds you keep selling models on the Creator Store (vs 70% in-experience)</span>
+
+  <div class="log">
+
+    <article class="entry" id="e-2026-08-09-redesign">
+      <div class="when">09 Aug<br>2026</div>
+      <div class="body">
+        <div class="tags">
+          <span class="tag tag--ok">Shipped</span>
+          <span class="tag">Site</span>
+        </div>
+        <h3><a href="#e-2026-08-09-redesign">Rebuilt the guide around evidence instead of cards</a></h3>
+        <p>
+          Audited the old site: thirteen pages, ~33,000 words, <strong>zero screenshots and zero
+          video</strong>. It described enabling a toggle in Studio and never showed the toggle. That's
+          why it read as machine-written — not the typography, the missing proof.
+        </p>
+        <p>
+          New structure: this log is the spine and carries only footage I shot myself. The twelve
+          chapters become a reference system with real wayfinding. Third-party video is allowed
+          there as sourcing, never here as evidence.
+        </p>
+        <div class="proof">
+          <a href="pages/02-setup.html">Chapter 02, rebuilt →</a>
+          <span class="missing">devlog clip — not filmed</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="entry" id="e-2026-08-09-stack">
+      <div class="when">09 Aug<br>2026</div>
+      <div class="body">
+        <div class="tags">
+          <span class="tag tag--fail">Blocked</span>
+          <span class="tag">Toolchain</span>
+        </div>
+        <h3><a href="#e-2026-08-09-stack">Studio isn't installed, and the setup instructions were wrong anyway</a></h3>
+        <p>
+          Tried to verify the toolchain and failed before step one: <strong>Roblox Studio isn't
+          installed on this machine at all.</strong> No red test cube was inserted, because there was
+          nothing to insert it into.
+        </p>
+        <p>
+          The more useful failure is the second one. The old guide said to enable the bridge under
+          <em>Studio Settings → Beta Features → MCP Server</em> and connect over SSE on
+          <code>localhost:3004</code>. Roblox's own documentation says otherwise: it's under
+          <strong>Assistant → … → Manage MCP Servers</strong>, it isn't flagged as a beta feature,
+          and it speaks <strong>stdio — not a TCP port</strong>. So my first check, "is anything
+          listening on 3004", was testing something that was never going to be true. It proved
+          nothing, and I reported it as evidence.
+        </p>
+        <p>
+          Both mistakes are the same mistake: writing down a procedure nobody had run. Every
+          instruction in the chapters now carries a verification date and a source, or it's marked
+          unverified.
+        </p>
+
+        <figure class="m m--cast">
+          <div class="m-inner">
+            <div class="bar">bash — stack verification, 9 Aug 2026</div>
+<pre>$ <u>ls -d /Applications/RobloxStudio.app</u>
+<i>RobloxStudio.app NOT in /Applications</i>
+
+<b># the path Roblox's docs specify for the macOS MCP client</b>
+$ <u>ls /Applications/RobloxStudio.app/Contents/MacOS/StudioMCP</u>
+<i>not found — Studio not installed</i>
+
+$ <u>which rojo</u>
+<i>rojo not found</i>
+</pre>
+          </div>
+          <figcaption><span class="n">Cast 01</span> Real output. Three failures, no cube, and one retracted claim.</figcaption>
+        </figure>
+
+        <div class="proof">
+          <a href="pages/02-setup.html#bridge">The corrected procedure →</a>
+          <span class="missing">Studio screenshots — needs capture</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="entry" id="e-2026-08-09-plan">
+      <div class="when">09 Aug<br>2026</div>
+      <div class="body">
+        <div class="tags">
+          <span class="tag tag--open">Open</span>
+          <span class="tag">Strategy</span>
+        </div>
+        <h3><a href="#e-2026-08-09-plan">Two different "first games" are written down, and only one can be first</a></h3>
+        <p>
+          The plan says collector simulator, then says a tycoon is the recommended first prototype.
+          Those are different builds with different systems. Undecided, and flagged here rather than
+          quietly resolved in a spec file nobody reads.
+        </p>
+        <div class="proof">
+          <span class="missing">decision — not made</span>
+        </div>
+      </div>
+    </article>
+
   </div>
-  <div class="card stat accent-violet">
-    <span class="n" style="color:var(--violet)">~$20</span>
-    <span class="l">per month, realistically, to run this entire operation before any ad spend</span>
+
+  <!-- ============ CHAPTERS ============ -->
+  <div class="shead">
+    <h2>The reference</h2>
+    <a class="more" href="pages/12-resources.html">All sources →</a>
   </div>
-  <div class="card stat accent-pink">
-    <span class="n" style="color:var(--pink)">D1 / D7</span>
-    <span class="l">return rate is what the 2026 algorithm actually ranks on — not concurrents</span>
-  </div>
-</div>
-<p class="tiny muted center" style="margin-bottom:50px">Every figure in this guide is sourced and dated. Rates change — verify against the official links in <a href="pages/12-resources.html">Resources</a> before you make decisions on them.</p>
 
-<!-- ============ THE THESIS ============ -->
-<section id="thesis">
-<div class="divider-label">The thesis</div>
-<div class="grid g2">
-  <div class="card accent-cyan">
-    <h3 class="mt0">Why this works</h3>
-    <p>Thousands of people want to make a Roblox game. Almost none of them can get past the first week, because the boring infrastructure — saving player data, a working economy, leaderboards, trading, anti-exploit, monetization plumbing — is genuinely hard and has nothing to do with the fun part.</p>
-    <p>You are going to build that infrastructure once, prove it with a live game that makes real money, and then sell it. <strong>You are not competing with them. You are selling them shovels.</strong></p>
-  </div>
-  <div class="card accent-violet">
-    <h3 class="mt0">Why now</h3>
-    <p>As of February 2026, Roblox Studio ships with a built-in MCP server. That means Claude can read your game tree, write Luau, run playtests and fix its own bugs from inside Studio — no Rust toolchain, no copy-pasting.</p>
-    <p>The cost of producing a competent Roblox game collapsed this year. The number of people who <em>know</em> that is still small. That gap is the opportunity, and it closes.</p>
-  </div>
-</div>
-</section>
+  <nav class="chapters" aria-label="Chapters">
+    <a href="pages/01-strategy.html"><span class="no">01</span><span class="t">Strategy<span>The business model and the kill criteria</span></span></a>
+    <a href="pages/02-setup.html"><span class="no">02</span><span class="t">Stack &amp; Setup<span>Rebuilt · verification dated</span></span></a>
+    <a href="pages/03-vibecoding.html"><span class="no">03</span><span class="t">Vibecoding<span>Running the agent so it builds what you meant</span></span></a>
+    <a href="pages/04-prompts.html"><span class="no">04</span><span class="t">Prompt library<span>Thirty-plus, copy-paste</span></span></a>
+    <a href="pages/05-games.html"><span class="no">05</span><span class="t">Game concepts<span>Scored on effort vs ceiling</span></span></a>
+    <a href="pages/06-timeline.html"><span class="no">06</span><span class="t">52-week timeline<span>With go/no-go gates</span></span></a>
+    <a href="pages/07-monetization.html"><span class="no">07</span><span class="t">Money<span>Robux, DevEx, and the full 26.6% chain</span></span></a>
+    <a href="pages/08-growth.html"><span class="no">08</span><span class="t">Discovery &amp; growth<span>The bounce-rate trap</span></span></a>
+    <a href="pages/09-backend.html"><span class="no">09</span><span class="t">The product business<span>Turning the codebase into four things to sell</span></span></a>
+    <a href="pages/10-luau.html"><span class="no">10</span><span class="t">Luau for reviewers<span>Catching the agent when it lies</span></span></a>
+    <a href="pages/11-costs.html"><span class="no">11</span><span class="t">Costs<span>Every line item, three tiers</span></span></a>
+    <a href="pages/12-resources.html"><span class="no">12</span><span class="t">Resources<span>Links and a verified video library</span></span></a>
+  </nav>
 
-<!-- ============ THE RULES ============ -->
-<section id="rules">
-<div class="divider-label">Five rules this guide is built on</div>
-<div class="grid g2">
-  <div class="card">
-    <span class="badge cyan">Rule 01</span>
-    <h4 class="mt0">Ship many small things, not one big thing</h4>
-    <p class="tiny">You cannot pick the hit. Nobody can. Build 3–5 cheap prototypes, launch them, and let retention data tell you which one deserves the year. Betting twelve months on an untested concept is the single most common way this fails.</p>
-  </div>
-  <div class="card">
-    <span class="badge violet">Rule 02</span>
-    <h4 class="mt0">Build every system as if you're going to sell it</h4>
-    <p class="tiny">Because you are. Modular, documented, configurable, no hardcoded values. This costs maybe 15% more time during the build and is the entire difference between "a game" and "a product line."</p>
-  </div>
-  <div class="card">
-    <span class="badge lime">Rule 03</span>
-    <h4 class="mt0">The agent proposes, you dispose</h4>
-    <p class="tiny">Claude writes the code. You own the spec, the review gate, and the definition of done. An unsupervised agent with no acceptance criteria will confidently build something adjacent to what you wanted.</p>
-  </div>
-  <div class="card">
-    <span class="badge pink">Rule 04</span>
-    <h4 class="mt0">Retention before promotion</h4>
-    <p class="tiny">Never spend a dollar on ads for a game players leave in 60 seconds. Paid traffic into a leaky game converts a small loss into a large one. Fix the first three minutes first.</p>
-  </div>
-  <div class="card">
-    <span class="badge amber">Rule 05</span>
-    <h4 class="mt0">Document the journey from day one</h4>
-    <p class="tiny">Your editor films everything, starting week one. The build log <em>is</em> the marketing for the product you'll sell in month eight. You cannot go back and film the beginning later.</p>
-  </div>
-  <div class="card accent-lime">
-    <h4 class="mt0">The honest version</h4>
-    <p class="tiny">Most Roblox games make almost nothing. That's not pessimism, it's the base rate, and this guide is built to survive it: cheap prototypes, a second revenue stream that doesn't depend on a hit, and a hard kill-criteria at every checkpoint. Plan for the median outcome and let the tail surprise you.</p>
-  </div>
-</div>
-</section>
-
-<!-- ============ CHAPTERS ============ -->
-<section id="chapters">
-<div class="divider-label">The twelve chapters</div>
-
-<div class="grid g2">
-
-  <a class="card accent-cyan" href="pages/01-strategy.html">
-    <span class="arrow">↗</span>
-    <span class="badge cyan">01</span>
-    <h3 class="mt0">The Strategy</h3>
-    <p class="tiny">The full business model, the three revenue lines, the honest math on what "retire early" actually requires, and the decision gates that tell you when to double down or kill it.</p>
-  </a>
-
-  <a class="card accent-violet" href="pages/02-setup.html">
-    <span class="arrow">↗</span>
-    <span class="badge violet">02</span>
-    <h3 class="mt0">The Stack &amp; Setup</h3>
-    <p class="tiny">Claude Code, Roblox Studio's built-in MCP server, Rojo, Luau LSP, git. Exact install commands, config files, and the day-one project skeleton — assuming you've never opened Studio.</p>
-  </a>
-
-  <a class="card accent-lime" href="pages/03-vibecoding.html">
-    <span class="arrow">↗</span>
-    <span class="badge lime">03</span>
-    <h3 class="mt0">The Vibecoding Playbook</h3>
-    <p class="tiny">How to run Claude so it builds what you meant: CLAUDE.md, subagents, plan mode, hooks, the session-report system, and the review gates that stop it drifting for six hours.</p>
-  </a>
-
-  <a class="card accent-pink" href="pages/04-prompts.html">
-    <span class="arrow">↗</span>
-    <span class="badge pink">04</span>
-    <h3 class="mt0">The Prompt Library</h3>
-    <p class="tiny">Thirty-plus copy-paste prompts covering every system you'll need — data persistence, economy, rebirth, trading, anti-exploit, UI, monetization — plus the meta-prompts for planning and review.</p>
-  </a>
-
-  <a class="card accent-amber" href="pages/05-games.html">
-    <span class="arrow">↗</span>
-    <span class="badge amber">05</span>
-    <h3 class="mt0">Game Concepts</h3>
-    <p class="tiny">Which genres actually earn, why, and eight fully-specced concepts scored on build effort vs revenue ceiling — including the portfolio approach for finding your hit.</p>
-  </a>
-
-  <a class="card accent-cyan" href="pages/06-timeline.html">
-    <span class="arrow">↗</span>
-    <span class="badge cyan">06</span>
-    <h3 class="mt0">The 52-Week Timeline</h3>
-    <p class="tiny">Week by week, for a year. What you build, what your designer and editor do in parallel, what "done" means, and the go/no-go gate at the end of every phase.</p>
-  </a>
-
-  <a class="card accent-lime" href="pages/07-monetization.html">
-    <span class="arrow">↗</span>
-    <span class="badge lime">07</span>
-    <h3 class="mt0">Money &amp; Robux Economics</h3>
-    <p class="tiny">Game passes vs developer products, the pricing bands that convert, the 30% cut, DevEx maths, Creator Rewards, and the payout table that shows what a given player count is actually worth.</p>
-  </a>
-
-  <a class="card accent-violet" href="pages/08-growth.html">
-    <span class="arrow">↗</span>
-    <span class="badge violet">08</span>
-    <h3 class="mt0">Discovery &amp; Growth</h3>
-    <p class="tiny">What the 2026 algorithm rewards, the bounce-rate trap, icon and thumbnail CTR, the TikTok seeding play that beats paid ads on cost per player, and how to run your first campaign.</p>
-  </a>
-
-  <a class="card accent-pink" href="pages/09-backend.html">
-    <span class="arrow">↗</span>
-    <span class="badge pink">09</span>
-    <h3 class="mt0">The Product Business</h3>
-    <p class="tiny">Turning your codebase into four sellable products, where to sell each one, exact pricing, the launch sequence, and how the Creator Store's 100% net proceeds changes the calculus.</p>
-  </a>
-
-  <a class="card accent-amber" href="pages/10-luau.html">
-    <span class="arrow">↗</span>
-    <span class="badge amber">10</span>
-    <h3 class="mt0">Luau for Reviewers</h3>
-    <p class="tiny">You don't need to write it, you need to catch it lying. The 90-minute primer that lets you read Claude's output and spot the five failure modes that will otherwise cost you weeks.</p>
-  </a>
-
-  <a class="card accent-cyan" href="pages/11-costs.html">
-    <span class="arrow">↗</span>
-    <span class="badge cyan">11</span>
-    <h3 class="mt0">Costs &amp; Budget</h3>
-    <p class="tiny">Every line item, three budget tiers from $20/mo to $500/mo, when to spend and when not to, and the break-even table for ad spend.</p>
-  </a>
-
-  <a class="card accent-violet" href="pages/12-resources.html">
-    <span class="arrow">↗</span>
-    <span class="badge violet">12</span>
-    <h3 class="mt0">Resource Library</h3>
-    <p class="tiny">Every link in one place — official docs, tutorials, libraries, marketplaces, communities, tools — organised by when you'll need them.</p>
-  </a>
-
-</div>
-</section>
-
-<!-- ============ HOW TO USE ============ -->
-<section id="howto">
-<div class="divider-label">How to use this</div>
-
-<div class="card" style="padding:28px">
-<h3 class="mt0">If you have one hour</h3>
-<p>Read <a href="pages/01-strategy.html">Strategy</a> end to end, then skim the <a href="pages/06-timeline.html">Timeline</a>'s Phase 0 and Phase 1. That's enough to decide whether you're in.</p>
-
-<h3>If you're starting today</h3>
-<ol>
-  <li>Work through <a href="pages/02-setup.html">Setup</a> in order. Budget 2–3 hours. Don't skip the git step.</li>
-  <li>Read <a href="pages/03-vibecoding.html">Vibecoding</a> before you write a single prompt. This is the chapter that determines whether the next year is productive or maddening.</li>
-  <li>Pick a concept from <a href="pages/05-games.html">Game Concepts</a> using the scoring table, not your gut.</li>
-  <li>Open <a href="pages/06-timeline.html">Timeline</a> at Week 1 and start.</li>
-</ol>
-
-<h3>If you're mid-build and stuck</h3>
-<p><a href="pages/04-prompts.html">Prompts</a> for "how do I get Claude to build X", <a href="pages/10-luau.html">Luau</a> for "is this code garbage", <a href="pages/08-growth.html">Growth</a> for "why does nobody play this".</p>
-</div>
-
-<div class="callout note" style="margin-top:24px">
-  <span class="ctitle">A note on this document</span>
-  <p>This site is a git repo. That's deliberate — the plan will change as you learn things, and a repo lets you version it, let Claude update it alongside the code, and eventually publish parts of it as a product in its own right. See <code>DEPLOY.md</code> in the repo root for putting it online in about four minutes.</p>
-</div>
-</section>
-
-</div>
+</main>
 
 <footer class="foot">
-  <div class="foot-inner">
-    <span>BLOXFORGE — Master Guide</span>
-    <span>·</span>
-    <span>Compiled August 2026</span>
-    <span style="margin-left:auto"><a href="pages/12-resources.html">All sources &amp; links →</a></span>
+  <div class="wrap">
+    <span>BLOXFORGE — built in public by Connor</span>
+    <span>Week 00</span>
+    <span style="margin-left:auto"><a href="https://github.com/connthi/BloxForge">Source on GitHub</a></span>
   </div>
 </footer>
 
+<script src="assets/js/media.js"></script>
 </body>
 </html>

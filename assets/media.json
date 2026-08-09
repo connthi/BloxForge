@@ -1,0 +1,91 @@
+{
+  "_comment": [
+    "Third-party video references. Reference chapters + ch.12 only —",
+    "never the Build Log, which carries Connor's own footage exclusively.",
+    "Metadata is auto-populated from YouTube's oEmbed endpoint by",
+    "scripts/check-media.py, which also re-verifies that each video is",
+    "still live and still embeddable. Do not hand-edit title/channel/thumb.",
+    "We embed via the official player (creator gets the view) and never",
+    "download or re-host a clip."
+  ],
+  "_verified": "2026-08-09",
+  "videos": {
+    "mcp-mac": {
+      "id": "6BoGa8yfKT0",
+      "title": "How to Connect Claude to Roblox Studio on a Mac",
+      "channel": "ScriptedOcean",
+      "channel_url": "https://www.youtube.com/@ScriptedOcean",
+      "thumb": "https://i.ytimg.com/vi/6BoGa8yfKT0/hqdefault.jpg",
+      "published": "2026-03-08",
+      "verified": "2026-08-09",
+      "chapters": ["02"],
+      "why": "Closest match to Connor's setup — macOS, built-in MCP, no plugins."
+    },
+    "mcp-official": {
+      "id": "a5Djoa_gUJs",
+      "title": "How to Connect Claude & Codex to Roblox MCP Server (Official Built In Setup)",
+      "channel": "MrWonderHow",
+      "channel_url": "https://www.youtube.com/@mrwonderhow24",
+      "thumb": "https://i.ytimg.com/vi/a5Djoa_gUJs/hqdefault.jpg",
+      "published": "2026-04-19",
+      "verified": "2026-08-09",
+      "chapters": ["02", "12"],
+      "why": "Covers Claude Code specifically rather than Claude Desktop."
+    },
+    "mcp-setup-2026": {
+      "id": "4Vmb5wvF31Q",
+      "title": "Connect Claude to Roblox Studio (MCP Server Setup Guide 2026)",
+      "channel": "PurpleCircuit",
+      "channel_url": "https://www.youtube.com/@PurpleCircuit",
+      "thumb": "https://i.ytimg.com/vi/4Vmb5wvF31Q/hqdefault.jpg",
+      "published": "2026-05-18",
+      "verified": "2026-08-09",
+      "chapters": ["02", "12"],
+      "why": "Second opinion on the same procedure."
+    },
+    "mcp-windows-fix": {
+      "id": "p3SW3TzoWdc",
+      "title": "How to Connect Claude to Roblox Studio MCP on Windows (Fix Server Disconnected Error)",
+      "channel": "MrWonderHow",
+      "channel_url": "https://www.youtube.com/@mrwonderhow24",
+      "thumb": "https://i.ytimg.com/vi/p3SW3TzoWdc/hqdefault.jpg",
+      "published": "2026-06-29",
+      "verified": "2026-08-09",
+      "chapters": ["02", "12"],
+      "why": "The 'Server Disconnected' failure, which is the most common one."
+    },
+    "mcp-gui-demo": {
+      "id": "gF75DxFkfJo",
+      "title": "Roblox Studio + Claude MCP Setup Tutorial Auto Generate In Game GUI system",
+      "channel": "MrWonderHow",
+      "channel_url": "https://www.youtube.com/@mrwonderhow24",
+      "thumb": "https://i.ytimg.com/vi/gF75DxFkfJo/hqdefault.jpg",
+      "published": "2026-04-11",
+      "verified": "2026-08-09",
+      "chapters": ["03", "12"],
+      "why": "Shows the agent actually generating UI — useful expectation-setting."
+    },
+    "mcp-pet-rpg": {
+      "id": "rMcsenUyOKY",
+      "title": "I Built a Roblox Pet RPG with Claude Opus 4 MCP + Roblox Studio MCP (Full Tutorial)",
+      "channel": "MrWonderHow",
+      "channel_url": "https://www.youtube.com/@mrwonderhow24",
+      "thumb": "https://i.ytimg.com/vi/rMcsenUyOKY/hqdefault.jpg",
+      "published": "2026-05-30",
+      "verified": "2026-08-09",
+      "chapters": ["05", "12"],
+      "why": "A full collector-adjacent build end to end. Closest public analogue to the plan."
+    },
+    "mcp-integration": {
+      "id": "LiNFEpWB21A",
+      "title": "How to use Claude in Roblox Studio MCP Server Integration",
+      "channel": "veryvoguestar",
+      "channel_url": "https://www.youtube.com/@veryvogue_star",
+      "thumb": "https://i.ytimg.com/vi/LiNFEpWB21A/hqdefault.jpg",
+      "published": null,
+      "verified": "2026-08-09",
+      "chapters": ["12"],
+      "why": "Background. Lower priority than the four above."
+    }
+  }
+}
