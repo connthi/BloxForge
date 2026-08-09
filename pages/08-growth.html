@@ -104,32 +104,32 @@
 <p>Bounce rate is measured in two windows — under 60 seconds and 61–180 seconds — and a high rate in either is treated as a strong negative signal. Practically, most of the players who ever see your game will decide inside a minute.</p>
 
 <figure>
-<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of the first 60 seconds of play">
-<defs><linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1226"/><stop offset="1" stop-color="#080a14"/></linearGradient>
-<linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fb7185"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs>
+<svg class="fig" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of the first 60 seconds of play">
+<defs><linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--surface)"/><stop offset="1" stop-color="var(--surface)"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--fail)"/><stop offset=".5" stop-color="var(--warn)"/><stop offset="1" stop-color="var(--ok)"/></linearGradient></defs>
 <rect width="900" height="300" rx="16" fill="url(#fb)"/>
 <rect x="60" y="130" width="790" height="10" rx="5" fill="url(#fl)"/>
 
-<g font-family="JetBrains Mono, monospace" font-size="10.5" fill="#646b91" text-anchor="middle">
+<g font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)" text-anchor="middle">
 <text x="60" y="166">0s</text><text x="192" y="166">5s</text><text x="390" y="166">20s</text><text x="588" y="166">40s</text><text x="850" y="166">60s</text>
 </g>
-<g stroke="#07080f" stroke-width="3">
+<g stroke="var(--surface)" stroke-width="3">
 <line x1="192" y1="126" x2="192" y2="144"/><line x1="390" y1="126" x2="390" y2="144"/><line x1="588" y1="126" x2="588" y2="144"/>
 </g>
 
-<g font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">
-<text x="126" y="106" fill="#fb7185">SPAWN</text>
-<text x="291" y="106" fill="#fbbf24">FIRST REWARD</text>
+<g font-family="var(--sans)" font-size="12.5" font-weight="600" text-anchor="middle">
+<text x="126" y="106" fill="var(--fail)">SPAWN</text>
+<text x="291" y="106" fill="var(--warn)">FIRST REWARD</text>
 <text x="489" y="106" fill="#d6cd52">GOAL VISIBLE</text>
-<text x="719" y="106" fill="#a3e635">FIRST UNLOCK</text>
+<text x="719" y="106" fill="var(--ok)">FIRST UNLOCK</text>
 </g>
-<g font-family="Inter, sans-serif" font-size="10.5" fill="#8b92b8" text-anchor="middle">
+<g font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)" text-anchor="middle">
 <text x="126" y="196">no menus,</text><text x="126" y="211">no cutscene</text>
 <text x="291" y="196">something good</text><text x="291" y="211">before they read</text>
 <text x="489" y="196">they can see</text><text x="489" y="211">what's next</text>
 <text x="719" y="196">they've made</text><text x="719" y="211">real progress</text>
 </g>
-<text x="450" y="262" fill="#c3c8e6" font-family="Space Grotesk, sans-serif" font-size="13" text-anchor="middle">Zero purchase prompts anywhere in this window.</text>
+<text x="450" y="262" fill="var(--ink-2)" font-family="var(--sans)" font-size="13" text-anchor="middle">Zero purchase prompts anywhere in this window.</text>
 </svg>
 <figcaption>Design this minute explicitly. It affects your ranking more than any other 60 seconds of your game.</figcaption>
 </figure>

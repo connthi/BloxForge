@@ -65,38 +65,41 @@
 <h2>1 · The value chain — where 100 Robux goes</h2>
 
 <figure>
-<svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow of value from player spend to developer payout">
-<defs>
-<linearGradient id="mb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1226"/><stop offset="1" stop-color="#080a14"/></linearGradient>
-</defs>
-<rect width="900" height="340" rx="16" fill="url(#mb)"/>
+<svg class="fig" viewBox="0 0 880 372" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="One customer dollar compared across two routes. In-experience: 30 cents platform cut, 43.4 cents lost in DevEx conversion, 26.6 cents reaches you. Creator Store: 100 cents reaches you, roughly 3.8 times more.">
 
-<!-- bar 1 -->
-<text x="50" y="52" fill="#8b92b8" font-family="JetBrains Mono, monospace" font-size="11">PLAYER SPENDS</text>
-<rect x="50" y="62" width="800" height="42" rx="8" fill="#22d3ee" opacity="0.85"/>
-<text x="450" y="89" fill="#06121a" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" text-anchor="middle">100 ROBUX</text>
+  <text class="t-lbl" x="60" y="34">One customer dollar, two destinations</text>
 
-<path d="M450 108 V 128" stroke="#3a4166" stroke-width="2"/>
-<polygon points="450,134 444,122 456,122" fill="#3a4166"/>
+  <!-- ROUTE A ------------------------------------------------------ -->
+  <text class="t-mono" x="60" y="76" font-size="12">IN-EXPERIENCE &#8212; a player buys a game pass</text>
 
-<!-- bar 2 -->
-<text x="50" y="158" fill="#8b92b8" font-family="JetBrains Mono, monospace" font-size="11">ROBLOX TAKES 30%</text>
-<rect x="50" y="168" width="240" height="42" rx="8" fill="#fb7185" opacity="0.55"/>
-<text x="170" y="195" fill="#2a0d13" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">30 — platform</text>
-<rect x="298" y="168" width="552" height="42" rx="8" fill="#a3e635" opacity="0.85"/>
-<text x="574" y="195" fill="#12200a" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" text-anchor="middle">70 EARNED ROBUX — yours</text>
+  <rect class="f-mute"   x="60"  y="92" width="228" height="54" rx="3"/>
+  <rect class="f-mute-2" x="288" y="92" width="330" height="54"/>
+  <rect class="f-accent" x="618" y="92" width="202" height="54" rx="3"/>
 
-<path d="M574 214 V 234" stroke="#3a4166" stroke-width="2"/>
-<polygon points="574,240 568,228 580,228" fill="#3a4166"/>
+  <text class="t-num" x="174" y="125" font-size="17" text-anchor="middle">30&#162;</text>
+  <text class="t-num" x="453" y="125" font-size="17" text-anchor="middle">43.4&#162;</text>
+  <text class="t-hi"  x="719" y="125" font-size="17" text-anchor="middle">26.6&#162;</text>
 
-<!-- bar 3 -->
-<text x="50" y="264" fill="#8b92b8" font-family="JetBrains Mono, monospace" font-size="11">DEVEX CONVERSION @ $0.0038</text>
-<rect x="298" y="274" width="552" height="42" rx="8" fill="#a78bfa" opacity="0.85"/>
-<text x="574" y="301" fill="#160c2a" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" text-anchor="middle">$0.266 IN YOUR POCKET</text>
+  <text class="t-note" x="174" y="166" text-anchor="middle">Roblox platform cut</text>
+  <text class="t-note" x="453" y="166" text-anchor="middle">lost converting Robux to cash</text>
+  <text class="t-note" x="719" y="166" text-anchor="middle">reaches you</text>
 
-<text x="170" y="301" fill="#646b91" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">≈ 26.6% of spend</text>
+  <!-- ROUTE B ------------------------------------------------------ -->
+  <text class="t-mono" x="60" y="232" font-size="12">CREATOR STORE &#8212; a developer buys your kit</text>
+
+  <rect class="f-accent" x="60" y="248" width="760" height="54" rx="3"/>
+  <text class="t-hi" x="440" y="281" font-size="17" text-anchor="middle">100&#162; &#8212; paid in USD, no conversion</text>
+
+  <!-- the comparison ----------------------------------------------- -->
+  <path class="st-dash" d="M719 178 V 214"/>
+  <path class="st-dash" d="M440 306 V 330"/>
+  <text class="t-num" x="60" y="336" font-size="15">3.8&#215;</text>
+  <text class="t-note" x="98" y="336">more of every customer dollar, for the same work</text>
+
+  <text class="t-note" x="60" y="362">100 R$ spent &#8594; 30 R$ platform &#8594; 70 R$ earned &#215; $0.0038 = $0.266. At the verified 18+ rate ($0.0054) it is $0.378 &#8212; still under 40&#162;.</text>
 </svg>
-<figcaption>Roughly a quarter of what a player spends reaches you as cash. Plan around this, not around gross Robux.</figcaption>
+<figcaption>Roughly a quarter of what a player spends reaches you as cash; nearly all of what a developer spends does. This gap is the reason the kit exists.</figcaption>
 </figure>
 
 <div class="note note--fail">

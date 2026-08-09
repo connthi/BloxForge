@@ -17,6 +17,7 @@
   --ink-3:     #74808C;
 
   --accent:      #1B4FD8;
+  --accent-2:    #0E7C86;
   --accent-ink:  #FFFFFF;
   --ok:          #1E7F55;
   --warn:        #9A6206;
@@ -35,6 +36,7 @@
     --ink-3:     #7F8B97;
 
     --accent:      #7BA2FF;
+    --accent-2:    #57C4CE;
     --accent-ink:  #0B0F13;
     --ok:          #63C398;
     --warn:        #E0A458;
@@ -44,12 +46,12 @@
 :root[data-theme='dark'] {
   --bg:#101418; --surface:#171C22; --surface-2:#1F262E; --line:#2A333C; --line-2:#3B4650;
   --ink:#E7ECF1; --ink-2:#AFBAC5; --ink-3:#7F8B97;
-  --accent:#7BA2FF; --accent-ink:#0B0F13; --ok:#63C398; --warn:#E0A458; --fail:#E4705C;
+  --accent:#7BA2FF; --accent-2:#57C4CE; --accent-ink:#0B0F13; --ok:#63C398; --warn:#E0A458; --fail:#E4705C;
 }
 :root[data-theme='light'] {
   --bg:#FFFFFF; --surface:#F7F9FA; --surface-2:#EDF1F4; --line:#DFE5EA; --line-2:#C6CFD6;
   --ink:#10151A; --ink-2:#46505B; --ink-3:#74808C;
-  --accent:#1B4FD8; --accent-ink:#FFFFFF; --ok:#1E7F55; --warn:#9A6206; --fail:#B4342A;
+  --accent:#1B4FD8; --accent-2:#0E7C86; --accent-ink:#FFFFFF; --ok:#1E7F55; --warn:#9A6206; --fail:#B4342A;
 }
 
 /* ---------- masthead ---------- */
@@ -538,3 +540,32 @@ a.panel:hover .arrow { color: var(--accent); }
   text-align: right;
 }
 .prompt .head .tag + .copy { margin-left: var(--sp-3); }
+
+/* =====================================================================
+   FIGURES
+   Diagrams are styled through the same tokens as the page, so they
+   follow the reader's theme instead of baking in one palette. Text is
+   set in CSS rather than SVG presentation attributes, which is what
+   makes the theming possible.
+   ===================================================================== */
+.fig { display: block; width: 100%; height: auto; }
+.fig text { font-family: var(--sans); fill: var(--ink-2); }
+.fig .t-lbl {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.09em;
+  text-transform: uppercase; fill: var(--ink-3);
+}
+.fig .t-num { font-weight: 700; fill: var(--ink); font-variant-numeric: tabular-nums; }
+.fig .t-hi  { font-weight: 700; fill: var(--accent-ink); }
+.fig .t-mono { font-family: var(--mono); fill: var(--ink-3); }
+.fig .t-note { font-size: 12px; fill: var(--ink-3); }
+
+.fig .s-line   { stroke: var(--line-2); fill: none; }
+.fig .s-arrow  { fill: var(--line-2); }
+.fig .f-surface{ fill: var(--surface); stroke: var(--line); }
+.fig .f-accent { fill: var(--accent); }
+.fig .f-alt    { fill: var(--accent-2); }
+.fig .f-mute   { fill: var(--line-2); }
+.fig .f-mute-2 { fill: var(--line); }
+.fig .f-ok     { fill: var(--ok); }
+.fig .st-accent{ stroke: var(--accent); fill: none; }
+.fig .st-dash  { stroke: var(--line-2); fill: none; stroke-dasharray: 5 5; }
