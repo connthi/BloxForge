@@ -1,0 +1,322 @@
+/* =====================================================================
+   BLOXFORGE — core
+   Shared foundation for both surfaces:
+     · log.css   — the Build Log spine (index, entries)
+     · docs.css  — the Workbench reference chapters
+   Everything here is token-driven. Surfaces supply the token VALUES;
+   this file never hardcodes a colour.
+   ===================================================================== */
+
+/* ---------- Fonts: self-hosted, no CDN, no external request ----------
+   Archivo variable carries both axes (wght 100–900, wdth 62–125%), so
+   condensed display and regular body come from a single 88 KB file.
+   Licences in assets/fonts/OFL.txt.
+   --------------------------------------------------------------------- */
+@font-face {
+  font-family: 'Archivo';
+  src: url('../fonts/archivo-var-latin.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrainsmono-var-latin.woff2') format('woff2-variations');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* type scale — 1.25 minor third, fluid at the display end */
+  --t-xs:  0.75rem;
+  --t-sm:  0.8125rem;
+  --t-ui:  0.875rem;
+  --t-base: 1rem;
+  --t-lg:  1.125rem;
+  --t-xl:  clamp(1.25rem, 1.6vw, 1.4rem);
+  --t-2xl: clamp(1.5rem, 2.4vw, 1.85rem);
+  --t-3xl: clamp(1.9rem, 3.6vw, 2.6rem);
+  --t-4xl: clamp(2.3rem, 6vw, 3.9rem);
+
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 72px;
+
+  --measure: 68ch;
+  --radius: 3px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, video, svg { max-width: 100%; height: auto; display: block; }
+
+h1, h2, h3, h4 {
+  font-family: var(--sans);
+  line-height: 1.12;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0 0 1em; max-width: var(--measure); }
+
+a { color: var(--accent); }
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.875em;
+  background: var(--surface-2);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius);
+}
+
+/* uppercase micro-label — used sparingly and only where it encodes
+   a real category (status, date, format). Not applied as texture. */
+.lbl {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* =====================================================================
+   MEDIA COMPONENTS
+   The whole point of the redesign. Five variants, one visual grammar:
+     .m--shot   a screenshot            (captured by Connor or by Claude)
+     .m--cast   a terminal capture      (real stdout, rendered as SVG)
+     .m--fig    an original diagram
+     .m--clip   Connor's own footage
+     .m--embed  a third-party YouTube reference (docs surface only)
+   A slot with no asset yet renders as a visible, labelled gap so the
+   site reports its own missing evidence instead of looking thin.
+   ===================================================================== */
+
+.m {
+  margin: var(--sp-6) 0;
+  max-width: 100%;
+}
+.m > img,
+.m > video,
+.m > svg,
+.m > .m-inner {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.m figcaption {
+  margin-top: var(--sp-3);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+  color: var(--ink-3);
+  max-width: var(--measure);
+  display: flex;
+  gap: var(--sp-3);
+  align-items: baseline;
+}
+.m figcaption .n {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--accent);
+  flex: 0 0 auto;
+  font-weight: 600;
+}
+
+/* full-bleed variant for hero evidence */
+.m--wide { max-width: none; }
+
+/* --- empty slot: the visible gap --- */
+.m--slot .m-inner {
+  display: grid;
+  place-items: center;
+  gap: var(--sp-2);
+  min-height: 190px;
+  padding: var(--sp-5);
+  border-style: dashed;
+  border-color: var(--line-2);
+  background: var(--surface);
+  text-align: center;
+}
+.m--slot .need {
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  color: var(--ink-2);
+  max-width: 46ch;
+  line-height: 1.55;
+}
+.m--slot .fmt {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--warn);
+  border: 1px solid var(--warn);
+  padding: 3px 8px;
+  border-radius: var(--radius);
+}
+.m--slot .who {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+
+/* --- terminal cast --- */
+.m--cast .m-inner { padding: 0; overflow: hidden; }
+.m--cast .bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+}
+.m--cast pre {
+  margin: 0;
+  padding: var(--sp-4);
+  overflow-x: auto;
+  font-family: var(--mono);
+  font-size: var(--t-sm);
+  line-height: 1.65;
+  color: var(--ink-2);
+  background: none;
+}
+.m--cast pre b { color: var(--ok); font-weight: 500; }
+.m--cast pre i { color: var(--ink-3); font-style: normal; }
+.m--cast pre u { color: var(--accent); text-decoration: none; }
+
+/* --- YouTube facade: no iframe until clicked ---
+   Keeps 12 chapters of references at zero load cost, sends no request
+   to Google until the reader opts in, and never re-hosts the video. */
+.m--embed .m-inner { padding: 0; overflow: hidden; }
+.yt {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.yt img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; }
+.yt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.45));
+  transition: background 0.18s;
+}
+.yt .play {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  transition: transform 0.18s;
+}
+.yt .play::before {
+  content: '';
+  border-left: 15px solid var(--accent-ink);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  margin-left: 4px;
+}
+.yt:hover .play { transform: translate(-50%, -50%) scale(1.08); }
+.yt:hover::after { background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.3)); }
+.yt .dur {
+  position: absolute;
+  right: 8px; bottom: 8px;
+  z-index: 1;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+.yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* thumbnail unavailable — still a usable, titled play target */
+.yt--nothumb { background: var(--surface-2); }
+.yt--nothumb::after { background: none; }
+.yt .yt-title {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1;
+  padding: var(--sp-3) var(--sp-4);
+  font-size: var(--t-sm);
+  line-height: 1.4;
+  color: var(--ink-2);
+  text-align: left;
+}
+
+/* attribution — always present under a third-party embed */
+.credit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-3);
+  align-items: baseline;
+  margin-top: var(--sp-3);
+  font-size: var(--t-sm);
+  color: var(--ink-3);
+}
+.credit .src { color: var(--ink-2); }
+.credit .ver {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* skip link */
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus {
+  left: var(--sp-4);
+  top: var(--sp-4);
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: var(--sp-2) var(--sp-4);
+  border-radius: var(--radius);
+}
