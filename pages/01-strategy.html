@@ -4,62 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>01 · The Strategy — BLOXFORGE</title>
-<link rel="stylesheet" href="../assets/css/theme.css">
+<meta name="description" content="Before any code: what you are actually building, how the money arrives, what has to be true for this to work, and the points at which you should be willing to walk away.">
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
 </head>
-<body>
+<body data-assets="../assets/">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">
-      <svg class="mark" viewBox="0 0 100 100" fill="none">
-        <rect width="100" height="100" rx="24" fill="#12162c"/>
-        <rect x="26" y="26" width="48" height="48" rx="10" fill="url(#m)"/>
-        <defs><linearGradient id="m" x1="26" y1="26" x2="74" y2="74"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
-      </svg>
-      BLOXFORGE
-    </a>
-    <div class="nav-links">
-      <a href="../index.html">Home</a>
-      <a href="01-strategy.html" class="active">Strategy</a>
-      <a href="02-setup.html">Setup</a>
-      <a href="03-vibecoding.html">Vibecoding</a>
-      <a href="04-prompts.html">Prompts</a>
-      <a href="05-games.html">Games</a>
-      <a href="06-timeline.html">Timeline</a>
-      <a href="07-monetization.html">Money</a>
-      <a href="08-growth.html">Growth</a>
-      <a href="09-backend.html">The Product</a>
-      <a href="10-luau.html">Luau</a>
-      <a href="11-costs.html">Costs</a>
-      <a href="12-resources.html">Resources</a>
-    </div>
-  </div>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">◆ Chapter 01</span>
-    <h1>The <span class="gradient-text">Strategy</span></h1>
-    <p class="lede">Before any code: what you are actually building, how the money arrives, what has to be true for this to work, and the points at which you should be willing to walk away.</p>
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">← Build log</a>
+  <div class="right">
+    <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
   </div>
 </header>
 
-<div class="narrow page">
+<div class="shell">
 
-<div class="toc">
-  <div class="toc-title">In this chapter</div>
-  <ol>
-    <li><a href="#model">The business model</a></li>
-    <li><a href="#lines">Three revenue lines</a></li>
-    <li><a href="#why">Why sell to developers</a></li>
-    <li><a href="#math">The honest math</a></li>
-    <li><a href="#matrix">Risk / reward map</a></li>
-    <li><a href="#gates">Decision gates</a></li>
-    <li><a href="#team">Who does what</a></li>
-    <li><a href="#fail">How this fails</a></li>
-    <li><a href="#first">Your first 72 hours</a></li>
-  </ol>
-</div>
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html" aria-current="page"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 01</div>
+    <h1>The Strategy</h1>
+    <p class="standfirst">Before any code: what you are actually building, how the money arrives, what has to be true for this to work, and the points at which you should be willing to walk away.</p>
 
 <!-- ============================================= -->
 <section id="model">
@@ -67,8 +59,8 @@
 
 <p>You use Claude to build Roblox games far faster and cheaper than a normal solo developer can. You launch several small ones to find out which idea has legs, using real player-retention data rather than opinion. The winner gets your attention for the rest of the year and earns money directly through Robux. Meanwhile — and this is the part most people miss — <strong>the reusable systems you built along the way become a second, separate business</strong>: starter kits, a hosted backend, templates and a prompt playbook sold to the enormous population of people who want to make a Roblox game and have no idea how to start.</p>
 
-<div class="callout">
-  <span class="ctitle">The core insight</span>
+<div class="note">
+  <span class="lbl">The core insight</span>
   <p>A Roblox game is a lottery ticket with a fat tail. A tool sold to Roblox developers is a boring, predictable business. Doing both at once means the boring business pays the bills while you keep buying lottery tickets — and every ticket you buy makes the boring business more credible.</p>
 </div>
 
@@ -123,25 +115,25 @@
 <h2>2 · The three revenue lines, ranked by how soon they pay</h2>
 
 <div class="grid g3">
-  <div class="card accent-cyan">
-    <span class="badge cyan">Fastest</span>
+  <div class="panel">
+    <span class="badge">Fastest</span>
     <h4 class="mt0">Line C — Services</h4>
     <p class="tiny">Paid commissions: building a system or a small game for someone who has an idea and no team. Cash within weeks. Doesn't scale and eats your time, so it is a <em>bridge</em>, not a destination. Use it if you need early cash flow or early case studies. Kill it the moment Line B works.</p>
   </div>
-  <div class="card accent-pink">
-    <span class="badge pink">Steady</span>
+  <div class="panel">
+    <span class="badge">Steady</span>
     <h4 class="mt0">Line B — Products</h4>
     <p class="tiny">Starter kits, templates, the backend framework, the prompt playbook, a paid community. Priced in USD, sold on marketplaces you don't control and channels you do. Slow to start, compounds hard, and — critically — <strong>doesn't require your game to be a hit</strong>. Only requires it to exist and be credible.</p>
   </div>
-  <div class="card accent-lime">
-    <span class="badge lime">Uncapped</span>
+  <div class="panel">
+    <span class="badge">Uncapped</span>
     <h4 class="mt0">Line A — Games</h4>
     <p class="tiny">Robux from game passes and developer products, plus Creator Rewards. This is the line with the eight-figure tail and the 95% chance of near-zero. Treat every individual game as a cheap ticket, never as the plan.</p>
   </div>
 </div>
 
-<div class="callout warn">
-  <span class="ctitle">Sequencing matters</span>
+<div class="note note--warn">
+  <span class="lbl">Sequencing matters</span>
   <p>Do not try to launch Line B before you have a live game with real numbers. The single thing that makes a developer buy your kit is evidence that it works in production. "I built this" is worth nothing; "this is running in a game with 400k visits and it has never lost a save" is worth $30 a copy.</p>
 </div>
 </section>
@@ -153,19 +145,19 @@
 <p>The instinct is that the game is the business and the tools are a side thing. It's the other way round, for four reasons.</p>
 
 <div class="grid g2">
-<div class="card">
+<div class="panel">
 <h4 class="mt0">You keep 100% on the Creator Store</h4>
 <p class="tiny">Roblox takes 30% of everything sold inside an experience, and then DevEx converts what's left at $0.0038 per Robux — meaning roughly 26.6% of what a player spends reaches you. Models sold on the Creator Store pay <strong>100% of net proceeds, in USD</strong>. The same effort earns dramatically more when the customer is a developer.</p>
 </div>
-<div class="card">
+<div class="panel">
 <h4 class="mt0">Developers pay in real money</h4>
 <p class="tiny">A 12-year-old spending 99 Robux is worth about 26 cents to you. A developer buying a $29 kit is worth $29. You need roughly 110 impulse purchases to equal one kit sale.</p>
 </div>
-<div class="card">
+<div class="panel">
 <h4 class="mt0">The market is proven and starving</h4>
 <p class="tiny">Marketplaces exist purely for this: the official Creator Store, plus DevOutlet (0% fee), ClearlyDev (10%), BuiltByBit and others. The RoDevs Discord alone has over 150,000 developers. These people already buy assets. You're not creating demand, you're serving it.</p>
 </div>
-<div class="card">
+<div class="panel">
 <h4 class="mt0">It's defensible in a way a game isn't</h4>
 <p class="tiny">Any hit game gets cloned within a fortnight. A trusted tool brand with documentation, support and a track record does not get cloned by a teenager with a weekend. Reputation is the moat.</p>
 </div>
@@ -181,7 +173,7 @@
 <h3>What a game actually pays</h3>
 <p>Work backwards from the DevEx rate. A player spends 100 Robux. Roblox keeps 30%, leaving you 70 earned Robux. At $0.0038 that's <strong>$0.266</strong>. So:</p>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Daily active players</th><th>Spend per player per day</th><th>Your gross / month</th><th>Reality check</th></tr></thead>
 <tbody>
@@ -195,15 +187,15 @@
 
 <p class="tiny muted">Rough model: DAU × daily Robux spend × 0.7 × $0.0038 × 30. Excludes Creator Rewards, which add a variable amount on top based on engagement. Excludes the higher $0.0054 rate that applies to spend from age-verified US players 18+, which skews upward for games with older audiences.</p>
 
-<div class="callout danger">
-  <span class="ctitle">Read that table again</span>
+<div class="note note--fail">
+  <span class="lbl">Read that table again</span>
   <p>Retirement-level income from Line A alone requires a genuine hit — the kind that maybe one in several thousand games achieves. If your plan requires that outcome, your plan is a lottery ticket. This is precisely why Line B exists.</p>
 </div>
 
 <h3>What the product line pays</h3>
 <p>Now the same exercise for developer tools, which is a much more forgiving distribution:</p>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Product</th><th>Price</th><th>Sales / month</th><th>Monthly</th></tr></thead>
 <tbody>
@@ -218,8 +210,8 @@
 
 <p>Those unit volumes are unremarkable — 40 copies of a $29 kit in a market of 150,000+ developers is not an aggressive assumption. It is, however, entirely dependent on distribution, which is what Chapter 8 and Chapter 9 are for. <strong>The realistic path to your stated goal runs through Line B, funded and legitimised by Line A.</strong></p>
 
-<div class="callout note">
-  <span class="ctitle">Setting expectations honestly</span>
+<div class="note">
+  <span class="lbl">Setting expectations honestly</span>
   <p>A realistic good outcome for year one is: two or three shipped games, one of them earning somewhere between $200 and $2,000 a month, plus a product line doing $500–$3,000 a month by month twelve and growing. That's not retirement. It <em>is</em> a real asset with compounding distribution, which is the thing that eventually becomes retirement. Anyone promising you more than that in twelve months is selling something.</p>
 </div>
 </section>
@@ -303,7 +295,7 @@
 <section id="team">
 <h2>7 · Who does what</h2>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Person</th><th>Owns</th><th>Starts</th><th>Weekly load</th></tr></thead>
 <tbody>
@@ -314,8 +306,8 @@
 </table>
 </div>
 
-<div class="callout win">
-  <span class="ctitle">Your editor's existing audience is a real asset — use it early</span>
+<div class="note">
+  <span class="lbl">Your editor's existing audience is a real asset — use it early</span>
   <p>Even a modest Roblox-native following solves the hardest problem in this entire plan: the cold start. Roblox's algorithm strongly favours games that already have players, so the first few hundred come from somewhere or they don't come at all. Plan the first devlog for <em>week one</em>, long before there's a game — "we're trying to build a Roblox game with AI in a year" is a better hook than the finished game will be, and it builds the audience that later buys the kit.</p>
 </div>
 
@@ -328,27 +320,27 @@
 <h2>8 · The five ways this fails</h2>
 
 <div class="grid g2">
-<div class="card accent-pink">
+<div class="panel">
 <h4 class="mt0">1. You fall in love with one game</h4>
 <p class="tiny">Symptom: month five, still polishing the first prototype, no second launch. Cure: the gates above, written down in advance, checked on a date rather than on a feeling.</p>
 </div>
-<div class="card accent-pink">
+<div class="panel">
 <h4 class="mt0">2. The agent builds a beautiful mess</h4>
 <p class="tiny">Symptom: it works, but nothing is reusable, nothing is documented, and Line B is impossible because the code can't be sold. Cure: Chapter 3's architecture rules enforced from commit one, not retrofitted.</p>
 </div>
-<div class="card accent-pink">
+<div class="panel">
 <h4 class="mt0">3. You never launch</h4>
 <p class="tiny">Symptom: endless polish, "just one more system." Cure: hard ship dates in the timeline, and accepting that a rough live game teaches you more in a week than a perfect unreleased one teaches in a quarter.</p>
 </div>
-<div class="card accent-pink">
+<div class="panel">
 <h4 class="mt0">4. You spend on ads too early</h4>
 <p class="tiny">Symptom: $300 gone, a spike of visits, nobody stayed. Cure: Gate 3. Retention first, always.</p>
 </div>
-<div class="card accent-pink">
+<div class="panel">
 <h4 class="mt0">5. You build the product nobody asked for</h4>
 <p class="tiny">Symptom: six weeks building a hosted backend before asking a single developer whether they'd pay for it. Cure: sell the cheap kit first, listen to what buyers complain about, then build the expensive thing.</p>
 </div>
-<div class="card accent-lime">
+<div class="panel">
 <h4 class="mt0">The meta-cure</h4>
 <p class="tiny">Every one of these is a failure to get feedback from reality quickly enough. When in doubt, pick the option that produces a real signal from a real player or a real buyer soonest — even if it's uglier.</p>
 </div>
@@ -372,8 +364,8 @@
 <p class="tiny">Designer starts icon exploration. Editor films the setup you just did and cuts devlog #1. Create the Roblox group and the git repo. Book a fixed weekly checkpoint — same day, same time, every week for a year.</p></li>
 </ol>
 
-<div class="callout">
-  <span class="ctitle">Next</span>
+<div class="note">
+  <span class="lbl">Next</span>
   <p>Chapter 2 is a straight install guide. Follow it in order and don't skip the git section — it's the thing that makes an autonomous agent safe to run.</p>
 </div>
 </section>
@@ -382,13 +374,22 @@
   <a href="../index.html"><span class="dir">← Back</span><span class="t">Home</span></a>
   <a class="next" href="02-setup.html"><span class="dir">Next →</span><span class="t">02 · The Stack &amp; Setup</span></a>
 </div>
+  </main>
 
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#model">The business model</a>
+    <a href="#lines">Three revenue lines</a>
+    <a href="#why">Why sell to developers</a>
+    <a href="#math">The honest math</a>
+    <a href="#matrix">Risk / reward map</a>
+    <a href="#gates">Decision gates</a>
+    <a href="#team">Who does what</a>
+    <a href="#fail">How this fails</a>
+    <a href="#first">Your first 72 hours</a>
+  </aside>
 </div>
 
-<footer class="foot"><div class="foot-inner">
-  <span>BLOXFORGE — Master Guide</span><span>·</span><span>Chapter 01</span>
-  <span style="margin-left:auto"><a href="12-resources.html">Sources →</a></span>
-</div></footer>
-
+<script src="../assets/js/media.js"></script>
 </body>
 </html>

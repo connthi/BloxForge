@@ -4,59 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>08 · Discovery &amp; Growth — BLOXFORGE</title>
-<link rel="stylesheet" href="../assets/css/theme.css">
+<meta name="description" content="What the 2026 algorithm actually rewards, how to survive the cold start, why short-form video beats paid ads on cost per player, and how to run your first campaign without wasting ">
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
 </head>
-<body>
+<body data-assets="../assets/">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">
-      <svg class="mark" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="24" fill="#12162c"/><rect x="26" y="26" width="48" height="48" rx="10" fill="url(#m)"/><defs><linearGradient id="m" x1="26" y1="26" x2="74" y2="74"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
-      BLOXFORGE
-    </a>
-    <div class="nav-links">
-      <a href="../index.html">Home</a>
-      <a href="01-strategy.html">Strategy</a>
-      <a href="02-setup.html">Setup</a>
-      <a href="03-vibecoding.html">Vibecoding</a>
-      <a href="04-prompts.html">Prompts</a>
-      <a href="05-games.html">Games</a>
-      <a href="06-timeline.html">Timeline</a>
-      <a href="07-monetization.html">Money</a>
-      <a href="08-growth.html" class="active">Growth</a>
-      <a href="09-backend.html">The Product</a>
-      <a href="10-luau.html">Luau</a>
-      <a href="11-costs.html">Costs</a>
-      <a href="12-resources.html">Resources</a>
-    </div>
-  </div>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">◆ Chapter 08</span>
-    <h1>Discovery &amp; <span class="gradient-text">Growth</span></h1>
-    <p class="lede">What the 2026 algorithm actually rewards, how to survive the cold start, why short-form video beats paid ads on cost per player, and how to run your first campaign without wasting the money.</p>
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">← Build log</a>
+  <div class="right">
+    <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
   </div>
 </header>
 
-<div class="narrow page">
+<div class="shell">
 
-<div class="toc">
-  <div class="toc-title">In this chapter</div>
-  <ol>
-    <li><a href="#algo">What the algorithm rewards</a></li>
-    <li><a href="#metrics">The five metrics</a></li>
-    <li><a href="#bounce">The 60-second problem</a></li>
-    <li><a href="#icon">Icon &amp; title CTR</a></li>
-    <li><a href="#cold">The cold start</a></li>
-    <li><a href="#tiktok">Short-form video</a></li>
-    <li><a href="#ads">Paid ads</a></li>
-    <li><a href="#updates">Update cadence</a></li>
-    <li><a href="#community">Community</a></li>
-    <li><a href="#dash">Your morning dashboard</a></li>
-  </ol>
-</div>
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html" aria-current="page"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 08</div>
+    <h1>Discovery &amp; Growth</h1>
+    <p class="standfirst">What the 2026 algorithm actually rewards, how to survive the cold start, why short-form video beats paid ads on cost per player, and how to run your first campaign without wasting the money.</p>
 
 <!-- ============ -->
 <section id="algo">
@@ -64,12 +59,12 @@
 
 <p>Roblox surfaces games through several channels — the Recommended For You home feed, search, and category sorts — each with somewhat different ranking logic. The important shift this year is <em>what</em> those systems weight.</p>
 
-<div class="callout danger">
-  <span class="ctitle">It is not concurrents</span>
+<div class="note note--fail">
+  <span class="lbl">It is not concurrents</span>
   <p>The single most common mistake is optimising for CCU. Current reporting on the 2026 algorithm indicates the primary weight has moved toward <strong>session return rate</strong> — players coming back within 24–48 hours for a second, often shorter session. Roblox's own June 2026 discovery update described the goal as better surfacing games that retain players over time. A game with 200 concurrents whose players return daily will out-rank a game with 2,000 who never come back.</p>
 </div>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Signal</th><th>How it's measured</th><th>What to do about it</th></tr></thead>
 <tbody>
@@ -83,8 +78,8 @@
 </table>
 </div>
 
-<div class="callout win">
-  <span class="ctitle">The strategic read</span>
+<div class="note">
+  <span class="lbl">The strategic read</span>
   <p>The playtime cap at 60 minutes per user per day plus heavy weight on return rate means the algorithm prefers <strong>a game people play for 25 minutes every day</strong> over one they play for four hours once. That's excellent news: designing for daily return is cheaper and more achievable than designing for marathon sessions, and it's exactly what a simulator with daily rewards and offline earnings does naturally.</p>
 </div>
 </section>
@@ -94,11 +89,11 @@
 <h2>2 · The five metrics that matter</h2>
 
 <div class="grid g2">
-<div class="card accent-red" style="border-color:rgba(251,113,133,.3)"><h4 class="mt0">1 · 60-second bounce rate</h4><p class="tiny">The percentage leaving in under a minute. The most damaging signal you can produce. Everything else is secondary until this is under control.</p></div>
-<div class="card accent-amber"><h4 class="mt0">2 · D1 return rate</h4><p class="tiny">Of players who tried it today, how many come back tomorrow? The clearest signal of whether the concept has legs. This is your kill-or-continue number at every gate.</p></div>
-<div class="card accent-cyan"><h4 class="mt0">3 · Median session length</h4><p class="tiny">Median, not mean — a handful of marathon players will lie to you through the average.</p></div>
-<div class="card accent-violet"><h4 class="mt0">4 · Icon click-through rate</h4><p class="tiny">Of people shown your game, how many click? Determines whether the algorithm's impressions turn into anything. Roughly 1–2% is workable, 3%+ is good, 5%+ exceptional.</p></div>
-<div class="card accent-lime"><h4 class="mt0">5 · Revenue per DAU</h4><p class="tiny">Last, deliberately. It's only meaningful once the first four are healthy, and optimising it early actively damages them.</p></div>
+<div class="panel" style="border-color:rgba(251,113,133,.3)"><h4 class="mt0">1 · 60-second bounce rate</h4><p class="tiny">The percentage leaving in under a minute. The most damaging signal you can produce. Everything else is secondary until this is under control.</p></div>
+<div class="panel"><h4 class="mt0">2 · D1 return rate</h4><p class="tiny">Of players who tried it today, how many come back tomorrow? The clearest signal of whether the concept has legs. This is your kill-or-continue number at every gate.</p></div>
+<div class="panel"><h4 class="mt0">3 · Median session length</h4><p class="tiny">Median, not mean — a handful of marathon players will lie to you through the average.</p></div>
+<div class="panel"><h4 class="mt0">4 · Icon click-through rate</h4><p class="tiny">Of people shown your game, how many click? Determines whether the algorithm's impressions turn into anything. Roughly 1–2% is workable, 3%+ is good, 5%+ exceptional.</p></div>
+<div class="panel"><h4 class="mt0">5 · Revenue per DAU</h4><p class="tiny">Last, deliberately. It's only meaningful once the first four are healthy, and optimising it early actively damages them.</p></div>
 </div>
 </section>
 
@@ -161,7 +156,7 @@
 <p>Your icon determines whether impressions become players. It is the highest-leverage single asset in the whole project and it costs a day of your designer's time.</p>
 
 <div class="grid g2">
-<div class="card accent-lime"><h4 class="mt0">Icon</h4><ul class="tiny mb0">
+<div class="panel"><h4 class="mt0">Icon</h4><ul class="tiny mb0">
 <li>One subject, huge, centred</li>
 <li>High contrast — it sits on a dark UI on a small screen</li>
 <li>A face or character beats a landscape, consistently</li>
@@ -169,7 +164,7 @@
 <li>Colour palette distinct from the games it'll appear beside</li>
 <li>Make three, test, replace the loser. This is an ongoing job, not a one-off.</li>
 </ul></div>
-<div class="card accent-cyan"><h4 class="mt0">Title &amp; description</h4><ul class="tiny mb0">
+<div class="panel"><h4 class="mt0">Title &amp; description</h4><ul class="tiny mb0">
 <li>Lead with the searchable noun</li>
 <li>Short enough to survive mobile truncation</li>
 <li>Description's first line does the work — it's what shows in previews</li>
@@ -179,8 +174,8 @@
 </ul></div>
 </div>
 
-<div class="callout">
-  <span class="ctitle">How to test properly</span>
+<div class="note">
+  <span class="lbl">How to test properly</span>
   <p>Change one thing at a time and give it long enough to gather real data. Icon swaps show up in click-through within a day or two. Keep a log of every icon and its CTR — by month six you'll have a genuine understanding of what your audience clicks, which is worth more than any general advice including this.</p>
 </div>
 </section>
@@ -204,8 +199,8 @@
 <p class="tiny">Every video ends with a code. It converts viewers to players, gives them a good first experience, and makes the video's impact measurable.</p></li>
 </ol>
 
-<div class="callout warn">
-  <span class="ctitle">Don't buy traffic to fix a cold start</span>
+<div class="note note--warn">
+  <span class="lbl">Don't buy traffic to fix a cold start</span>
   <p>Paid ads into a game with no retention burn money and teach you nothing. Get organic players first, read the retention, fix the first minute, and only then consider paying for reach. Gate 3 in <a href="01-strategy.html#gates">Chapter 1</a> exists precisely to stop you doing this.</p>
 </div>
 </section>
@@ -217,8 +212,8 @@
 <p>TikTok, YouTube Shorts and Instagram Reels are reported to be the single biggest source of new Roblox players in 2026, and the cost comparison is not close.</p>
 
 <div class="grid g2">
-<div class="card accent-lime"><h4 class="mt0">Creator seeding</h4><p class="tiny">Reported cost per acquired player: roughly <strong>$0.05–$0.18</strong>. A clip from a well-matched creator can produce 50,000–500,000 views within 48 hours.</p></div>
-<div class="card accent-amber"><h4 class="mt0">Paid Roblox ads</h4><p class="tiny">Reported cost per acquired player: roughly <strong>$0.80–$2.50</strong>. Reliable and controllable, but an order of magnitude more expensive.</p></div>
+<div class="panel"><h4 class="mt0">Creator seeding</h4><p class="tiny">Reported cost per acquired player: roughly <strong>$0.05–$0.18</strong>. A clip from a well-matched creator can produce 50,000–500,000 views within 48 hours.</p></div>
+<div class="panel"><h4 class="mt0">Paid Roblox ads</h4><p class="tiny">Reported cost per acquired player: roughly <strong>$0.80–$2.50</strong>. Reliable and controllable, but an order of magnitude more expensive.</p></div>
 </div>
 
 <h3>How to actually do it</h3>
@@ -232,8 +227,8 @@
 <li><strong>Every clip ends with the game name and a code.</strong></li>
 </ul>
 
-<div class="callout win">
-  <span class="ctitle">This is your editor's real job</span>
+<div class="note">
+  <span class="lbl">This is your editor's real job</span>
   <p>Not the polished 10-minute devlog — that builds the Line B audience and it matters, but it isn't what fills servers. The vertical clips are the growth engine. Structure their week around volume of shorts, with devlogs as the weekly anchor.</p>
 </div>
 </section>
@@ -242,12 +237,12 @@
 <section id="ads">
 <h2>7 · Paid ads — when and how</h2>
 
-<div class="callout danger">
-  <span class="ctitle">Entry requirements</span>
+<div class="note note--fail">
+  <span class="lbl">Entry requirements</span>
   <p>Do not spend a dollar until: 60-second bounce is under control, D1 return is meaningful, and your icon is clicking at roughly 3%+. Paid traffic multiplies whatever your funnel already does — including losing people.</p>
 </div>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Lever</th><th>Typical range</th><th>Notes</th></tr></thead>
 <tbody>
@@ -279,7 +274,7 @@
 
 <p>Recency is a ranking factor, and updates are also the main reason lapsed players return. This is the cheapest ongoing growth lever you have, and the one most people abandon by month three.</p>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Cadence</th><th>What ships</th><th>Effort</th></tr></thead>
 <tbody>
@@ -312,7 +307,7 @@
 
 <p>Five numbers, every morning, five minutes. Keep a running log — trends tell you far more than any single day.</p>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Number</th><th>If it drops</th></tr></thead>
 <tbody>
@@ -325,8 +320,8 @@
 </table>
 </div>
 
-<div class="callout note">
-  <span class="ctitle">Look at the trend, not the day</span>
+<div class="note">
+  <span class="lbl">Look at the trend, not the day</span>
   <p>Daily numbers are noisy — weekends, school holidays and a single creator's video all swing them. Compare rolling seven-day averages. Reacting to a single bad day is how you end up thrashing your game with changes that make it worse.</p>
 </div>
 
@@ -336,13 +331,23 @@
 </div>
 
 </section>
+  </main>
 
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#algo">What the algorithm rewards</a>
+    <a href="#metrics">The five metrics</a>
+    <a href="#bounce">The 60-second problem</a>
+    <a href="#icon">Icon &amp; title CTR</a>
+    <a href="#cold">The cold start</a>
+    <a href="#tiktok">Short-form video</a>
+    <a href="#ads">Paid ads</a>
+    <a href="#updates">Update cadence</a>
+    <a href="#community">Community</a>
+    <a href="#dash">Your morning dashboard</a>
+  </aside>
 </div>
 
-<footer class="foot"><div class="foot-inner">
-  <span>BLOXFORGE — Master Guide</span><span>·</span><span>Chapter 08</span>
-  <span style="margin-left:auto"><a href="12-resources.html">Sources →</a></span>
-</div></footer>
-
+<script src="../assets/js/media.js"></script>
 </body>
 </html>

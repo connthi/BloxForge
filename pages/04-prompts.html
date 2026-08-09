@@ -4,67 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>04 · The Prompt Library — BLOXFORGE</title>
-<link rel="stylesheet" href="../assets/css/theme.css">
+<meta name="description" content="Copy-paste prompts for every system you'll build this year, written to the standards in Chapter 3. Fill in the bracketed parts. These are also, eventually, a product in their own r">
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
 </head>
-<body>
+<body data-assets="../assets/">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">
-      <svg class="mark" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="24" fill="#12162c"/><rect x="26" y="26" width="48" height="48" rx="10" fill="url(#m)"/><defs><linearGradient id="m" x1="26" y1="26" x2="74" y2="74"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
-      BLOXFORGE
-    </a>
-    <div class="nav-links">
-      <a href="../index.html">Home</a>
-      <a href="01-strategy.html">Strategy</a>
-      <a href="02-setup.html">Setup</a>
-      <a href="03-vibecoding.html">Vibecoding</a>
-      <a href="04-prompts.html" class="active">Prompts</a>
-      <a href="05-games.html">Games</a>
-      <a href="06-timeline.html">Timeline</a>
-      <a href="07-monetization.html">Money</a>
-      <a href="08-growth.html">Growth</a>
-      <a href="09-backend.html">The Product</a>
-      <a href="10-luau.html">Luau</a>
-      <a href="11-costs.html">Costs</a>
-      <a href="12-resources.html">Resources</a>
-    </div>
-  </div>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">◆ Chapter 04 · 38 prompts</span>
-    <h1>The <span class="gradient-text">Prompt</span> Library</h1>
-    <p class="lede">Copy-paste prompts for every system you'll build this year, written to the standards in Chapter 3. Fill in the bracketed parts. These are also, eventually, a product in their own right.</p>
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">← Build log</a>
+  <div class="right">
+    <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
   </div>
 </header>
 
-<div class="narrow page">
+<div class="shell">
 
-<div class="callout">
-  <span class="ctitle">How to use these</span>
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html" aria-current="page"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 04 · 38 prompts</div>
+    <h1>The Prompt Library</h1>
+    <p class="standfirst">Copy-paste prompts for every system you'll build this year, written to the standards in Chapter 3. Fill in the bracketed parts. These are also, eventually, a product in their own right.</p>
+
+<div class="note">
+  <span class="lbl">How to use these</span>
   <p>Every prompt assumes your <code>CLAUDE.md</code> from Chapter 3 is in place — that's what carries the strict-mode, config-only, server-authoritative rules, so the prompts don't have to repeat them. Run anything substantial through <code>/feature</code> rather than pasting it raw, so it gets planned and reviewed. And always read the plan before approving.</p>
 </div>
 
-<div class="toc">
-  <div class="toc-title">Sections</div>
-  <ol>
-    <li><a href="#meta">Meta &amp; workflow</a></li>
-    <li><a href="#found">Foundation</a></li>
-    <li><a href="#core">Core loop</a></li>
-    <li><a href="#econ">Economy &amp; progression</a></li>
-    <li><a href="#pets">Collectibles &amp; inventory</a></li>
-    <li><a href="#social">Social &amp; retention</a></li>
-    <li><a href="#money">Monetization</a></li>
-    <li><a href="#secure">Anti-exploit</a></li>
-    <li><a href="#ui">UI &amp; game feel</a></li>
-    <li><a href="#ops">Live ops &amp; analytics</a></li>
-    <li><a href="#launch">Launch prep</a></li>
-    <li><a href="#product">Productizing</a></li>
-    <li><a href="#biz">Business &amp; marketing</a></li>
-  </ol>
-</div>
+
 
 <!-- ============ META ============ -->
 <section id="meta">
@@ -72,8 +66,8 @@
 <p>The prompts you'll use most often. These aren't about features, they're about keeping the agent honest.</p>
 
 <div class="prompt">
-<div class="prompt-head">P01 · Cold start<span class="tag">first session on a new project</span></div>
-<div class="prompt-body">Read CLAUDE.md, docs/spec.md and the current contents of src/.
+<div class="head"><span class="id">P01</span><span class="lbl">Cold start</span><span class="tag">first session on a new project</span><button class="copy" type="button">Copy</button></div>
+<pre>Read CLAUDE.md, docs/spec.md and the current contents of src/.
 
 Then, before writing anything, tell me:
 1. Your understanding of what this game is, in three sentences
@@ -81,35 +75,35 @@ Then, before writing anything, tell me:
 3. The five things you'd build next, ranked by what unblocks the most
 4. Anything in the spec that is ambiguous or contradictory
 
-Do not write code yet.</div>
+Do not write code yet.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P02 · Spec interrogation<span class="tag">before any feature</span></div>
-<div class="prompt-body">I want to build [FEATURE]. Before I write the spec, interrogate me.
+<div class="head"><span class="id">P02</span><span class="lbl">Spec interrogation</span><span class="tag">before any feature</span><button class="copy" type="button">Copy</button></div>
+<pre>I want to build [FEATURE]. Before I write the spec, interrogate me.
 
 Ask me the 8 questions whose answers would most change how you'd
 implement this. Focus on: edge cases I probably haven't considered,
 the exploit surface, what happens on rejoin, what happens with multiple
 players, and where the tunable numbers live.
 
-Ask all 8 at once. Don't build anything.</div>
+Ask all 8 at once. Don't build anything.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P03 · Explain it to me like I don't read Luau<span class="tag">review aid</span></div>
-<div class="prompt-body">Walk me through [FILE] as if I've never written Luau.
+<div class="head"><span class="id">P03</span><span class="lbl">Explain it to me like I don't read Luau</span><span class="tag">review aid</span><button class="copy" type="button">Copy</button></div>
+<pre>Walk me through [FILE] as if I've never written Luau.
 
 For each function: what it does in one plain sentence, when it runs,
 what could go wrong with it, and whether a malicious player could abuse it.
 
 At the end, tell me the one part of this file most likely to cause a
-bug later, and why.</div>
+bug later, and why.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P04 · Hostile self-review<span class="tag">before you trust anything</span></div>
-<div class="prompt-body">Review the work from this session as if you were a security consultant
+<div class="head"><span class="id">P04</span><span class="lbl">Hostile self-review</span><span class="tag">before you trust anything</span><button class="copy" type="button">Copy</button></div>
+<pre>Review the work from this session as if you were a security consultant
 who is being paid to find problems and thinks I'm careless.
 
 Specifically hunt for:
@@ -121,12 +115,12 @@ Specifically hunt for:
 
 For each finding: severity, file, line, the exploit in concrete steps,
 and the fix. If you find nothing, say so explicitly and tell me what
-you checked.</div>
+you checked.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P05 · Debug with evidence<span class="tag">when something's broken</span></div>
-<div class="prompt-body">Bug: [what happens] — Expected: [what should happen]
+<div class="head"><span class="id">P05</span><span class="lbl">Debug with evidence</span><span class="tag">when something's broken</span><button class="copy" type="button">Copy</button></div>
+<pre>Bug: [what happens] — Expected: [what should happen]
 Repro: [exact steps]
 
 Do NOT guess at a fix. Work it out:
@@ -137,12 +131,12 @@ Do NOT guess at a fix. Work it out:
 4. Tell me what you actually observed
 5. Only then propose the fix, and explain why it addresses the root
    cause rather than the symptom
-6. Remove the temporary logging afterwards</div>
+6. Remove the temporary logging afterwards</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P06 · Architecture audit<span class="tag">end of each phase</span></div>
-<div class="prompt-body">Audit the entire src/ tree against CLAUDE.md's Prime Directive.
+<div class="head"><span class="id">P06</span><span class="lbl">Architecture audit</span><span class="tag">end of each phase</span><button class="copy" type="button">Copy</button></div>
+<pre>Audit the entire src/ tree against CLAUDE.md's Prime Directive.
 
 Produce a table: file, which rule it violates, severity, effort to fix.
 Cover specifically:
@@ -153,12 +147,12 @@ Cover specifically:
 - Duplicated logic that should be shared
 - Anything a paying customer would file a support ticket about
 
-Then give me a prioritised cleanup plan for one session's work.</div>
+Then give me a prioritised cleanup plan for one session's work.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P07 · The "are we lost" check<span class="tag">weekly</span></div>
-<div class="prompt-body">Compare what we've actually built against docs/spec.md.
+<div class="head"><span class="id">P07</span><span class="lbl">The "are we lost" check</span><span class="tag">weekly</span><button class="copy" type="button">Copy</button></div>
+<pre>Compare what we've actually built against docs/spec.md.
 
 1. Which specced features exist and work?
 2. Which exist but are incomplete?
@@ -167,7 +161,7 @@ Then give me a prioritised cleanup plan for one session's work.</div>
 5. Given the core loop, what's the single biggest gap between what a
    player experiences now and what the spec promises?
 
-Be blunt if we've drifted.</div>
+Be blunt if we've drifted.</pre>
 </div>
 
 </section>
@@ -178,8 +172,8 @@ Be blunt if we've drifted.</div>
 <p>Build these first, in this order. Everything else depends on them, and these are also the systems most likely to become your first products.</p>
 
 <div class="prompt">
-<div class="prompt-head">P08 · Project bootstrap<span class="tag">day one</span></div>
-<div class="prompt-body">Set up the project skeleton for a Roblox game using Rojo.
+<div class="head"><span class="id">P08</span><span class="lbl">Project bootstrap</span><span class="tag">day one</span><button class="copy" type="button">Copy</button></div>
+<pre>Set up the project skeleton for a Roblox game using Rojo.
 
 Create:
 - default.project.json mapping src/server → ServerScriptService,
@@ -194,12 +188,12 @@ Create:
 - README.md documenting the structure
 
 Then verify with Studio MCP that the tree appears correctly, run a
-playtest, and confirm both startup lines print in Output.</div>
+playtest, and confirm both startup lines print in Output.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P09 · Data persistence layer<span class="tag">the most important system you'll build</span></div>
-<div class="prompt-body">Build the player data layer using ProfileStore (add it to packages/).
+<div class="head"><span class="id">P09</span><span class="lbl">Data persistence layer</span><span class="tag">the most important system you'll build</span><button class="copy" type="button">Copy</button></div>
+<pre>Build the player data layer using ProfileStore (add it to packages/).
 
 Requirements:
 - A DataService in src/server/Services that owns ALL persistence.
@@ -221,12 +215,12 @@ on this game's content, full API doc block, and a comment explaining
 that the buyer must enable Studio Access to API Services.
 
 Verify: set a value, leave, rejoin, confirm it persisted. Then simulate
-a failed load and confirm the kick path works.</div>
+a failed load and confirm the kick path works.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P10 · Remote event framework<span class="tag">the security boundary</span></div>
-<div class="prompt-body">Build a typed, validated RemoteEvent wrapper in src/shared/Modules/Net.
+<div class="head"><span class="id">P10</span><span class="lbl">Remote event framework</span><span class="tag">the security boundary</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a typed, validated RemoteEvent wrapper in src/shared/Modules/Net.
 
 Requirements:
 - Remotes declared in one place (src/shared/Remotes) with their expected
@@ -239,12 +233,12 @@ Requirements:
 - No RemoteFunction from server → client anywhere (exploitable hang)
 
 Document the API thoroughly. Then show me an example of how a handler
-looks with and without this wrapper, so I can see what it's buying us.</div>
+looks with and without this wrapper, so I can see what it's buying us.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P11 · Config system<span class="tag">makes everything sellable</span></div>
-<div class="prompt-body">Set up src/shared/Config as the single source of truth for tunables.
+<div class="head"><span class="id">P11</span><span class="lbl">Config system</span><span class="tag">makes everything sellable</span><button class="copy" type="button">Copy</button></div>
+<pre>Set up src/shared/Config as the single source of truth for tunables.
 
 - One file per domain (Economy, Progression, Pets, UI, Zones...)
 - Every file returns a frozen table so nothing can mutate config at runtime
@@ -255,7 +249,7 @@ looks with and without this wrapper, so I can see what it's buying us.</div>
   sensible range is, written for a stranger who bought this
 
 Then grep the whole codebase for numeric literals in game logic and give
-me a list of everything that should be moved into Config.</div>
+me a list of everything that should be moved into Config.</pre>
 </div>
 
 </section>
@@ -265,8 +259,8 @@ me a list of everything that should be moved into Config.</div>
 <div class="divider-label">Section 3 — Core loop</div>
 
 <div class="prompt">
-<div class="prompt-head">P12 · The collecting loop<span class="tag">simulator core</span></div>
-<div class="prompt-body">Build the core collecting loop.
+<div class="head"><span class="id">P12</span><span class="lbl">The collecting loop</span><span class="tag">simulator core</span><button class="copy" type="button">Copy</button></div>
+<pre>Build the core collecting loop.
 
 Behaviour: the player performs [ACTION — e.g. clicks, stands in a zone,
 swings a tool] and earns [CURRENCY]. Earn rate is
@@ -285,12 +279,12 @@ Acceptance:
 - Earning works and feels instant
 - Server rejects impossible earn rates
 - Multipliers from two different sources stack correctly
-- A player with no multipliers earns exactly the base rate</div>
+- A player with no multipliers earns exactly the base rate</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P13 · Zone progression<span class="tag">the "what's next" driver</span></div>
-<div class="prompt-body">Build a zone-unlock system.
+<div class="head"><span class="id">P13</span><span class="lbl">Zone progression</span><span class="tag">the "what's next" driver</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a zone-unlock system.
 
 - Zones defined in Config: name, unlock cost, currency multiplier,
   spawn point, required previous zone
@@ -302,12 +296,12 @@ Acceptance:
   need to see what they're working toward
 
 Acceptance: unlock deducts once, persists, and the multiplier applies.
-Locked barriers cannot be bypassed by walking, jumping, or teleporting.</div>
+Locked barriers cannot be bypassed by walking, jumping, or teleporting.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P14 · Upgrade shop<span class="tag">the spending sink</span></div>
-<div class="prompt-body">Build an upgrade system with a shop UI.
+<div class="head"><span class="id">P14</span><span class="lbl">Upgrade shop</span><span class="tag">the spending sink</span><button class="copy" type="button">Copy</button></div>
+<pre>Build an upgrade system with a shop UI.
 
 - Upgrades defined in Config: id, name, description, base cost, cost
   growth curve, max level, what stat it modifies and by how much
@@ -319,12 +313,12 @@ Locked barriers cannot be bypassed by walking, jumping, or teleporting.</div>
 - Buying an upgrade immediately affects the earn rate with no rejoin
 
 Acceptance: cannot buy without funds, cannot exceed max level, cannot
-buy a nonexistent upgrade id, effect applies instantly and persists.</div>
+buy a nonexistent upgrade id, effect applies instantly and persists.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P15 · Rebirth / prestige<span class="tag">the long-term retention engine</span></div>
-<div class="prompt-body">Build a rebirth system.
+<div class="head"><span class="id">P15</span><span class="lbl">Rebirth / prestige</span><span class="tag">the long-term retention engine</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a rebirth system.
 
 - Requirement to rebirth defined in Config (currency threshold, scaling
   per rebirth)
@@ -343,7 +337,7 @@ multiplier applies and stacks correctly with other sources, count saves.
 Be careful here: a bug in rebirth destroys player progress and is the
 fastest way to lose a playerbase. Test the leave/rejoin path immediately
 after rebirthing, and the case where a player rebirths and the server
-shuts down two seconds later.</div>
+shuts down two seconds later.</pre>
 </div>
 
 </section>
@@ -353,8 +347,8 @@ shuts down two seconds later.</div>
 <div class="divider-label">Section 4 — Economy &amp; progression</div>
 
 <div class="prompt">
-<div class="prompt-head">P16 · Currency service<span class="tag">the money spine</span></div>
-<div class="prompt-body">Build a multi-currency service.
+<div class="head"><span class="id">P16</span><span class="lbl">Currency service</span><span class="tag">the money spine</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a multi-currency service.
 
 - Currencies declared in Config (soft currency, premium currency,
   event currency) with display name, icon, abbreviation rules
@@ -370,12 +364,12 @@ shuts down two seconds later.</div>
 
 Acceptance: concurrent TrySpend calls cannot overdraw. Balances persist.
 No other file in the codebase mutates a currency value directly — grep
-to prove it.</div>
+to prove it.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P17 · Economy balance pass<span class="tag">design, not code</span></div>
-<div class="prompt-body">Act as a live-ops economy designer for our game.
+<div class="head"><span class="id">P17</span><span class="lbl">Economy balance pass</span><span class="tag">design, not code</span><button class="copy" type="button">Copy</button></div>
+<pre>Act as a live-ops economy designer for our game.
 
 Read Config/Economy.luau and Config/Progression.luau, then model the
 first 3 hours of a new player's experience:
@@ -390,12 +384,12 @@ number changes, with reasoning, to hit these targets:
 - A visible goal always under 10 minutes away
 - First rebirth reachable in one long session or two short ones
 
-Do not change any code. Give me the numbers and the argument for them.</div>
+Do not change any code. Give me the numbers and the argument for them.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P18 · Offline earnings<span class="tag">a strong return-rate lever</span></div>
-<div class="prompt-body">Build offline earnings.
+<div class="head"><span class="id">P18</span><span class="lbl">Offline earnings</span><span class="tag">a strong return-rate lever</span><button class="copy" type="button">Copy</button></div>
+<pre>Build offline earnings.
 
 - On leave, timestamp the profile. On join, compute elapsed time.
 - Earnings = offline rate × capped elapsed time (cap in Config, default
@@ -409,7 +403,7 @@ Do not change any code. Give me the numbers and the argument for them.</div>
   reject negative or implausibly large elapsed values
 
 Acceptance: leave for 5 minutes, rejoin, get the right amount. Cap
-applies. Cannot be farmed by rapid rejoining.</div>
+applies. Cannot be farmed by rapid rejoining.</pre>
 </div>
 
 </section>
@@ -419,8 +413,8 @@ applies. Cannot be farmed by rapid rejoining.</div>
 <div class="divider-label">Section 5 — Collectibles &amp; inventory</div>
 
 <div class="prompt">
-<div class="prompt-head">P19 · Inventory system<span class="tag">reusable across every game you make</span></div>
-<div class="prompt-body">Build a generic inventory system.
+<div class="head"><span class="id">P19</span><span class="lbl">Inventory system</span><span class="tag">reusable across every game you make</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a generic inventory system.
 
 - Item definitions in Config: id, name, rarity, stackable, max stack,
   metadata table
@@ -435,12 +429,12 @@ This is a flagship sellable module. Zero game-specific content, complete
 API docs, and an example integration.
 
 Acceptance: add/remove/stack all correct, cap enforced, persists,
-client view stays in sync, no way for the client to mutate it.</div>
+client view stays in sync, no way for the client to mutate it.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P20 · Loot &amp; hatching<span class="tag">the dopamine engine</span></div>
-<div class="prompt-body">Build a weighted random reward system with a hatching presentation.
+<div class="head"><span class="id">P20</span><span class="lbl">Loot &amp; hatching</span><span class="tag">the dopamine engine</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a weighted random reward system with a hatching presentation.
 
 - Loot pools in Config: pool id, entries with weight, guaranteed drops
 - Weights validated on server start; error loudly if a pool is malformed
@@ -454,12 +448,12 @@ client view stays in sync, no way for the client to mutate it.</div>
 
 Acceptance: distribution over 10,000 simulated rolls matches configured
 weights within tolerance — actually run this simulation and show me the
-numbers. Client cannot influence the outcome. Multi-roll charges once.</div>
+numbers. Client cannot influence the outcome. Multi-roll charges once.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P21 · Equipping &amp; stat aggregation<span class="tag">where multiplier bugs hide</span></div>
-<div class="prompt-body">Build equipping for collectibles.
+<div class="head"><span class="id">P21</span><span class="lbl">Equipping &amp; stat aggregation</span><span class="tag">where multiplier bugs hide</span><button class="copy" type="button">Copy</button></div>
+<pre>Build equipping for collectibles.
 
 - Max equipped count in Config, increasable by gamepass
 - Equipped items contribute stats via the multiplier registry from P12
@@ -472,12 +466,12 @@ numbers. Client cannot influence the outcome. Multi-roll charges once.</div>
 Acceptance: equip/unequip changes earn rate immediately and correctly.
 Equipping the same item twice is impossible. Cache invalidation is
 correct — verify by equipping, checking rate, unequipping, checking rate,
-rejoining, checking rate again.</div>
+rejoining, checking rate again.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P22 · Secure trading<span class="tag">high risk, high value — do this carefully</span></div>
-<div class="prompt-body">Build a player-to-player trading system. Treat this as the highest-risk
+<div class="head"><span class="id">P22</span><span class="lbl">Secure trading</span><span class="tag">high risk, high value — do this carefully</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a player-to-player trading system. Treat this as the highest-risk
 system in the game: a duplication bug here destroys the economy
 permanently and is unrecoverable.
 
@@ -500,7 +494,7 @@ that list before you implement.
 
 Acceptance: no path duplicates or destroys items. Test: disconnect
 mid-trade, spam confirm, alter offer during confirm, trade the same item
-in two simultaneous trades.</div>
+in two simultaneous trades.</pre>
 </div>
 
 </section>
@@ -510,8 +504,8 @@ in two simultaneous trades.</div>
 <div class="divider-label">Section 6 — Social &amp; retention</div>
 
 <div class="prompt">
-<div class="prompt-head">P23 · Leaderboards<span class="tag">cheap retention</span></div>
-<div class="prompt-body">Build global leaderboards using OrderedDataStore.
+<div class="head"><span class="id">P23</span><span class="lbl">Leaderboards</span><span class="tag">cheap retention</span><button class="copy" type="button">Copy</button></div>
+<pre>Build global leaderboards using OrderedDataStore.
 
 - Configurable boards (most currency, most rebirths, rarest pet)
 - Physical in-world leaderboard displays plus a UI panel
@@ -522,12 +516,12 @@ in two simultaneous trades.</div>
 - Caches results; never queries per-frame
 
 Acceptance: values appear and update, ranks are correct, no DataStore
-throttling warnings in Output during a 10-minute playtest.</div>
+throttling warnings in Output during a 10-minute playtest.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P24 · Daily rewards &amp; streaks<span class="tag">directly targets D1/D7 return</span></div>
-<div class="prompt-body">Build a daily reward system with streaks.
+<div class="head"><span class="id">P24</span><span class="lbl">Daily rewards &amp; streaks</span><span class="tag">directly targets D1/D7 return</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a daily reward system with streaks.
 
 - 7-day reward table in Config, escalating, with a strong day-7 payoff
 - Streak breaks if a day is missed; configurable grace period
@@ -538,12 +532,12 @@ throttling warnings in Output during a 10-minute playtest.</div>
   not a punishment screen
 
 Acceptance: claiming works once per day, streak increments and breaks
-correctly, cannot be farmed by rejoining or changing device time.</div>
+correctly, cannot be farmed by rejoining or changing device time.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P25 · Quests / daily objectives<span class="tag">gives players a reason for today</span></div>
-<div class="prompt-body">Build a daily quest system.
+<div class="head"><span class="id">P25</span><span class="lbl">Quests / daily objectives</span><span class="tag">gives players a reason for today</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a daily quest system.
 
 - Quest templates in Config: type (collect N, spend N, hatch N, reach
   zone X), target range, reward
@@ -555,12 +549,12 @@ correctly, cannot be farmed by rejoining or changing device time.</div>
 - Resets on a defined daily boundary in server time
 
 Acceptance: progress tracks accurately, rewards claim once, reset works,
-quests never generate an impossible target for a new player.</div>
+quests never generate an impossible target for a new player.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P26 · Codes system<span class="tag">the marketing lever</span></div>
-<div class="prompt-body">Build a redeemable code system.
+<div class="head"><span class="id">P26</span><span class="lbl">Codes system</span><span class="tag">the marketing lever</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a redeemable code system.
 
 - Codes defined in a place I can update without republishing the game
   (a DataStore-backed admin entry or a MessagingService-driven config)
@@ -573,7 +567,7 @@ Acceptance: valid code redeems once, invalid gives a clear error, expired
 is rejected, spamming attempts gets rate limited.
 
 Note: codes are the main reason players watch your videos and join your
-Discord. Make redemption feel good — a proper reward popup, not a toast.</div>
+Discord. Make redemption feel good — a proper reward popup, not a toast.</pre>
 </div>
 
 </section>
@@ -583,8 +577,8 @@ Discord. Make redemption feel good — a proper reward popup, not a toast.</div>
 <div class="divider-label">Section 7 — Monetization</div>
 
 <div class="prompt">
-<div class="prompt-head">P27 · Game pass integration<span class="tag">permanent perks</span></div>
-<div class="prompt-body">Build game pass handling.
+<div class="head"><span class="id">P27</span><span class="lbl">Game pass integration</span><span class="tag">permanent perks</span><button class="copy" type="button">Copy</button></div>
+<pre>Build game pass handling.
 
 - Passes declared in Config: id, name, what it grants, price
 - Ownership checked on join AND cached, with MarketplaceService
@@ -598,12 +592,12 @@ Discord. Make redemption feel good — a proper reward popup, not a toast.</div>
   never permanently deny either; retry
 
 Acceptance: purchase applies immediately, persists across rejoin,
-ownership cache is correct, a failed API call doesn't grant free perks.</div>
+ownership cache is correct, a failed API call doesn't grant free perks.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P28 · Developer products<span class="tag">repeat revenue</span></div>
-<div class="prompt-body">Build developer product handling.
+<div class="head"><span class="id">P28</span><span class="lbl">Developer products</span><span class="tag">repeat revenue</span><button class="copy" type="button">Copy</button></div>
+<pre>Build developer product handling.
 
 - Products in Config: id, what it grants, price tier
 - ProcessReceipt implemented CORRECTLY — this is the single most
@@ -621,12 +615,12 @@ and how your implementation prevents that.
 
 Acceptance: purchase grants exactly once, a simulated duplicate receipt
 grants nothing extra, a failed grant results in a retry rather than a
-silent loss.</div>
+silent loss.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P29 · Monetization placement audit<span class="tag">design review</span></div>
-<div class="prompt-body">Review our monetization as a player-experience problem, not a revenue one.
+<div class="head"><span class="id">P29</span><span class="lbl">Monetization placement audit</span><span class="tag">design review</span><button class="copy" type="button">Copy</button></div>
+<pre>Review our monetization as a player-experience problem, not a revenue one.
 
 Map every point where a player encounters a purchase prompt in their
 first hour. For each: is it appearing at a moment of genuine desire, or
@@ -640,7 +634,7 @@ Then tell me:
 4. Are any of our prices outside the sensible bands for their type?
 
 Recommend changes with reasoning. Remember retention is worth more than
-any single conversion — a player who quits at minute 10 buys nothing.</div>
+any single conversion — a player who quits at minute 10 buys nothing.</pre>
 </div>
 
 </section>
@@ -650,8 +644,8 @@ any single conversion — a player who quits at minute 10 buys nothing.</div>
 <div class="divider-label">Section 8 — Anti-exploit</div>
 
 <div class="prompt">
-<div class="prompt-head">P30 · Exploit surface map<span class="tag">run this before every launch</span></div>
-<div class="prompt-body">Produce a complete map of this game's exploit surface.
+<div class="head"><span class="id">P30</span><span class="lbl">Exploit surface map</span><span class="tag">run this before every launch</span><button class="copy" type="button">Copy</button></div>
+<pre>Produce a complete map of this game's exploit surface.
 
 For every RemoteEvent and RemoteFunction:
 - What it does
@@ -663,12 +657,12 @@ For every RemoteEvent and RemoteFunction:
 Then separately: list anything a client can do without a remote at all —
 movement, physics, local state that the server later trusts.
 
-Rank everything by severity. I want a table I can work through.</div>
+Rank everything by severity. I want a table I can work through.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P31 · Server-side sanity checks<span class="tag">the cheap safety net</span></div>
-<div class="prompt-body">Add server-side sanity monitoring.
+<div class="head"><span class="id">P31</span><span class="lbl">Server-side sanity checks</span><span class="tag">the cheap safety net</span><button class="copy" type="button">Copy</button></div>
+<pre>Add server-side sanity monitoring.
 
 - Track per-player earn rate; flag anyone exceeding the maximum
   theoretically possible rate given their multipliers
@@ -680,7 +674,7 @@ Rank everything by severity. I want a table I can work through.</div>
 
 Important: this catches casual exploiters, not determined ones. The real
 defence is server authority everywhere else. Tell me honestly which of
-our systems would still be exploitable even with this in place.</div>
+our systems would still be exploitable even with this in place.</pre>
 </div>
 
 </section>
@@ -690,8 +684,8 @@ our systems would still be exploitable even with this in place.</div>
 <div class="divider-label">Section 9 — UI &amp; game feel</div>
 
 <div class="prompt">
-<div class="prompt-head">P32 · UI framework<span class="tag">build once, reuse forever</span></div>
-<div class="prompt-body">Build a reusable UI framework in src/client.
+<div class="head"><span class="id">P32</span><span class="lbl">UI framework</span><span class="tag">build once, reuse forever</span><button class="copy" type="button">Copy</button></div>
+<pre>Build a reusable UI framework in src/client.
 
 - A component approach: reusable Button, Panel, Modal, Toast,
   ProgressBar, CurrencyDisplay
@@ -707,12 +701,12 @@ our systems would still be exploitable even with this in place.</div>
 
 Acceptance: every panel usable on a phone-sized viewport with buttons
 big enough to hit with a thumb. No overlapping UI at any tested aspect
-ratio.</div>
+ratio.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P33 · Game feel pass<span class="tag">the difference between OK and addictive</span></div>
-<div class="prompt-body">Do a game feel pass on [SYSTEM].
+<div class="head"><span class="id">P33</span><span class="lbl">Game feel pass</span><span class="tag">the difference between OK and addictive</span><button class="copy" type="button">Copy</button></div>
+<pre>Do a game feel pass on [SYSTEM].
 
 Add, tastefully:
 - Reactive UI: numbers that pop and count up rather than snapping
@@ -727,12 +721,12 @@ can be tuned, and a master toggle so players on weak devices can turn
 effects off. Do not tank performance — if we're spawning particles per
 click, pool them.
 
-Then tell me the three highest-impact additions I could still make.</div>
+Then tell me the three highest-impact additions I could still make.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P34 · The first 60 seconds<span class="tag">the highest-leverage work in the game</span></div>
-<div class="prompt-body">Design and build the new-player experience for the first 60 seconds.
+<div class="head"><span class="id">P34</span><span class="lbl">The first 60 seconds</span><span class="tag">the highest-leverage work in the game</span><button class="copy" type="button">Copy</button></div>
+<pre>Design and build the new-player experience for the first 60 seconds.
 
 Roblox's algorithm treats a player leaving inside 60 seconds as a strong
 negative signal, so this minute matters more than any other.
@@ -747,7 +741,7 @@ Requirements:
 - Zero purchase prompts in this window
 
 Then walk me through it as a player who has never seen the game and
-doesn't read English well. Where would they hesitate? Fix those points.</div>
+doesn't read English well. Where would they hesitate? Fix those points.</pre>
 </div>
 
 </section>
@@ -757,8 +751,8 @@ doesn't read English well. Where would they hesitate? Fix those points.</div>
 <div class="divider-label">Section 10 — Live ops &amp; analytics</div>
 
 <div class="prompt">
-<div class="prompt-head">P35 · Analytics<span class="tag">you cannot improve what you can't see</span></div>
-<div class="prompt-body">Instrument the game with analytics.
+<div class="head"><span class="id">P35</span><span class="lbl">Analytics</span><span class="tag">you cannot improve what you can't see</span><button class="copy" type="button">Copy</button></div>
+<pre>Instrument the game with analytics.
 
 Track at minimum:
 - Session start/end with duration
@@ -772,12 +766,12 @@ Use Roblox's built-in analytics events where they fit, and a custom
 event pipeline for the rest. Keep the event schema in Config.
 
 Then tell me the five numbers I should look at every morning, and what
-each one being bad would mean.</div>
+each one being bad would mean.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P36 · Update pipeline<span class="tag">shipping without breaking people's saves</span></div>
-<div class="prompt-body">Set up a safe update pipeline.
+<div class="head"><span class="id">P36</span><span class="lbl">Update pipeline</span><span class="tag">shipping without breaking people's saves</span><button class="copy" type="button">Copy</button></div>
+<pre>Set up a safe update pipeline.
 
 - A staging place separate from production, with its own DataStore scope
   so testing can never touch live player data
@@ -789,7 +783,7 @@ each one being bad would mean.</div>
   without saving
 
 Then document the whole thing in docs/release.md as a checklist I can
-follow in ten minutes.</div>
+follow in ten minutes.</pre>
 </div>
 
 </section>
@@ -799,8 +793,8 @@ follow in ten minutes.</div>
 <div class="divider-label">Section 11 — Launch prep</div>
 
 <div class="prompt">
-<div class="prompt-head">P37 · Pre-launch gauntlet<span class="tag">run before every publish</span></div>
-<div class="prompt-body">Run the full pre-launch check and give me a go/no-go.
+<div class="head"><span class="id">P37</span><span class="lbl">Pre-launch gauntlet</span><span class="tag">run before every publish</span><button class="copy" type="button">Copy</button></div>
+<pre>Run the full pre-launch check and give me a go/no-go.
 
 1. code-reviewer over the entire diff since the last release tag
 2. playtest-qa against every acceptance criterion in docs/features/
@@ -815,12 +809,12 @@ follow in ten minutes.</div>
 8. First 60 seconds: walk it as a new player and report friction
 
 Output: a table of every check with PASS/FAIL/RISK, then a single
-recommendation — ship or don't — with your reasoning.</div>
+recommendation — ship or don't — with your reasoning.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P38 · Post-launch triage<span class="tag">first 48 hours</span></div>
-<div class="prompt-body">We've been live for [N] hours. Here's the data: [paste analytics].
+<div class="head"><span class="id">P38</span><span class="lbl">Post-launch triage</span><span class="tag">first 48 hours</span><button class="copy" type="button">Copy</button></div>
+<pre>We've been live for [N] hours. Here's the data: [paste analytics].
 
 Analyse and tell me:
 1. Where in the funnel are we losing the most players, and is that
@@ -833,7 +827,7 @@ Analyse and tell me:
    problem?
 
 Be direct. If the numbers say this concept isn't working, say that
-plainly — I'd rather kill it now than spend three more months.</div>
+plainly — I'd rather kill it now than spend three more months.</pre>
 </div>
 
 </section>
@@ -844,8 +838,8 @@ plainly — I'd rather kill it now than spend three more months.</div>
 <p>These run once a system is proven in a live game. This is where the codebase becomes inventory.</p>
 
 <div class="prompt">
-<div class="prompt-head">P39 · Extract a sellable module<span class="tag">the money prompt</span></div>
-<div class="prompt-body">Extract [SYSTEM] from our game into a standalone product in
+<div class="head"><span class="id">P39</span><span class="lbl">Extract a sellable module</span><span class="tag">the money prompt</span><button class="copy" type="button">Copy</button></div>
+<pre>Extract [SYSTEM] from our game into a standalone product in
 dist/[SystemName]/.
 
 Deliver:
@@ -859,12 +853,12 @@ Deliver:
 
 Then act as a hostile buyer: read your own README, try to install it
 mentally, and list every point where you'd get stuck or file a support
-ticket. Fix those, then tell me what you fixed.</div>
+ticket. Fix those, then tell me what you fixed.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P40 · Kit assembly<span class="tag">bundle for a higher price point</span></div>
-<div class="prompt-body">Assemble our extracted modules into a starter kit product.
+<div class="head"><span class="id">P40</span><span class="lbl">Kit assembly</span><span class="tag">bundle for a higher price point</span><button class="copy" type="button">Copy</button></div>
+<pre>Assemble our extracted modules into a starter kit product.
 
 - A single .rbxl demo place where all the systems work together and a
   buyer can immediately see what they've bought
@@ -876,12 +870,12 @@ ticket. Fix those, then tell me what you fixed.</div>
 
 Then draft the marketplace listing: title, hook, feature bullets,
 what's included, who it's for, who it's NOT for (being honest here
-prevents refunds), and a suggested price with reasoning.</div>
+prevents refunds), and a suggested price with reasoning.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P41 · Support-readiness review<span class="tag">before you take money</span></div>
-<div class="prompt-body">You're about to sell [PRODUCT] to inexperienced developers who will
+<div class="head"><span class="id">P41</span><span class="lbl">Support-readiness review</span><span class="tag">before you take money</span><button class="copy" type="button">Copy</button></div>
+<pre>You're about to sell [PRODUCT] to inexperienced developers who will
 email me when it breaks.
 
 Predict the support burden:
@@ -894,7 +888,7 @@ Predict the support burden:
    existing frameworks) will cause failures I can't reproduce?
 
 Then write a FAQ.md covering all of it, and tell me the three changes to
-the product itself that would most reduce support volume.</div>
+the product itself that would most reduce support volume.</pre>
 </div>
 
 </section>
@@ -905,8 +899,8 @@ the product itself that would most reduce support volume.</div>
 <p class="tiny muted">Run these in Cowork rather than Claude Code — they're research and writing, not code.</p>
 
 <div class="prompt">
-<div class="prompt-head">P42 · Competitive teardown<span class="tag">before picking a concept</span></div>
-<div class="prompt-body">Research the current top-performing games in the [GENRE] category on
+<div class="head"><span class="id">P42</span><span class="lbl">Competitive teardown</span><span class="tag">before picking a concept</span><button class="copy" type="button">Copy</button></div>
+<pre>Research the current top-performing games in the [GENRE] category on
 Roblox.
 
 For the top 10: core loop in one sentence, what they monetize, how
@@ -919,12 +913,12 @@ Then tell me:
 3. Three specific angles a small team could take that aren't crowded
 4. Whether this genre is growing or saturating right now
 
-Cite your sources.</div>
+Cite your sources.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P43 · Devlog script<span class="tag">for your editor</span></div>
-<div class="prompt-body">Write a script for devlog episode [N] of our build-in-public series.
+<div class="head"><span class="id">P43</span><span class="lbl">Devlog script</span><span class="tag">for your editor</span><button class="copy" type="button">Copy</button></div>
+<pre>Write a script for devlog episode [N] of our build-in-public series.
 
 Context: [what we built this week, what broke, what we learned]
 
@@ -936,12 +930,12 @@ Format: 6–9 minutes, YouTube.
 - A soft mention of the tools/kit at the end, not a hard sell
 
 Also give me: three title options, a thumbnail concept, and three
-30-second vertical cutdowns for TikTok/Shorts with their own hooks.</div>
+30-second vertical cutdowns for TikTok/Shorts with their own hooks.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P44 · Listing copy<span class="tag">converts browsers into buyers</span></div>
-<div class="prompt-body">Write the marketplace listing for [PRODUCT].
+<div class="head"><span class="id">P44</span><span class="lbl">Listing copy</span><span class="tag">converts browsers into buyers</span><button class="copy" type="button">Copy</button></div>
+<pre>Write the marketplace listing for [PRODUCT].
 
 Audience: a developer who wants to make a Roblox game, has some Studio
 experience, and is intimidated by the backend work.
@@ -953,12 +947,12 @@ for, and an FAQ.
 
 Write three versions at different lengths — a short one for the Creator
 Store, a long one for a marketplace listing, and a Discord/forum post
-that doesn't read like an advert.</div>
+that doesn't read like an advert.</pre>
 </div>
 
 <div class="prompt">
-<div class="prompt-head">P45 · Pricing analysis<span class="tag">don't guess at this</span></div>
-<div class="prompt-body">Research current prices for comparable Roblox developer products across
+<div class="head"><span class="id">P45</span><span class="lbl">Pricing analysis</span><span class="tag">don't guess at this</span><button class="copy" type="button">Copy</button></div>
+<pre>Research current prices for comparable Roblox developer products across
 the Creator Store, DevOutlet, ClearlyDev and BuiltByBit.
 
 For [PRODUCT], tell me:
@@ -970,13 +964,13 @@ For [PRODUCT], tell me:
 
 Note the platform constraints in your reasoning — Creator Store models
 have price floors and ceilings, and the fee structures differ across
-marketplaces.</div>
+marketplaces.</pre>
 </div>
 
 </section>
 
-<div class="callout win" style="margin-top:50px">
-  <span class="ctitle">These prompts are themselves a product</span>
+<div class="note" style="margin-top:50px">
+  <span class="lbl">These prompts are themselves a product</span>
   <p>Once you've used these for a year and refined them against reality — with real before/after examples from your own game — this library becomes the "prompt playbook" product from Chapter 9. The version you sell should include what didn't work and why, because that's the part nobody else can copy from a blog post.</p>
 </div>
 
@@ -984,13 +978,26 @@ marketplaces.</div>
   <a href="03-vibecoding.html"><span class="dir">← Previous</span><span class="t">03 · The Vibecoding Playbook</span></a>
   <a class="next" href="05-games.html"><span class="dir">Next →</span><span class="t">05 · Game Concepts</span></a>
 </div>
+  </main>
 
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#meta">Meta &amp; workflow</a>
+    <a href="#found">Foundation</a>
+    <a href="#core">Core loop</a>
+    <a href="#econ">Economy &amp; progression</a>
+    <a href="#pets">Collectibles &amp; inventory</a>
+    <a href="#social">Social &amp; retention</a>
+    <a href="#money">Monetization</a>
+    <a href="#secure">Anti-exploit</a>
+    <a href="#ui">UI &amp; game feel</a>
+    <a href="#ops">Live ops &amp; analytics</a>
+    <a href="#launch">Launch prep</a>
+    <a href="#product">Productizing</a>
+    <a href="#biz">Business &amp; marketing</a>
+  </aside>
 </div>
 
-<footer class="foot"><div class="foot-inner">
-  <span>BLOXFORGE — Master Guide</span><span>·</span><span>Chapter 04</span>
-  <span style="margin-left:auto"><a href="12-resources.html">Sources →</a></span>
-</div></footer>
-
+<script src="../assets/js/media.js"></script>
 </body>
 </html>

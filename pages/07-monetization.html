@@ -4,64 +4,61 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>07 · Money &amp; Robux Economics — BLOXFORGE</title>
-<link rel="stylesheet" href="../assets/css/theme.css">
+<meta name="description" content="Where the money actually goes, what a player is worth, how to price things people will buy, and how to get it out of Roblox and into a bank account.">
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
 </head>
-<body>
+<body data-assets="../assets/">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">
-      <svg class="mark" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="24" fill="#12162c"/><rect x="26" y="26" width="48" height="48" rx="10" fill="url(#m)"/><defs><linearGradient id="m" x1="26" y1="26" x2="74" y2="74"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
-      BLOXFORGE
-    </a>
-    <div class="nav-links">
-      <a href="../index.html">Home</a>
-      <a href="01-strategy.html">Strategy</a>
-      <a href="02-setup.html">Setup</a>
-      <a href="03-vibecoding.html">Vibecoding</a>
-      <a href="04-prompts.html">Prompts</a>
-      <a href="05-games.html">Games</a>
-      <a href="06-timeline.html">Timeline</a>
-      <a href="07-monetization.html" class="active">Money</a>
-      <a href="08-growth.html">Growth</a>
-      <a href="09-backend.html">The Product</a>
-      <a href="10-luau.html">Luau</a>
-      <a href="11-costs.html">Costs</a>
-      <a href="12-resources.html">Resources</a>
-    </div>
-  </div>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">◆ Chapter 07</span>
-    <h1>Money &amp; <span class="gradient-text">Robux Economics</span></h1>
-    <p class="lede">Where the money actually goes, what a player is worth, how to price things people will buy, and how to get it out of Roblox and into a bank account.</p>
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">← Build log</a>
+  <div class="right">
+    <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
   </div>
 </header>
 
-<div class="narrow page">
+<div class="shell">
 
-<div class="callout warn">
-  <span class="ctitle">Verify the numbers before you act on them</span>
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html" aria-current="page"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 07</div>
+    <h1>Money &amp; Robux Economics</h1>
+    <p class="standfirst">Where the money actually goes, what a player is worth, how to price things people will buy, and how to get it out of Roblox and into a bank account.</p>
+
+<div class="note note--warn">
+  <span class="lbl">Verify the numbers before you act on them</span>
   <p>Rates and rules on this page were current as of August 2026 and Roblox changes them with real frequency — the DevEx rate moved in 2025, an 18+ rate was added in June 2026, and cross-game sales were disabled in May 2026. Treat everything here as a working model, and check the <a href="https://en.help.roblox.com/hc/en-us/articles/13061189551124-Developer-Exchange-Help-and-Information-Page">official DevEx page</a> and <a href="https://create.roblox.com/docs/monetize">Roblox's monetization docs</a> before making a decision that depends on an exact figure. This is not financial advice.</p>
 </div>
 
-<div class="toc">
-  <div class="toc-title">In this chapter</div>
-  <ol>
-    <li><a href="#chain">The value chain</a></li>
-    <li><a href="#devex">DevEx: getting paid</a></li>
-    <li><a href="#passes">Passes vs products</a></li>
-    <li><a href="#pricing">Pricing that converts</a></li>
-    <li><a href="#rewards">Creator Rewards</a></li>
-    <li><a href="#store">The Creator Store advantage</a></li>
-    <li><a href="#worth">What a player is worth</a></li>
-    <li><a href="#design">Designing monetization</a></li>
-    <li><a href="#changes">2026 rule changes</a></li>
-    <li><a href="#admin">Taxes &amp; admin</a></li>
-  </ol>
-</div>
+
 
 <!-- ============ -->
 <section id="chain">
@@ -102,8 +99,8 @@
 <figcaption>Roughly a quarter of what a player spends reaches you as cash. Plan around this, not around gross Robux.</figcaption>
 </figure>
 
-<div class="callout danger">
-  <span class="ctitle">The mistake everyone makes</span>
+<div class="note note--fail">
+  <span class="lbl">The mistake everyone makes</span>
   <p>People see "50,000 Robux earned this month!" and mentally bank $500. It's about $190. Always model in dollars after the full chain, never in Robux. And note that the 30% platform cut applies to in-experience sales — the Creator Store works differently and much better, which is section 6.</p>
 </div>
 </section>
@@ -112,7 +109,7 @@
 <section id="devex">
 <h2>2 · DevEx — getting money out</h2>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Thing</th><th>Value (Aug 2026)</th><th>Notes</th></tr></thead>
 <tbody>
@@ -134,8 +131,8 @@
 <li>Tax forms completed through the DevEx portal</li>
 </ul>
 
-<div class="callout note">
-  <span class="ctitle">The 18+ rate is a strategic input, not a footnote</span>
+<div class="note">
+  <span class="lbl">The 18+ rate is a strategic input, not a footnote</span>
   <p>Spend from age-verified US adults converts at meaningfully more per Robux. If a concept can credibly attract an older audience, each engaged player is worth substantially more to you. It's a real argument for themes with some sophistication over the youngest-skewing trends — though don't chase it at the cost of a working game.</p>
 </div>
 </section>
@@ -145,20 +142,20 @@
 <h2>3 · Game passes vs developer products</h2>
 
 <div class="grid g2">
-<div class="card accent-cyan">
+<div class="panel">
 <h4 class="mt0">Game passes — buy once, keep forever</h4>
 <p class="tiny">Permanent perks: 2× coins, VIP area, extra equip slots, auto-collect, larger inventory. Optimise these for <strong>conversion rate</strong> — the goal is that as many players as possible buy one at all.</p>
 <p class="tiny mb0"><strong>Best for:</strong> anything a player would want permanently. The classic entry pass is a modest permanent multiplier.</p>
 </div>
-<div class="card accent-pink">
+<div class="panel">
 <h4 class="mt0">Developer products — buy repeatedly</h4>
 <p class="tiny">Consumables: currency bundles, temporary boosts, extra rolls, revives, skip timers. Optimise these for <strong>repeat purchase</strong> and price them in tiers so there's an obvious "best value" option.</p>
 <p class="tiny mb0"><strong>Best for:</strong> anything consumable. This is where the long-term revenue from committed players comes from.</p>
 </div>
 </div>
 
-<div class="callout danger">
-  <span class="ctitle">ProcessReceipt is the most dangerous function in your game</span>
+<div class="note note--fail">
+  <span class="lbl">ProcessReceipt is the most dangerous function in your game</span>
   <p>Developer products are granted through <code>ProcessReceipt</code>. Implemented wrongly, it either grants an item repeatedly for one payment, or takes payment and grants nothing. Both are catastrophic — the second gets you refund requests and reputation damage you can't undo. It must be idempotent, must record processed receipt IDs in the player's saved data, and must return <code>NotProcessedYet</code> on any failure so Roblox retries. Prompt P28 in <a href="04-prompts.html#money">Chapter 4</a> builds it correctly; read the explanation it produces before approving the code.</p>
 </div>
 </section>
@@ -167,7 +164,7 @@
 <section id="pricing">
 <h2>4 · Pricing that converts</h2>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Tier</th><th>Robux</th><th>Use for</th><th>Your net (approx)</th></tr></thead>
 <tbody>
@@ -188,8 +185,8 @@
 <li><strong>Raise prices later, not at launch.</strong> Early adopters getting a good deal is fine. Launching expensive and discounting reads as desperate.</li>
 </ul>
 
-<div class="callout win">
-  <span class="ctitle">Retention beats conversion, always</span>
+<div class="note">
+  <span class="lbl">Retention beats conversion, always</span>
   <p>Doubling your conversion rate on a game nobody returns to doubles a very small number. Improving D1 return by a few points multiplies every future purchase that player would ever make. When you're choosing between a monetization feature and a retention feature, take the retention feature.</p>
 </div>
 </section>
@@ -201,8 +198,8 @@
 <p>Creator Rewards replaced Engagement-Based Payouts and the Creator Affiliate programme in July 2025. It pays Robux based on daily user activity rather than raw playtime, and it's a genuine second income stream on top of direct sales.</p>
 
 <div class="grid g2">
-<div class="card"><h4 class="mt0">What it rewards</h4><p class="tiny">Roblox weighs signals including whether you're reactivating a returning user and whether your experience is among the first few a player visits that day. Roblox reported that 73% of developers earned more after the switch.</p></div>
-<div class="card"><h4 class="mt0">What it means for design</h4><p class="tiny">There's no published fixed per-minute rate — payouts depend on your share of qualifying engagement across the platform. Practically: <strong>bringing lapsed players back is worth more than extending a session.</strong> That's another argument for daily rewards, offline earnings and update cadence.</p></div>
+<div class="panel"><h4 class="mt0">What it rewards</h4><p class="tiny">Roblox weighs signals including whether you're reactivating a returning user and whether your experience is among the first few a player visits that day. Roblox reported that 73% of developers earned more after the switch.</p></div>
+<div class="panel"><h4 class="mt0">What it means for design</h4><p class="tiny">There's no published fixed per-minute rate — payouts depend on your share of qualifying engagement across the platform. Practically: <strong>bringing lapsed players back is worth more than extending a session.</strong> That's another argument for daily rewards, offline earnings and update cadence.</p></div>
 </div>
 
 <p class="tiny">There's also a referral revenue share — creators earn a percentage on early spend by new or returning users they personally bring in. Relevant if your editor is driving traffic: link attribution is worth setting up properly. See <a href="https://create.roblox.com/docs/creator-rewards">the Creator Rewards docs</a> for current mechanics.</p>
@@ -212,12 +209,12 @@
 <section id="store">
 <h2>6 · The Creator Store advantage</h2>
 
-<div class="callout win">
-  <span class="ctitle">This is the single most important economic fact in this guide</span>
+<div class="note">
+  <span class="lbl">This is the single most important economic fact in this guide</span>
   <p>Selling <em>inside</em> an experience: Roblox takes 30%, then DevEx converts what's left — about 26.6% of player spend reaches you. Selling <strong>on the Creator Store</strong> to other developers: you keep <strong>100% of net proceeds, paid in USD</strong>. Same platform, radically different economics, because the customer is a developer rather than a player.</p>
 </div>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Asset type</th><th>Min price</th><th>Max price</th><th>Notes</th></tr></thead>
 <tbody>
@@ -238,7 +235,7 @@
 
 <p>Combining everything above, here's what different scales look like in dollars. Use this to sanity-check any plan.</p>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>DAU</th><th>Robux/player/day</th><th>Gross Robux/mo</th><th>Earned (70%)</th><th>USD/mo</th></tr></thead>
 <tbody>
@@ -256,8 +253,8 @@
 
 <p class="tiny muted">Excludes Creator Rewards (adds a variable amount) and the 18+ rate uplift (adds more for older audiences). "Robux per player per day" of 1–4 is a broad working range; a well-monetized simulator with good retention can exceed it, and a poorly monetized one won't reach it.</p>
 
-<div class="callout">
-  <span class="ctitle">Read this against Chapter 9's product tables</span>
+<div class="note">
+  <span class="lbl">Read this against Chapter 9's product tables</span>
   <p>Getting to 5,000 daily active players is genuinely hard and puts you in the top slice of the platform, for about $800/month. Selling 30 copies of a $29 module is much easier and pays more. That comparison is the entire strategic argument of this guide, expressed in two numbers.</p>
 </div>
 </section>
@@ -281,8 +278,8 @@
 <p class="tiny">If revenue per player rises while retention falls, you're extracting rather than building. That trade always loses over a year.</p></li>
 </ol>
 
-<div class="callout warn">
-  <span class="ctitle">Your audience includes children</span>
+<div class="note note--warn">
+  <span class="lbl">Your audience includes children</span>
   <p>A large share of Roblox players are minors spending their parents' money. Predatory mechanics — fake scarcity, manipulative countdowns, obscured odds — are a moderation risk and a reputational one, and they're the kind of thing that ends a studio rather than slowing it. Publish your loot odds, keep pressure tactics out, and build things you'd be comfortable explaining to a parent.</p>
 </div>
 </section>
@@ -292,10 +289,10 @@
 <h2>9 · 2026 rule changes to know</h2>
 
 <div class="grid g2">
-<div class="card accent-amber"><h4 class="mt0">Cross-game sales disabled</h4><p class="tiny">Since 29 May 2026 you can no longer sell a game pass or developer product from one experience inside a different experience. If you were planning to cross-sell between your three games, you can't — plan promotion through teleports and links instead of shared storefronts.</p></div>
-<div class="card accent-lime"><h4 class="mt0">US 18+ DevEx rate</h4><p class="tiny">From 8 June 2026, eligible spend from age-verified US players 18+ converts at a substantially higher rate. Relevant to genre and theme choice.</p></div>
-<div class="card accent-cyan"><h4 class="mt0">Creator Store model sales</h4><p class="tiny">Selling models for USD with 100% of net proceeds is a relatively recent capability and still underexploited by most developers. This is the opening Chapter 9 is built around.</p></div>
-<div class="card accent-violet"><h4 class="mt0">Discovery reweighting</h4><p class="tiny">The Recommended For You algorithm was updated in 2026 to better surface games that retain players over time. Covered in <a href="08-growth.html">Chapter 8</a>.</p></div>
+<div class="panel"><h4 class="mt0">Cross-game sales disabled</h4><p class="tiny">Since 29 May 2026 you can no longer sell a game pass or developer product from one experience inside a different experience. If you were planning to cross-sell between your three games, you can't — plan promotion through teleports and links instead of shared storefronts.</p></div>
+<div class="panel"><h4 class="mt0">US 18+ DevEx rate</h4><p class="tiny">From 8 June 2026, eligible spend from age-verified US players 18+ converts at a substantially higher rate. Relevant to genre and theme choice.</p></div>
+<div class="panel"><h4 class="mt0">Creator Store model sales</h4><p class="tiny">Selling models for USD with 100% of net proceeds is a relatively recent capability and still underexploited by most developers. This is the opening Chapter 9 is built around.</p></div>
+<div class="panel"><h4 class="mt0">Discovery reweighting</h4><p class="tiny">The Recommended For You algorithm was updated in 2026 to better surface games that retain players over time. Covered in <a href="08-growth.html">Chapter 8</a>.</p></div>
 </div>
 </section>
 
@@ -319,13 +316,23 @@
 </div>
 
 </section>
+  </main>
 
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#chain">The value chain</a>
+    <a href="#devex">DevEx: getting paid</a>
+    <a href="#passes">Passes vs products</a>
+    <a href="#pricing">Pricing that converts</a>
+    <a href="#rewards">Creator Rewards</a>
+    <a href="#store">The Creator Store advantage</a>
+    <a href="#worth">What a player is worth</a>
+    <a href="#design">Designing monetization</a>
+    <a href="#changes">2026 rule changes</a>
+    <a href="#admin">Taxes &amp; admin</a>
+  </aside>
 </div>
 
-<footer class="foot"><div class="foot-inner">
-  <span>BLOXFORGE — Master Guide</span><span>·</span><span>Chapter 07</span>
-  <span style="margin-left:auto"><a href="12-resources.html">Sources →</a></span>
-</div></footer>
-
+<script src="../assets/js/media.js"></script>
 </body>
 </html>

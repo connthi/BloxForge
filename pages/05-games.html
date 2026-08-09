@@ -4,57 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>05 · Game Concepts — BLOXFORGE</title>
-<link rel="stylesheet" href="../assets/css/theme.css">
+<meta name="description" content="Which genres actually earn and why, a scoring framework so you pick with your head rather than your gut, and eight fully-specced concepts ready to hand to Claude.">
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
 </head>
-<body>
+<body data-assets="../assets/">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">
-      <svg class="mark" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="24" fill="#12162c"/><rect x="26" y="26" width="48" height="48" rx="10" fill="url(#m)"/><defs><linearGradient id="m" x1="26" y1="26" x2="74" y2="74"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
-      BLOXFORGE
-    </a>
-    <div class="nav-links">
-      <a href="../index.html">Home</a>
-      <a href="01-strategy.html">Strategy</a>
-      <a href="02-setup.html">Setup</a>
-      <a href="03-vibecoding.html">Vibecoding</a>
-      <a href="04-prompts.html">Prompts</a>
-      <a href="05-games.html" class="active">Games</a>
-      <a href="06-timeline.html">Timeline</a>
-      <a href="07-monetization.html">Money</a>
-      <a href="08-growth.html">Growth</a>
-      <a href="09-backend.html">The Product</a>
-      <a href="10-luau.html">Luau</a>
-      <a href="11-costs.html">Costs</a>
-      <a href="12-resources.html">Resources</a>
-    </div>
-  </div>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">◆ Chapter 05</span>
-    <h1>Game <span class="gradient-text">Concepts</span></h1>
-    <p class="lede">Which genres actually earn and why, a scoring framework so you pick with your head rather than your gut, and eight fully-specced concepts ready to hand to Claude.</p>
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">← Build log</a>
+  <div class="right">
+    <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
   </div>
 </header>
 
-<div class="narrow page">
+<div class="shell">
 
-<div class="toc">
-  <div class="toc-title">In this chapter</div>
-  <ol>
-    <li><a href="#landscape">The genre landscape</a></li>
-    <li><a href="#why">Why simulators win</a></li>
-    <li><a href="#score">The scoring framework</a></li>
-    <li><a href="#concepts">Eight concepts</a></li>
-    <li><a href="#portfolio">The portfolio approach</a></li>
-    <li><a href="#anatomy">Anatomy of a retaining game</a></li>
-    <li><a href="#naming">Naming &amp; presentation</a></li>
-    <li><a href="#pick">How to actually decide</a></li>
-  </ol>
-</div>
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html" aria-current="page"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 05</div>
+    <h1>Game Concepts</h1>
+    <p class="standfirst">Which genres actually earn and why, a scoring framework so you pick with your head rather than your gut, and eight fully-specced concepts ready to hand to Claude.</p>
 
 <!-- ============ -->
 <section id="landscape">
@@ -102,7 +99,7 @@
 <figcaption>Bubble size ≈ how forgiving the genre is to a first-time developer. Positions are directional, not measured.</figcaption>
 </figure>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Genre</th><th>Build effort</th><th>Ceiling</th><th>Verdict for you</th></tr></thead>
 <tbody>
@@ -124,14 +121,14 @@
 <h2>2 · Why simulators are the right first bet</h2>
 
 <div class="grid g2">
-<div class="card accent-cyan"><h4 class="mt0">The loop is proven</h4><p class="tiny">Collect → upgrade → collect faster → rebirth. It has worked for a decade because it delivers a reward every few seconds and always shows a next goal. You don't have to invent fun, you have to execute a known-good loop well.</p></div>
-<div class="card accent-cyan"><h4 class="mt0">Content is data, not art</h4><p class="tiny">A new zone, pet or upgrade is a config entry, not a bespoke level. Updates — which the algorithm rewards — cost you hours rather than weeks. This is the single biggest advantage for a small AI-assisted team.</p></div>
-<div class="card accent-lime"><h4 class="mt0">Monetization is native</h4><p class="tiny">Multipliers, luck, storage, auto-collect. Players want these because they're already engaged with the loop, not because you interrupted them with a sales pitch.</p></div>
-<div class="card accent-violet"><h4 class="mt0">It builds exactly the products you'll sell</h4><p class="tiny">This is the strategic reason. A simulator forces you to build data persistence, an economy, an inventory, loot tables, rebirth, leaderboards and trading — which is precisely the list of systems developers pay for. <strong>Your game and your product line are the same work.</strong></p></div>
+<div class="panel"><h4 class="mt0">The loop is proven</h4><p class="tiny">Collect → upgrade → collect faster → rebirth. It has worked for a decade because it delivers a reward every few seconds and always shows a next goal. You don't have to invent fun, you have to execute a known-good loop well.</p></div>
+<div class="panel"><h4 class="mt0">Content is data, not art</h4><p class="tiny">A new zone, pet or upgrade is a config entry, not a bespoke level. Updates — which the algorithm rewards — cost you hours rather than weeks. This is the single biggest advantage for a small AI-assisted team.</p></div>
+<div class="panel"><h4 class="mt0">Monetization is native</h4><p class="tiny">Multipliers, luck, storage, auto-collect. Players want these because they're already engaged with the loop, not because you interrupted them with a sales pitch.</p></div>
+<div class="panel"><h4 class="mt0">It builds exactly the products you'll sell</h4><p class="tiny">This is the strategic reason. A simulator forces you to build data persistence, an economy, an inventory, loot tables, rebirth, leaderboards and trading — which is precisely the list of systems developers pay for. <strong>Your game and your product line are the same work.</strong></p></div>
 </div>
 
-<div class="callout warn">
-  <span class="ctitle">The honest counterpoint</span>
+<div class="note note--warn">
+  <span class="lbl">The honest counterpoint</span>
   <p>Simulators are saturated. Hundreds launch monthly and nearly all die unnoticed. Being in the right genre doesn't make you a hit — a distinctive theme, a genuinely good first minute, and consistent updates do. The genre buys you a working loop and a monetization model; it doesn't buy you players.</p>
 </div>
 </section>
@@ -142,7 +139,7 @@
 
 <p>Score any concept out of 25. Anything under 17 shouldn't get built this year.</p>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Criterion</th><th>1 point</th><th>5 points</th></tr></thead>
 <tbody>
@@ -155,8 +152,8 @@
 </table>
 </div>
 
-<div class="callout note">
-  <span class="ctitle">Product yield is the criterion everyone else ignores</span>
+<div class="note">
+  <span class="lbl">Product yield is the criterion everyone else ignores</span>
   <p>It's why a slightly harder simulator beats an easier obby. An obby scores well on speed and badly on yield — you finish it with no reusable inventory, economy or data layer, so nothing carries into Line B. Weight this column when two concepts are close.</p>
 </div>
 </section>
@@ -168,9 +165,9 @@
 <p>Each is written so you can drop the spec block straight into <code>docs/spec.md</code> and start.</p>
 
 <!-- C1 -->
-<div class="card accent-lime" style="margin:26px 0">
+<div class="panel" style="margin:26px 0">
 <div class="pillrow mb0">
-<span class="badge lime">Score 24/25</span><span class="badge cyan">Simulator</span><span class="badge">2 weeks to prototype</span><span class="badge violet">Top product yield</span>
+<span class="badge">Score 24/25</span><span class="badge">Simulator</span><span class="badge">2 weeks to prototype</span><span class="badge">Top product yield</span>
 </div>
 <h3 class="mt0">① Collector Simulator — the flagship recommendation</h3>
 <p>The classic loop with a distinctive skin. Players collect a resource, hatch companions that multiply their rate, unlock progressively better zones, and rebirth for permanent multipliers. Companions can be traded, which is the retention hook and the hardest system you'll build.</p>
@@ -192,8 +189,8 @@
 </div>
 
 <!-- C2 -->
-<div class="card accent-cyan" style="margin:26px 0">
-<div class="pillrow mb0"><span class="badge cyan">Score 21/25</span><span class="badge">Tycoon</span><span class="badge">1 week to prototype</span></div>
+<div class="panel" style="margin:26px 0">
+<div class="pillrow mb0"><span class="badge">Score 21/25</span><span class="badge">Tycoon</span><span class="badge">1 week to prototype</span></div>
 <h3 class="mt0">② Tycoon</h3>
 <p>Player claims a plot, buys droppers that generate income, collects, reinvests, expands. Well-documented genre with established templates, and the fastest thing on this list to get playable.</p>
 <p class="tiny"><strong>Strength:</strong> extremely fast to a working prototype, so it's an ideal first launch to test your whole pipeline end to end. <strong>Weakness:</strong> lower product yield — it's mostly single-player state, so you build less of the inventory/trading infrastructure that Line B needs. <strong>Use it as:</strong> prototype #1, to prove you can ship, not as the flagship.</p>
@@ -201,31 +198,31 @@
 </div>
 
 <!-- C3 -->
-<div class="card accent-violet" style="margin:26px 0">
-<div class="pillrow mb0"><span class="badge violet">Score 23/25</span><span class="badge">Hybrid</span><span class="badge">4–5 weeks</span><span class="badge lime">Highest ceiling</span></div>
+<div class="panel" style="margin:26px 0">
+<div class="pillrow mb0"><span class="badge">Score 23/25</span><span class="badge">Hybrid</span><span class="badge">4–5 weeks</span><span class="badge">Highest ceiling</span></div>
 <h3 class="mt0">③ Collector × Base-builder hybrid</h3>
 <p>The Fisch-shaped bet: a collecting loop that feeds a base you build and display, plus light RPG progression. What you collect physically appears in your base, which turns collection into visible status and gives players something to show off.</p>
 <p class="tiny"><strong>Strength:</strong> matches what's actually topping the charts right now, and the "show off your base" mechanic drives both retention and organic sharing. <strong>Weakness:</strong> roughly double the build time of a straight simulator. <strong>Use it as:</strong> the flagship you scale <em>after</em> a prototype proves your pipeline — not your first build.</p>
 </div>
 
 <!-- C4 -->
-<div class="card accent-amber" style="margin:26px 0">
-<div class="pillrow mb0"><span class="badge amber">Score 17/25</span><span class="badge">Obby</span><span class="badge">3 days</span></div>
+<div class="panel" style="margin:26px 0">
+<div class="pillrow mb0"><span class="badge">Score 17/25</span><span class="badge">Obby</span><span class="badge">3 days</span></div>
 <h3 class="mt0">④ Obby with a twist</h3>
 <p>Cheapest possible launch. Only worth building with a mechanical hook — the floor dissolves behind you, gravity flips per stage, every death changes the level, two players must cooperate across separate paths.</p>
 <p class="tiny"><strong>Use it as:</strong> a three-day test of the publish → analytics → iterate pipeline, and a low-stakes way to learn what your icon CTR looks like. <strong>Don't</strong> expect revenue, and don't let it eat a month.</p>
 </div>
 
 <!-- C5 -->
-<div class="card accent-pink" style="margin:26px 0">
-<div class="pillrow mb0"><span class="badge pink">Score 20/25</span><span class="badge">Horror</span><span class="badge">3 weeks</span><span class="badge amber">Spiky</span></div>
+<div class="panel" style="margin:26px 0">
+<div class="pillrow mb0"><span class="badge">Score 20/25</span><span class="badge">Horror</span><span class="badge">3 weeks</span><span class="badge">Spiky</span></div>
 <h3 class="mt0">⑤ Round-based horror / social deduction</h3>
 <p>Short rounds, a group of players, one threat. Horror is one of the fastest-growing categories and produces the most shareable clips — a single TikTok of someone screaming at your game can outperform any ad campaign you could afford.</p>
 <p class="tiny"><strong>Strength:</strong> exceptional viral coefficient, sessions are naturally short and repeatable. <strong>Weakness:</strong> revenue is spikier and more dependent on trend timing; monetization is mostly cosmetic; harder to update incrementally. <strong>Use it as:</strong> prototype #3 if your editor's audience skews toward horror content.</p>
 </div>
 
 <!-- C6 -->
-<div class="card" style="margin:26px 0">
+<div class="panel" style="margin:26px 0">
 <div class="pillrow mb0"><span class="badge">Score 19/25</span><span class="badge">Idle</span><span class="badge">4 days</span></div>
 <h3 class="mt0">⑥ Idle / incremental</h3>
 <p>Minimal input, deep numbers, heavy offline earnings. The leanest possible test of whether a progression curve is satisfying, stripped of everything else.</p>
@@ -233,15 +230,15 @@
 </div>
 
 <!-- C7 -->
-<div class="card" style="margin:26px 0">
-<div class="pillrow mb0"><span class="badge">Score 22/25</span><span class="badge">Simulator</span><span class="badge">2.5 weeks</span><span class="badge violet">Underserved</span></div>
+<div class="panel" style="margin:26px 0">
+<div class="pillrow mb0"><span class="badge">Score 22/25</span><span class="badge">Simulator</span><span class="badge">2.5 weeks</span><span class="badge">Underserved</span></div>
 <h3 class="mt0">⑦ Crafting / production chain simulator</h3>
 <p>Gather raw materials, combine them into intermediate goods, sell finished products, unlock better recipes. A collecting loop with an extra layer of player decision-making.</p>
 <p class="tiny"><strong>Strength:</strong> genuinely less crowded than pet simulators, and recipe trees give enormous content depth from pure config. Builds a crafting system, which is a strong standalone product. <strong>Weakness:</strong> a slower first minute — you must be careful the early game isn't confusing. Pair it with a very generous opening.</p>
 </div>
 
 <!-- C8 -->
-<div class="card" style="margin:26px 0">
+<div class="panel" style="margin:26px 0">
 <div class="pillrow mb0"><span class="badge">Score 20/25</span><span class="badge">Competitive</span><span class="badge">2 weeks</span></div>
 <h3 class="mt0">⑧ Race-to-progress competitive simulator</h3>
 <p>A simulator where all players in the server progress on a shared visible ladder, with a round timer and rewards for placement. Adds social pressure to a solitary loop.</p>
@@ -266,8 +263,8 @@
 <p class="tiny">Whichever of the three has the best D1/D7 retention gets everything for the rest of the year. Not the one you like most. Not the one with the best launch spike. The one players came back to.</p></li>
 </ol>
 
-<div class="callout">
-  <span class="ctitle">Every prototype makes the next one cheaper</span>
+<div class="note">
+  <span class="lbl">Every prototype makes the next one cheaper</span>
   <p>Game two reuses your data layer, currency service, UI framework and analytics wholesale. Realistically prototype #1 takes six weeks and prototype #3 takes two, for a bigger game. This compounding is the actual reason the portfolio approach beats betting everything on one concept — you're not just buying more lottery tickets, you're buying them at a discount.</p>
 </div>
 </section>
@@ -278,7 +275,7 @@
 
 <p>Whatever concept you pick, these are the mechanics that move the metrics the algorithm cares about.</p>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Mechanic</th><th>What it fixes</th><th>Priority</th></tr></thead>
 <tbody>
@@ -295,8 +292,8 @@
 </table>
 </div>
 
-<div class="callout danger">
-  <span class="ctitle">Short return beats long session</span>
+<div class="note note--fail">
+  <span class="lbl">Short return beats long session</span>
   <p>Current reporting on the 2026 algorithm suggests ranking weight has shifted toward <em>session return rate</em> — players coming back within 24–48 hours for a second, shorter session — rather than raw concurrents or marathon sessions. Design for "worth opening again tomorrow", not "worth playing for four hours". Daily rewards, offline earnings and short-cycle goals are how you do that.</p>
 </div>
 </section>
@@ -308,13 +305,13 @@
 <p>Your icon and title do more for your player count than most of your code. Discovery ranking factors include keyword match alongside engagement signals, so the words in your title are load-bearing.</p>
 
 <div class="grid g2">
-<div class="card accent-lime"><h4 class="mt0">Title rules</h4><ul class="tiny mb0">
+<div class="panel"><h4 class="mt0">Title rules</h4><ul class="tiny mb0">
 <li>Lead with the searchable noun — the thing people type</li>
 <li>Short enough to survive truncation on mobile</li>
 <li>Update tags work (<code>[UPDATE]</code>, <code>[NEW]</code>) because recency is a factor, but don't leave a stale one up</li>
 <li>Avoid emoji spam; it reads as low quality to older players</li>
 </ul></div>
-<div class="card accent-pink"><h4 class="mt0">Icon rules</h4><ul class="tiny mb0">
+<div class="panel"><h4 class="mt0">Icon rules</h4><ul class="tiny mb0">
 <li>One clear subject. It's viewed at thumbnail size on a phone.</li>
 <li>High contrast against the dark Roblox UI</li>
 <li>A face or a character reads better than a landscape</li>
@@ -342,13 +339,21 @@
   <a class="next" href="06-timeline.html"><span class="dir">Next →</span><span class="t">06 · The 52-Week Timeline</span></a>
 </div>
 </section>
+  </main>
 
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#landscape">The genre landscape</a>
+    <a href="#why">Why simulators win</a>
+    <a href="#score">The scoring framework</a>
+    <a href="#concepts">Eight concepts</a>
+    <a href="#portfolio">The portfolio approach</a>
+    <a href="#anatomy">Anatomy of a retaining game</a>
+    <a href="#naming">Naming &amp; presentation</a>
+    <a href="#pick">How to actually decide</a>
+  </aside>
 </div>
 
-<footer class="foot"><div class="foot-inner">
-  <span>BLOXFORGE — Master Guide</span><span>·</span><span>Chapter 05</span>
-  <span style="margin-left:auto"><a href="12-resources.html">Sources →</a></span>
-</div></footer>
-
+<script src="../assets/js/media.js"></script>
 </body>
 </html>

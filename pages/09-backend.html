@@ -4,59 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>09 · The Product Business — BLOXFORGE</title>
-<link rel="stylesheet" href="../assets/css/theme.css">
+<meta name="description" content="Turning the code you wrote anyway into a catalogue people pay USD for. Where to sell it, what to charge, how to launch it, and an honest assessment of which version of "backend as ">
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
 </head>
-<body>
+<body data-assets="../assets/">
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="../index.html">
-      <svg class="mark" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="24" fill="#12162c"/><rect x="26" y="26" width="48" height="48" rx="10" fill="url(#m)"/><defs><linearGradient id="m" x1="26" y1="26" x2="74" y2="74"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
-      BLOXFORGE
-    </a>
-    <div class="nav-links">
-      <a href="../index.html">Home</a>
-      <a href="01-strategy.html">Strategy</a>
-      <a href="02-setup.html">Setup</a>
-      <a href="03-vibecoding.html">Vibecoding</a>
-      <a href="04-prompts.html">Prompts</a>
-      <a href="05-games.html">Games</a>
-      <a href="06-timeline.html">Timeline</a>
-      <a href="07-monetization.html">Money</a>
-      <a href="08-growth.html">Growth</a>
-      <a href="09-backend.html" class="active">The Product</a>
-      <a href="10-luau.html">Luau</a>
-      <a href="11-costs.html">Costs</a>
-      <a href="12-resources.html">Resources</a>
-    </div>
-  </div>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="hero">
-  <div class="wrap">
-    <span class="eyebrow">◆ Chapter 09 · Line B</span>
-    <h1>The <span class="gradient-text">Product</span> Business</h1>
-    <p class="lede">Turning the code you wrote anyway into a catalogue people pay USD for. Where to sell it, what to charge, how to launch it, and an honest assessment of which version of "backend as a service" is actually buildable.</p>
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">← Build log</a>
+  <div class="right">
+    <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
   </div>
 </header>
 
-<div class="narrow page">
+<div class="shell">
 
-<div class="toc">
-  <div class="toc-title">In this chapter</div>
-  <ol>
-    <li><a href="#ladder">The product ladder</a></li>
-    <li><a href="#proof">Why anyone buys</a></li>
-    <li><a href="#where">Where to sell</a></li>
-    <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#plugin">The plugin ceiling</a></li>
-    <li><a href="#baas">"Backend as a service" — honestly</a></li>
-    <li><a href="#launch">The launch sequence</a></li>
-    <li><a href="#support">Support without drowning</a></li>
-    <li><a href="#rep">Reputation</a></li>
-    <li><a href="#model">The revenue model</a></li>
-  </ol>
-</div>
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html" aria-current="page"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 09 · Line B</div>
+    <h1>The Product Business</h1>
+    <p class="standfirst">Turning the code you wrote anyway into a catalogue people pay USD for. Where to sell it, what to charge, how to launch it, and an honest assessment of which version of "backend as a service" is actually buildable.</p>
 
 <!-- ============ -->
 <section id="ladder">
@@ -107,12 +102,12 @@
 </figure>
 
 <div class="grid g2" style="margin-top:20px">
-<div class="card accent-cyan"><h4 class="mt0">Rung 1 · The free tool</h4><p class="tiny">One genuinely useful module given away publicly on the DevForum and Creator Store. Not a demo — a real thing people use in shipped games. This is a marketing expense that buys the only currency that matters here: trust. Ship it around week 24.</p></div>
-<div class="card accent-cyan"><h4 class="mt0">Rung 2 · Single modules</h4><p class="tiny">Data layer, inventory, loot system, trading, rebirth, leaderboards. Priced low enough to be an impulse buy for a developer. Each one is an entry point and a chance to prove the quality.</p></div>
-<div class="card accent-violet"><h4 class="mt0">Rung 3 · The starter kit</h4><p class="tiny">Every module, integrated, in a working demo place, with a 30-minute getting-started guide. This is the product that actually solves the customer's problem — "I want to make a game and don't know where to start" — and it's where most of your revenue will come from.</p></div>
-<div class="card accent-pink"><h4 class="mt0">Rung 4 · Framework licence</h4><p class="tiny">Private repo access, ongoing updates, priority support, a buyer Discord. Recurring revenue is worth several times the same money taken once, and it's the thing that turns this into an asset rather than a series of transactions.</p></div>
-<div class="card accent-amber"><h4 class="mt0">Rung 5 · Course &amp; prompt playbook</h4><p class="tiny">The highest-margin item and the one your editor is uniquely equipped to produce. "Here is exactly how we built and shipped a real game with AI, including everything that went wrong." Sells the kit; the kit sells it.</p></div>
-<div class="card accent-lime"><h4 class="mt0">Rung 6 · Services</h4><p class="tiny">Commissions and custom builds. Good money, poor leverage. Take a small number at a high price for cash flow and case studies, and cap it deliberately — it will eat your year if you let it.</p></div>
+<div class="panel"><h4 class="mt0">Rung 1 · The free tool</h4><p class="tiny">One genuinely useful module given away publicly on the DevForum and Creator Store. Not a demo — a real thing people use in shipped games. This is a marketing expense that buys the only currency that matters here: trust. Ship it around week 24.</p></div>
+<div class="panel"><h4 class="mt0">Rung 2 · Single modules</h4><p class="tiny">Data layer, inventory, loot system, trading, rebirth, leaderboards. Priced low enough to be an impulse buy for a developer. Each one is an entry point and a chance to prove the quality.</p></div>
+<div class="panel"><h4 class="mt0">Rung 3 · The starter kit</h4><p class="tiny">Every module, integrated, in a working demo place, with a 30-minute getting-started guide. This is the product that actually solves the customer's problem — "I want to make a game and don't know where to start" — and it's where most of your revenue will come from.</p></div>
+<div class="panel"><h4 class="mt0">Rung 4 · Framework licence</h4><p class="tiny">Private repo access, ongoing updates, priority support, a buyer Discord. Recurring revenue is worth several times the same money taken once, and it's the thing that turns this into an asset rather than a series of transactions.</p></div>
+<div class="panel"><h4 class="mt0">Rung 5 · Course &amp; prompt playbook</h4><p class="tiny">The highest-margin item and the one your editor is uniquely equipped to produce. "Here is exactly how we built and shipped a real game with AI, including everything that went wrong." Sells the kit; the kit sells it.</p></div>
+<div class="panel"><h4 class="mt0">Rung 6 · Services</h4><p class="tiny">Commissions and custom builds. Good money, poor leverage. Take a small number at a high price for cash flow and case studies, and cap it deliberately — it will eat your year if you let it.</p></div>
 </div>
 </section>
 
@@ -120,16 +115,16 @@
 <section id="proof">
 <h2>2 · Why anyone buys — and it isn't features</h2>
 
-<div class="callout win">
-  <span class="ctitle">You are selling relief from a specific fear</span>
+<div class="note">
+  <span class="lbl">You are selling relief from a specific fear</span>
   <p>Your customer is not a developer shopping for a data module. They're someone who wants to make a Roblox game, has opened Studio, felt overwhelmed, and closed it. They will pay to skip the part that made them feel stupid. Every piece of your marketing should speak to that, not to your API surface.</p>
 </div>
 
 <div class="grid g2">
-<div class="card"><h4 class="mt0">Proof beats features</h4><p class="tiny">"Session-locked data persistence with automatic retries" means nothing to them. "This is the exact save system running in our game — it's handled hundreds of thousands of sessions and never lost a player's data" means everything. Your live game is the proof, and it's why Line B waits until you have one.</p></div>
-<div class="card"><h4 class="mt0">Time saved beats code quality</h4><p class="tiny">Quantify it: "this is three weeks of work you don't have to do." That's a number they can compare to your price.</p></div>
-<div class="card"><h4 class="mt0">Documentation is the product</h4><p class="tiny">Two identical modules, one with a great README, are not the same product. Buyers cannot evaluate your code, so they evaluate what they <em>can</em> see — and that's your docs, your example place, and how fast you answer a question.</p></div>
-<div class="card"><h4 class="mt0">The build log is the ad</h4><p class="tiny">A year of devlogs showing you building this stuff, honestly, including the failures, is marketing no competitor can replicate quickly. Start it in week one for exactly this reason.</p></div>
+<div class="panel"><h4 class="mt0">Proof beats features</h4><p class="tiny">"Session-locked data persistence with automatic retries" means nothing to them. "This is the exact save system running in our game — it's handled hundreds of thousands of sessions and never lost a player's data" means everything. Your live game is the proof, and it's why Line B waits until you have one.</p></div>
+<div class="panel"><h4 class="mt0">Time saved beats code quality</h4><p class="tiny">Quantify it: "this is three weeks of work you don't have to do." That's a number they can compare to your price.</p></div>
+<div class="panel"><h4 class="mt0">Documentation is the product</h4><p class="tiny">Two identical modules, one with a great README, are not the same product. Buyers cannot evaluate your code, so they evaluate what they <em>can</em> see — and that's your docs, your example place, and how fast you answer a question.</p></div>
+<div class="panel"><h4 class="mt0">The build log is the ad</h4><p class="tiny">A year of devlogs showing you building this stuff, honestly, including the failures, is marketing no competitor can replicate quickly. Start it in week one for exactly this reason.</p></div>
 </div>
 </section>
 
@@ -137,7 +132,7 @@
 <section id="where">
 <h2>3 · Where to sell</h2>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Channel</th><th>Fee</th><th>Best for</th><th>Notes</th></tr></thead>
 <tbody>
@@ -153,8 +148,8 @@
 </table>
 </div>
 
-<div class="callout">
-  <span class="ctitle">The multi-channel play</span>
+<div class="note">
+  <span class="lbl">The multi-channel play</span>
   <p>Modules on the Creator Store for discovery and perfect economics. The same modules on DevOutlet and ClearlyDev for reach into audiences that don't browse the Creator Store. The kit, course and subscription on your own storefront where you control the funnel and keep the customer. Free tools on the DevForum to make all of it credible.</p>
 </div>
 </section>
@@ -163,7 +158,7 @@
 <section id="pricing">
 <h2>4 · Pricing</h2>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Product</th><th>Launch price</th><th>Settled price</th><th>Reasoning</th></tr></thead>
 <tbody>
@@ -194,8 +189,8 @@
 <section id="plugin">
 <h2>5 · The plugin ceiling — an underexploited angle</h2>
 
-<div class="callout win">
-  <span class="ctitle">Models cap at $49.99. Plugins cap at $249.99.</span>
+<div class="note">
+  <span class="lbl">Models cap at $49.99. Plugins cap at $249.99.</span>
   <p>Same store, same customers, five times the ceiling. If a system can plausibly ship as a Studio plugin rather than a model, the same underlying work can be priced dramatically higher — and plugins face far less competition than models.</p>
 </div>
 
@@ -218,11 +213,11 @@
 <p>The original idea was a hosted backend for Roblox games — a Firebase equivalent. It's worth separating what's genuinely buildable from what sounds good.</p>
 
 <div class="grid g2">
-<div class="card accent-lime">
+<div class="panel">
 <h4 class="mt0">✓ The framework licence — do this</h4>
 <p class="tiny">Your systems, delivered as code, with ongoing updates and support behind a subscription. No infrastructure to run, no uptime obligation, no latency, no bills that scale with someone else's success. You get recurring revenue and the customer gets something that keeps working if you disappear. <strong>This is what "backend as a service" should mean for you in year one.</strong></p>
 </div>
-<div class="card accent-red" style="border-color:rgba(251,113,133,.3)">
+<div class="panel" style="border-color:rgba(251,113,133,.3)">
 <h4 class="mt0">⚠ Actual hosted infrastructure — be careful</h4>
 <p class="tiny">Technically possible: Roblox games can make HTTP requests out to your server. But you'd be taking on uptime obligations for other people's games, latency inside their gameplay loop, hosting costs that scale with their success rather than your revenue, abuse and rate-limit handling, and support at 3am when someone's game breaks. That's a real infrastructure business, and it's a poor fit for year one.</p>
 </div>
@@ -256,8 +251,8 @@
 <section id="support">
 <h2>8 · Support without drowning</h2>
 
-<div class="callout warn">
-  <span class="ctitle">Support volume is a product-quality metric</span>
+<div class="note note--warn">
+  <span class="lbl">Support volume is a product-quality metric</span>
   <p>Every recurring question is a defect in your documentation. If you're answering the same thing five times, stop answering and fix the README. Support that scales linearly with sales will cap your business at whatever you can personally absorb.</p>
 </div>
 
@@ -278,13 +273,13 @@
 <p>Anyone can copy your code. Nobody can copy eight months of you answering questions well in public.</p>
 
 <div class="grid g2">
-<div class="card accent-cyan"><h4 class="mt0">Where to build it</h4><ul class="tiny mb0">
+<div class="panel"><h4 class="mt0">Where to build it</h4><ul class="tiny mb0">
 <li><a href="https://devforum.roblox.com/">DevForum</a> — Community Resources and Scripting Support. Answer questions you know the answer to.</li>
 <li><a href="https://discord.com/invite/rodevs">RoDevs Discord</a> — 150k+ developers, an active buy/sell and help culture</li>
 <li>Your devlog channel — the long game, and the one you own</li>
 <li>Your own Discord — where it all consolidates</li>
 </ul></div>
-<div class="card accent-lime"><h4 class="mt0">How to build it</h4><ul class="tiny mb0">
+<div class="panel"><h4 class="mt0">How to build it</h4><ul class="tiny mb0">
 <li>Give away things that are genuinely useful</li>
 <li>Answer questions with no product mention attached</li>
 <li>Be publicly honest when something of yours breaks</li>
@@ -301,7 +296,7 @@
 
 <p>Three scenarios for month twelve of Line B. None assume a hit game — only a credible one.</p>
 
-<div class="table-wrap">
+<div class="tw">
 <table>
 <thead><tr><th>Product</th><th>Pessimistic</th><th>Base</th><th>Good</th></tr></thead>
 <tbody>
@@ -315,13 +310,13 @@
 </table>
 </div>
 
-<div class="callout note">
-  <span class="ctitle">Read the pessimistic column carefully</span>
+<div class="note">
+  <span class="lbl">Read the pessimistic column carefully</span>
   <p>Ten module sales and three kit sales a month is a very low bar in a market with tens of thousands of active developers — and it still roughly covers a modest living expense while compounding. That asymmetry is the point of Line B. The good column requires distribution, which is exactly what a year of devlogs and free tools is quietly building.</p>
 </div>
 
-<div class="callout warn">
-  <span class="ctitle">These are models, not forecasts</span>
+<div class="note note--warn">
+  <span class="lbl">These are models, not forecasts</span>
   <p>They're arithmetic on assumed volumes, not predictions. The volumes depend almost entirely on distribution, and distribution is the hardest part of this whole plan. Use these to sanity-check whether the business <em>could</em> work at plausible scale — not as a plan you're owed.</p>
 </div>
 
@@ -331,13 +326,23 @@
 </div>
 
 </section>
+  </main>
 
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#ladder">The product ladder</a>
+    <a href="#proof">Why anyone buys</a>
+    <a href="#where">Where to sell</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#plugin">The plugin ceiling</a>
+    <a href="#baas">"Backend as a service" — honestly</a>
+    <a href="#launch">The launch sequence</a>
+    <a href="#support">Support without drowning</a>
+    <a href="#rep">Reputation</a>
+    <a href="#model">The revenue model</a>
+  </aside>
 </div>
 
-<footer class="foot"><div class="foot-inner">
-  <span>BLOXFORGE — Master Guide</span><span>·</span><span>Chapter 09</span>
-  <span style="margin-left:auto"><a href="12-resources.html">Sources →</a></span>
-</div></footer>
-
+<script src="../assets/js/media.js"></script>
 </body>
 </html>

@@ -374,3 +374,167 @@
   }
   .doc { padding: var(--sp-5) var(--sp-4) var(--sp-7); }
 }
+
+/* =====================================================================
+   Components carried over from the v1 chapters.
+   The old theme gave all of these the same treatment — rounded card,
+   1px border, rotating accent tint, uppercase mono badge — so nothing
+   had weight. Here they're separated by job: panels are quiet, colour
+   is reserved for status, and only genuinely sequential things are
+   numbered.
+   ===================================================================== */
+
+/* ---------- grids ---------- */
+.grid { display: grid; gap: var(--sp-4); margin: var(--sp-5) 0; max-width: var(--measure); }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+/* ---------- panel (was .card) ---------- */
+.panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface);
+}
+.panel > :first-child { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
+.panel h3, .panel h4 { margin-top: 0; margin-bottom: var(--sp-2); font-size: var(--t-base); font-weight: 650; color: var(--ink); }
+.panel p { font-size: var(--t-ui); }
+a.panel { display: block; text-decoration: none; color: inherit; }
+a.panel:hover { border-color: var(--accent); }
+a.panel .arrow { float: right; color: var(--ink-3); }
+a.panel:hover .arrow { color: var(--accent); }
+
+/* ---------- badge — one neutral style, semantic variants only ---------- */
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  color: var(--ink-3);
+  margin: 0 var(--sp-2) var(--sp-2) 0;
+  white-space: nowrap;
+}
+.badge.ok   { color: var(--ok);   border-color: var(--ok); }
+.badge.warn { color: var(--warn); border-color: var(--warn); }
+.badge.fail { color: var(--fail); border-color: var(--fail); }
+.pillrow { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: var(--sp-4) 0; }
+
+/* ---------- section label (was .divider-label) ---------- */
+.divider-label {
+  display: flex; align-items: center; gap: var(--sp-4);
+  font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--ink-3);
+  margin: var(--sp-7) 0 var(--sp-4);
+}
+.divider-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+/* ---------- accordion ---------- */
+.doc details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: var(--sp-3);
+  background: var(--surface);
+  max-width: var(--measure);
+}
+.doc details[open] { background: var(--bg); }
+.doc summary {
+  cursor: pointer; padding: var(--sp-3) var(--sp-4);
+  font-weight: 600; color: var(--ink); list-style: none;
+  display: flex; align-items: center; gap: var(--sp-3); font-size: var(--t-ui);
+}
+.doc summary::-webkit-details-marker { display: none; }
+.doc summary::before { content: '+'; font-family: var(--mono); color: var(--accent); }
+.doc details[open] summary::before { content: '−'; }
+.details-body { padding: 0 var(--sp-4) var(--sp-4); }
+.details-body > :last-child { margin-bottom: 0; }
+
+/* ---------- link lists ---------- */
+.links { display: grid; gap: var(--sp-2); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: var(--sp-4) 0; max-width: var(--measure); }
+.link-card {
+  display: flex; gap: var(--sp-3); align-items: flex-start;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  text-decoration: none; color: var(--ink-2); font-size: var(--t-ui);
+  background: var(--surface);
+}
+.link-card:hover { border-color: var(--accent); }
+.link-card .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); margin-top: 0.55em; flex: 0 0 5px; }
+.link-card .lc-t { display: block; font-weight: 600; color: var(--ink); }
+.link-card .lc-d { display: block; color: var(--ink-3); font-size: var(--t-sm); line-height: 1.45; }
+
+/* ---------- timeline: phases and weeks ---------- */
+.phase {
+  border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: var(--radius); padding: var(--sp-5);
+  margin: var(--sp-5) 0; max-width: var(--measure);
+  background: var(--surface);
+}
+.phase-head { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; margin-bottom: var(--sp-2); }
+.phase-head .wk { font-family: var(--mono); font-size: var(--t-xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.phase-head h3 { margin: 0; font-size: var(--t-xl); }
+.phase .goal { color: var(--ink-3); font-size: var(--t-ui); margin-bottom: var(--sp-4); }
+
+.week { border-top: 1px solid var(--line); padding: var(--sp-4) 0 var(--sp-1); }
+.week:first-of-type { border-top: 0; }
+.week-title { font-weight: 650; color: var(--ink); display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); font-size: var(--t-ui); }
+.week-title .num {
+  font-family: var(--mono); font-size: var(--t-xs);
+  background: var(--surface-2); color: var(--ink-2);
+  padding: 2px 7px; border-radius: var(--radius); flex: 0 0 auto;
+}
+
+.checklist { list-style: none; padding: 0; margin: var(--sp-3) 0 var(--sp-4); }
+.checklist li { position: relative; padding-left: 26px; margin-bottom: 0.4em; font-size: var(--t-ui); color: var(--ink-2); }
+.checklist li::before {
+  content: ''; position: absolute; left: 2px; top: 0.5em;
+  width: 11px; height: 11px; border-radius: 2px;
+  border: 1px solid var(--line-2); background: var(--bg);
+}
+.checklist li.done::before { background: var(--ok); border-color: var(--ok); }
+
+/* ---------- stats ---------- */
+.stat { text-align: left; }
+.stat .n { display: block; font-size: var(--t-2xl); font-weight: 700; font-stretch: 84%; color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; margin-bottom: var(--sp-2); }
+.stat .l { font-size: var(--t-sm); color: var(--ink-3); line-height: 1.45; }
+
+/* ---------- 2×2 matrix ---------- */
+.matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--sp-3); margin: var(--sp-5) 0; max-width: var(--measure); }
+.quad { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-4); background: var(--surface); }
+.quad h4 { margin: 0 0 2px; font-size: var(--t-ui); color: var(--ink); }
+.quad .qsub { font-family: var(--mono); font-size: var(--t-xs); color: var(--ink-3); margin-bottom: var(--sp-2); }
+.quad ul { margin: 0; font-size: var(--t-sm); padding-left: 1.2em; }
+
+/* ---------- figures carried from v1 ---------- */
+.art-frame { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); margin: var(--sp-5) 0; max-width: var(--measure); }
+.art-frame svg { width: 100%; height: auto; display: block; }
+.doc figcaption { font-size: var(--t-sm); color: var(--ink-3); margin-top: var(--sp-2); }
+
+/* ---------- misc utilities from v1 ---------- */
+.kbd { font-family: var(--mono); font-size: var(--t-sm); padding: 2px 6px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: var(--radius); color: var(--ink); }
+.doc .tiny { font-size: var(--t-sm); }
+.doc .muted { color: var(--ink-3); }
+.doc .mono { font-family: var(--mono); }
+.doc .center { text-align: center; }
+.mt0 { margin-top: 0 !important; }
+.mb0 { margin-bottom: 0 !important; }
+.pagenav .t { font-weight: 650; }
+
+@media (max-width: 620px) {
+  .matrix { grid-template-columns: 1fr; }
+}
+
+/* prompt head: id · label ......... usage note, then Copy */
+.prompt .head .tag {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--ink-3);
+  margin-left: auto;
+  text-align: right;
+}
+.prompt .head .tag + .copy { margin-left: var(--sp-3); }
