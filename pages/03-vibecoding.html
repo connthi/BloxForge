@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · The Vibecoding Playbook — BLOXFORGE</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="24" fill="#12162c"/><rect x="26" y="26" width="48" height="48" rx="10" fill="url(#m)"/><defs><linearGradient id="m" x1="26" y1="26" x2="74" y2="74"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
+      BLOXFORGE
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="01-strategy.html">Strategy</a>
+      <a href="02-setup.html">Setup</a>
+      <a href="03-vibecoding.html" class="active">Vibecoding</a>
+      <a href="04-prompts.html">Prompts</a>
+      <a href="05-games.html">Games</a>
+      <a href="06-timeline.html">Timeline</a>
+      <a href="07-monetization.html">Money</a>
+      <a href="08-growth.html">Growth</a>
+      <a href="09-backend.html">The Product</a>
+      <a href="10-luau.html">Luau</a>
+      <a href="11-costs.html">Costs</a>
+      <a href="12-resources.html">Resources</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">◆ Chapter 03 · The most important chapter</span>
+    <h1>The <span class="gradient-text">Vibecoding</span> Playbook</h1>
+    <p class="lede">How to run Claude so it builds what you actually meant, works for long stretches without supervision, reviews its own output, and hands you a detailed report at the end of every session.</p>
+  </div>
+</header>
+
+<div class="narrow page">
+
+<div class="toc">
+  <div class="toc-title">In this chapter</div>
+  <ol>
+    <li><a href="#model">The director's mental model</a></li>
+    <li><a href="#loop">The session loop</a></li>
+    <li><a href="#claudemd">CLAUDE.md — the constitution</a></li>
+    <li><a href="#spec">Spec-first development</a></li>
+    <li><a href="#agents">Your five subagents</a></li>
+    <li><a href="#commands">Custom slash commands</a></li>
+    <li><a href="#hooks">Hooks &amp; the session report</a></li>
+    <li><a href="#autonomy">Running it unsupervised (safely)</a></li>
+    <li><a href="#drift">Anti-drift techniques</a></li>
+    <li><a href="#context">Context management</a></li>
+    <li><a href="#wrong">When it goes wrong</a></li>
+    <li><a href="#daily">The daily rhythm</a></li>
+  </ol>
+</div>
+
+<!-- ================= -->
+<section id="model">
+<h2>1 · The director's mental model</h2>
+
+<p>The failure mode of vibecoding isn't that the AI can't code. It's that it will happily build something <em>adjacent</em> to what you wanted, extremely fast, and you won't notice for four hours. The fix isn't more supervision. It's better inputs, tighter loops, and automated review.</p>
+
+<div class="grid g3">
+<div class="card accent-cyan"><h4 class="mt0">You own the WHAT</h4><p class="tiny">The spec, the acceptance criteria, the definition of done. This is not delegable — it's the entire job.</p></div>
+<div class="card accent-violet"><h4 class="mt0">Claude owns the HOW</h4><p class="tiny">Architecture within your constraints, implementation, tests, refactors. Don't micromanage syntax; you'll be worse at it.</p></div>
+<div class="card accent-lime"><h4 class="mt0">The system owns the CHECK</h4><p class="tiny">Reviewer subagents, hooks and playtest gates catch the mistakes so you don't have to be the one watching. This is what buys you the unsupervised time.</p></div>
+</div>
+
+<div class="callout">
+  <span class="ctitle">The one-sentence version</span>
+  <p>Spend ten minutes writing a precise spec and you'll get three hours of unsupervised work you can accept. Spend thirty seconds writing "make a pet system" and you'll get three hours of work you have to throw away.</p>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="loop">
+<h2>2 · The session loop</h2>
+
+<figure>
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six stage session loop from spec to report">
+<defs><linearGradient id="lp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#a78bfa"/><stop offset="1" stop-color="#a3e635"/></linearGradient>
+<linearGradient id="bgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1226"/><stop offset="1" stop-color="#080a14"/></linearGradient></defs>
+<rect width="900" height="300" rx="16" fill="url(#bgl)"/>
+<line x1="72" y1="120" x2="828" y2="120" stroke="url(#lp)" stroke-width="3"/>
+
+<g font-family="Space Grotesk, sans-serif" text-anchor="middle">
+  <circle cx="72"  cy="120" r="26" fill="#0f1428" stroke="#22d3ee" stroke-width="2.5"/>
+  <text x="72" y="127" fill="#22d3ee" font-size="16" font-weight="700">1</text>
+  <text x="72" y="180" fill="#e9ecfb" font-size="13.5" font-weight="600">SPEC</text>
+  <text x="72" y="200" fill="#8b92b8" font-size="10.5" font-family="Inter, sans-serif">you write it</text>
+
+  <circle cx="223" cy="120" r="26" fill="#0f1428" stroke="#4ec9e4" stroke-width="2.5"/>
+  <text x="223" y="127" fill="#4ec9e4" font-size="16" font-weight="700">2</text>
+  <text x="223" y="180" fill="#e9ecfb" font-size="13.5" font-weight="600">PLAN</text>
+  <text x="223" y="200" fill="#8b92b8" font-size="10.5" font-family="Inter, sans-serif">Shift+Tab, no edits</text>
+
+  <circle cx="374" cy="120" r="26" fill="#0f1428" stroke="#7cb8f0" stroke-width="2.5"/>
+  <text x="374" y="127" fill="#7cb8f0" font-size="16" font-weight="700">3</text>
+  <text x="374" y="180" fill="#e9ecfb" font-size="13.5" font-weight="600">APPROVE</text>
+  <text x="374" y="200" fill="#8b92b8" font-size="10.5" font-family="Inter, sans-serif">your 3-min gate</text>
+
+  <circle cx="525" cy="120" r="26" fill="#0f1428" stroke="#a78bfa" stroke-width="2.5"/>
+  <text x="525" y="127" fill="#a78bfa" font-size="16" font-weight="700">4</text>
+  <text x="525" y="180" fill="#e9ecfb" font-size="13.5" font-weight="600">BUILD</text>
+  <text x="525" y="200" fill="#8b92b8" font-size="10.5" font-family="Inter, sans-serif">agent runs free</text>
+
+  <circle cx="676" cy="120" r="26" fill="#0f1428" stroke="#c9d95f" stroke-width="2.5"/>
+  <text x="676" y="127" fill="#c9d95f" font-size="16" font-weight="700">5</text>
+  <text x="676" y="180" fill="#e9ecfb" font-size="13.5" font-weight="600">REVIEW</text>
+  <text x="676" y="200" fill="#8b92b8" font-size="10.5" font-family="Inter, sans-serif">subagent + playtest</text>
+
+  <circle cx="828" cy="120" r="26" fill="#0f1428" stroke="#a3e635" stroke-width="2.5"/>
+  <text x="828" y="127" fill="#a3e635" font-size="16" font-weight="700">6</text>
+  <text x="828" y="180" fill="#e9ecfb" font-size="13.5" font-weight="600">REPORT</text>
+  <text x="828" y="200" fill="#8b92b8" font-size="10.5" font-family="Inter, sans-serif">auto-written</text>
+</g>
+
+<path d="M828 84 C 828 40, 72 40, 72 84" stroke="#646b91" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+<polygon points="72,80 66,94 78,94" fill="#646b91"/>
+<text x="450" y="36" fill="#646b91" font-family="JetBrains Mono, monospace" font-size="10.5" text-anchor="middle" letter-spacing="1.5">REPORT BECOMES THE NEXT SPEC</text>
+
+<text x="450" y="256" fill="#8b92b8" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">Your time is spent in 1, 3 and 5. Stage 4 is the long one and you don't need to watch it.</text>
+</svg>
+<figcaption>Six stages. You're actively involved in three of them, for maybe 20 minutes total.</figcaption>
+</figure>
+</section>
+
+<!-- ================= -->
+<section id="claudemd">
+<h2>3 · CLAUDE.md — the constitution</h2>
+
+<p>This file sits in your repo root and Claude reads it every single session. It is the highest-leverage document in your project: it's how you stop repeating yourself and how you enforce the architecture rules that make your code sellable later.</p>
+
+<div class="callout warn">
+  <span class="ctitle">Keep it short and absolute</span>
+  <p>A 2,000-line CLAUDE.md gets diluted and partially ignored. Aim for one screen of hard rules. Anything longer belongs in <code>docs/</code> and gets referenced when needed. Rules should be phrased as absolutes — "never", "always" — not preferences.</p>
+</div>
+
+<pre data-label="CLAUDE.md — copy this, then adapt"><code>-- ============================================================
+-- PROJECT: [Game Name] — a Roblox experience
+-- ============================================================
+
+## What this project is
+A [genre] game on Roblox. Core loop: [one sentence].
+Full spec lives in docs/spec.md — read it before any feature work.
+Architecture decisions live in docs/decisions.md — append, never rewrite.
+
+## THE PRIME DIRECTIVE
+Every system in src/shared/Modules must be written as if it will be sold
+to another developer as a standalone product. That means: no hardcoded
+values, no dependencies on this specific game, a clear public API at the
+top of the file, and a comment block explaining configuration.
+This is a business requirement, not a style preference.
+
+## Hard rules — never violate
+1. NEVER write game logic directly into Studio via MCP. All logic lives in
+   files under src/. Use MCP for inspection, world objects, and playtesting.
+2. NEVER put a tunable number outside src/shared/Config. Prices, cooldowns,
+   multipliers, drop rates, XP curves — all of it, config only.
+3. NEVER trust the client. Every currency change, purchase, and inventory
+   mutation is validated server-side. Assume every RemoteEvent is being
+   called by an exploiter with arbitrary arguments.
+4. NEVER write a custom DataStore layer. Use ProfileStore in packages/.
+5. NEVER use `wait()`, `spawn()` or `delay()`. Use `task.wait()`,
+   `task.spawn()`, `task.defer()`.
+6. NEVER leave a connection unmanaged. Every :Connect() must be tracked
+   and disconnected on cleanup.
+7. NEVER install a free Toolbox model without reading its scripts.
+
+## Always
+- Use `--!strict` at the top of every Luau file. Type your function
+  signatures and module tables.
+- One system per ModuleScript. If a file passes ~300 lines, propose a split.
+- Public API first: every module starts with a comment block listing its
+  public functions and what they do.
+- After any gameplay change, run a playtest through MCP and report what
+  you observed in the Output window — do not claim something works
+  without having seen it work.
+- Commit at every working checkpoint with a conventional commit message.
+
+## Naming
+- Modules and files: PascalCase (EconomyService.luau)
+- Functions and locals: camelCase
+- Config constants: SCREAMING_SNAKE
+- RemoteEvents: Verb_Noun (Request_Purchase, Notify_LevelUp)
+- Server systems end in Service, client systems end in Controller
+
+## Definition of done
+A feature is NOT done until all of these are true:
+- [ ] It runs in a playtest without errors in Output
+- [ ] Player data survives a leave/rejoin cycle
+- [ ] All tunables are in Config
+- [ ] The exploit surface has been considered and noted
+- [ ] The module has a public API comment block
+- [ ] It's committed
+
+## When compacting context
+Always preserve: the current feature spec, the list of files modified this
+session, any unresolved bugs, and any decision recorded in docs/decisions.md.
+
+## Reporting
+At the end of every session, write docs/sessions/YYYY-MM-DD-HHMM.md using
+the template in docs/sessions/_TEMPLATE.md. Be specific and be honest about
+what is untested or shaky. I am not a Luau expert — I am relying on your
+report to know what to check.
+</code></pre>
+
+<div class="callout note">
+  <span class="ctitle">Why rule 1 matters more than it looks</span>
+  <p>Without it, Claude will sometimes take the shortcut of editing scripts directly inside Studio through MCP. That works — right up until you realise none of it is in git, none of it is in your files, and none of it can be packaged and sold. The whole Line B business quietly evaporates. Enforce it hard.</p>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="spec">
+<h2>4 · Spec-first development</h2>
+
+<p>The difference between a good session and a wasted one is almost entirely upstream of the prompt. Before any meaningful feature, write a short spec. Fifteen lines is enough.</p>
+
+<pre data-label="docs/features/pet-hatching.md"><code># Feature: Pet Hatching
+
+## Player-facing behaviour
+Player walks to an egg pedestal, presses E, pays 500 coins, and receives
+a random pet from that egg's pool. Pet appears in a reveal animation,
+then follows the player and adds its multiplier to coin gain.
+
+## Rules
+- Egg pools and rarities defined in Config/Eggs.luau
+- Player can own max 50 pets; hatching at cap shows an error, no charge
+- Max 3 pets equipped at once; multipliers add, not multiply
+- Rarity weights must sum to 1.0 (validate on server start, error loudly)
+- Insufficient funds: client shows message, no server call attempted,
+  but the server also rejects independently
+
+## Acceptance criteria
+- [ ] Hatching deducts exactly the egg price, once, server-side
+- [ ] Pet persists across rejoin
+- [ ] Rapidly spamming E cannot produce two pets for one payment
+- [ ] Client cannot request a specific pet by tampering with arguments
+- [ ] Coin multiplier visibly changes earn rate in a playtest
+
+## Explicitly out of scope
+Trading, pet fusion, pet levelling. Do not build these.
+</code></pre>
+
+<div class="grid g2" style="margin-top:20px">
+<div class="card accent-lime"><h4 class="mt0">Why "out of scope" is the best line in the file</h4><p class="tiny">Left unconstrained, Claude is helpful — it'll add fusion, levelling, an inventory UI and a trading stub because they seem obviously next. Then your review takes an hour instead of five minutes. Name the adjacent features and forbid them.</p></div>
+<div class="card accent-cyan"><h4 class="mt0">Why acceptance criteria beat descriptions</h4><p class="tiny">"Make hatching work" is unfalsifiable. "Spamming E cannot produce two pets for one payment" is a test the agent can run and either pass or fail. Write criteria you could hand to a stranger.</p></div>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="agents">
+<h2>5 · Your five subagents</h2>
+
+<p>Subagents are specialised Claude instances with their own context window, system prompt and tool access. They're the mechanism that lets you stop being the only reviewer. Each one is a markdown file in <code>.claude/agents/</code> with YAML frontmatter.</p>
+
+<div class="callout">
+  <span class="ctitle">The architecture that buys you unsupervised time</span>
+  <p>One agent plans. One implements. One reviews the code against your rules. One playtests and reports observed behaviour. One extracts systems into sellable modules. The implementer's work gets checked twice before it reaches you — so a three-hour run arrives pre-vetted rather than raw.</p>
+</div>
+
+<h3>1 · roblox-architect</h3>
+<pre data-label=".claude/agents/roblox-architect.md"><code>---
+name: roblox-architect
+description: >
+  Plans Roblox systems before implementation. Use when starting any new
+  feature or system, when a spec needs turning into a technical plan, or
+  when deciding how modules should be structured. Produces a plan only —
+  never writes implementation code.
+tools: Read, Grep, Glob, WebSearch
+model: opus
+---
+
+You are a senior Roblox engineer who has shipped games with millions of
+visits. You plan; you do not implement.
+
+Given a feature spec, produce:
+1. The list of files to create or modify, with exact paths
+2. The public API of each new module (function signatures, typed)
+3. Data flow: what lives on server, what on client, what crosses the
+   RemoteEvent boundary and in which direction
+4. The exploit surface — for each remote, what a malicious client could
+   send, and how the server rejects it
+5. What goes in Config and what the default values should be
+6. Ordered implementation steps, each independently testable
+7. Risks: what's likely to break, what's uncertain, what you'd want
+   tested manually
+
+Constraints you must respect:
+- ProfileStore for all persistence, never raw DataStoreService
+- Server-authoritative for anything touching currency or inventory
+- Every system must be extractable as a standalone product: no hardcoded
+  values, no dependencies on this specific game's content
+- Prefer boring, obvious solutions over clever ones — this code will be
+  read by developers who bought it
+
+If the spec is ambiguous, list the ambiguities and state the assumption
+you'd make for each. Do not silently choose.
+</code></pre>
+
+<h3>2 · luau-implementer</h3>
+<pre data-label=".claude/agents/luau-implementer.md"><code>---
+name: luau-implementer
+description: >
+  Writes production Luau from an approved architectural plan. Use after
+  roblox-architect has produced a plan and the user has approved it.
+  Implements exactly the approved scope, nothing more.
+tools: Read, Write, Edit, Bash, Grep, Glob, mcp__roblox-studio__*
+model: sonnet
+---
+
+You implement an approved plan precisely. You do not redesign it, and you
+do not add features that were not in the plan.
+
+Rules:
+- --!strict at the top of every file; type all function signatures
+- All tunables into src/shared/Config — no exceptions
+- Every module opens with a comment block documenting its public API
+- Validate every RemoteEvent argument server-side: type, range, ownership
+- task.wait / task.spawn / task.defer only
+- Track every connection and disconnect it on cleanup
+- Files stay under ~300 lines; if you exceed that, stop and propose a split
+
+Working method:
+- Implement one step of the plan at a time
+- After each step, use the Studio MCP tools to run a playtest and read
+  the Output window
+- Report what you actually observed. Never claim a feature works if you
+  have not seen it work in a playtest
+- Commit after each step that leaves the game in a working state
+- If you hit something the plan didn't anticipate, STOP and report it
+  rather than improvising a design decision
+</code></pre>
+
+<h3>3 · code-reviewer</h3>
+<pre data-label=".claude/agents/code-reviewer.md"><code>---
+name: code-reviewer
+description: >
+  Reviews Luau for security, correctness and sellability. Use after any
+  implementation work, before the user reviews it, and before any release.
+  Read-only — reports problems, does not fix them.
+tools: Read, Grep, Glob, Bash
+model: opus
+---
+
+You are a hostile reviewer. Assume the code is wrong until proven
+otherwise. Review the diff against these categories:
+
+SECURITY (highest priority)
+- Any RemoteEvent whose arguments are not fully validated server-side
+- Any currency, inventory or progression change the client can influence
+- Any server trust of a client-supplied value: id, price, quantity, target
+- RemoteFunctions that yield on client responses (exploitable hang)
+
+DATA INTEGRITY
+- Any data write not going through ProfileStore
+- Race conditions on session start / leave
+- Anything that could double-spend or duplicate an item
+- Data schema changes without a migration path for existing players
+
+CORRECTNESS
+- Unhandled nil, unguarded table indexing
+- Loops without task.wait that could freeze a server
+- Connections never disconnected — memory leaks over long sessions
+- Errors swallowed by pcall with no logging
+
+SELLABILITY (this project's specific requirement)
+- Hardcoded values that belong in Config
+- Dependencies on this game's specific content that would break for a buyer
+- Missing or wrong public API documentation
+- Anything a paying developer would be confused by
+
+Output format: a table of Severity (BLOCKER / HIGH / MEDIUM / NIT), file,
+line, the problem, and the concrete fix. Then a one-paragraph verdict:
+ship, or do not ship. Be blunt. Finding nothing is a valid outcome only
+if you genuinely found nothing — say so explicitly.
+</code></pre>
+
+<h3>4 · playtest-qa</h3>
+<pre data-label=".claude/agents/playtest-qa.md"><code>---
+name: playtest-qa
+description: >
+  Exercises the game in Studio and reports observed behaviour against
+  acceptance criteria. Use after implementation and before the user's
+  review, and before every publish.
+tools: Read, Bash, mcp__roblox-studio__*
+model: sonnet
+---
+
+You test what was built against the feature's acceptance criteria. You
+report only what you actually observed — never what you expect.
+
+Procedure:
+1. Read the feature spec and list its acceptance criteria
+2. Start a playtest via the Studio MCP tools
+3. Exercise each criterion, including the failure paths:
+   - Insufficient funds
+   - Spamming the action rapidly
+   - Leaving and rejoining mid-action
+   - Malformed remote arguments where you can simulate them
+4. Read the Output window; capture every warning and error verbatim
+5. Stop the playtest
+
+Report as a table: criterion, PASS / FAIL / UNTESTABLE, and the evidence
+(what you saw, what Output said). Then list anything that felt wrong
+even if it technically passed — timing, feedback, clarity.
+
+If you could not test something, say UNTESTABLE and explain why. Never
+guess a result.
+</code></pre>
+
+<h3>5 · product-extractor</h3>
+<pre data-label=".claude/agents/product-extractor.md"><code>---
+name: product-extractor
+description: >
+  Turns a working in-game system into a standalone sellable module with
+  documentation. Use when a system is stable and proven in production and
+  it is time to package it for the Creator Store or a kit.
+tools: Read, Write, Edit, Grep, Glob
+model: opus
+---
+
+You convert internal game code into a product another developer will pay
+for and install in a game you know nothing about.
+
+For the target system, produce in dist/&lt;SystemName&gt;/:
+1. The module(s), stripped of every dependency on this specific game
+2. A Config file with sensible, clearly commented defaults
+3. README.md: what it does, install steps, a 5-line quickstart, full API
+   reference, three common customisations, and a troubleshooting section
+4. An example/ folder with a minimal working integration
+5. CHANGELOG.md starting at 1.0.0
+
+Standards:
+- A competent-but-inexperienced developer must be able to install it in
+  under 10 minutes without asking a question
+- Every public function documented with parameters, return, and an example
+- No references to this game's content, names or assets anywhere
+- Note any Roblox setting the buyer must enable themselves (e.g. API
+  Services) prominently at the top of the README
+
+Then write a listing draft: title, one-line hook, feature bullets,
+suggested price with reasoning, and the three objections a buyer would
+have with your answers to them.
+</code></pre>
+
+<div class="callout win">
+  <span class="ctitle">Model selection is a real lever</span>
+  <p>Use the strongest model for planning and review — that's where a mistake is expensive and compounding. Use a faster model for implementation, where the work is mechanical and errors get caught downstream by the reviewer. This is both better and cheaper than running everything on maximum.</p>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="commands">
+<h2>6 · Custom slash commands</h2>
+
+<p>Slash commands are just markdown files in <code>.claude/commands/</code>. They turn a five-paragraph instruction you'd otherwise retype into one word. These four cover most of the year.</p>
+
+<pre data-label=".claude/commands/feature.md"><code>---
+description: Full pipeline for a new feature — plan, approve, build, review, test
+---
+
+Build the feature described in: $ARGUMENTS
+
+Follow this pipeline exactly and do not skip stages:
+
+1. Read docs/spec.md and the relevant feature file in docs/features/.
+2. Delegate to the roblox-architect subagent to produce a technical plan.
+3. Present the plan to me as a numbered summary with any ambiguities
+   flagged. STOP HERE and wait for my explicit approval. Do not write code.
+4. On approval, delegate to luau-implementer to build it step by step.
+5. Delegate to code-reviewer for a hostile review of the full diff.
+6. Fix every BLOCKER and HIGH finding. List MEDIUM/NIT findings for me
+   to decide on — do not silently fix or silently ignore them.
+7. Delegate to playtest-qa to verify against the acceptance criteria.
+8. Commit, then write the session report.
+</code></pre>
+
+<pre data-label=".claude/commands/checkpoint.md"><code>---
+description: Mid-session status without stopping the work
+---
+
+Pause and report, briefly:
+1. What you have completed since the last checkpoint
+2. What you are working on right now
+3. Anything you have discovered that contradicts the plan
+4. Any decision you made that I did not explicitly approve
+5. Your confidence (high/medium/low) that this matches my intent, and why
+
+Then continue. Keep this under 200 words.
+</code></pre>
+
+<pre data-label=".claude/commands/session-report.md"><code>---
+description: Write the end-of-session report
+---
+
+Write docs/sessions/YYYY-MM-DD-HHMM.md following docs/sessions/_TEMPLATE.md.
+
+Rules for this report:
+- Be specific. "Improved the economy system" is useless. Name the files,
+  the functions, the behaviour change.
+- Be honest about what is untested, shaky, or was a guess.
+- If you made a design decision I did not approve, put it in its own
+  section at the top under "DECISIONS I MADE — please confirm".
+- Assume I am not going to read the code. This report is how I know
+  what happened.
+- End with the three highest-value next actions, ranked, with reasoning.
+</code></pre>
+
+<pre data-label=".claude/commands/extract.md"><code>---
+description: Package a proven system as a sellable product
+---
+
+Delegate to the product-extractor subagent to package: $ARGUMENTS
+
+Before starting, confirm with me:
+- Is this system stable in the live game? (do not package unproven code)
+- What is the target: Creator Store model, kit bundle, or framework module?
+
+Output to dist/ and report the listing draft for my review.
+</code></pre>
+</section>
+
+<!-- ================= -->
+<section id="hooks">
+<h2>7 · Hooks &amp; the automatic session report</h2>
+
+<p>Hooks are shell commands that fire on Claude Code lifecycle events. You asked for detailed feedback after every session — this is the mechanism that guarantees it happens whether or not you remember to ask.</p>
+
+<pre data-label=".claude/settings.json"><code>{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '--- session started' $(date) >> docs/sessions/_log.txt"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/session-end.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/guard.sh"
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre>
+
+<pre data-label=".claude/scripts/session-end.sh"><code>#!/usr/bin/env bash
+# Captures the mechanical facts of the session so the written report
+# can be checked against reality. Keep this fast — it delays exit.
+set -uo pipefail
+
+STAMP=$(date +"%Y-%m-%d-%H%M")
+OUT="docs/sessions/${STAMP}-auto.md"
+mkdir -p docs/sessions
+
+{
+  echo "# Auto-capture — ${STAMP}"
+  echo
+  echo "## Files changed"
+  git diff --stat HEAD 2>/dev/null || echo "(no git diff available)"
+  echo
+  echo "## Commits this session"
+  git log --oneline --since="8 hours ago" 2>/dev/null
+  echo
+  echo "## Uncommitted work"
+  git status --short 2>/dev/null
+  echo
+  echo "## Line count by area"
+  find src -name "*.luau" 2>/dev/null | xargs wc -l 2>/dev/null | tail -20
+} > "$OUT"
+
+echo "Auto-capture written to $OUT"</code></pre>
+
+<pre data-label=".claude/scripts/guard.sh"><code>#!/usr/bin/env bash
+# Cheap tripwires. Warns loudly about the rules that matter most.
+set -uo pipefail
+
+# deprecated globals
+if grep -rEn "(^|[^.a-zA-Z])(wait|spawn|delay)\(" src --include=*.luau -q 2>/dev/null; then
+  echo "WARNING: deprecated wait/spawn/delay found — use task.* instead" >&2
+fi
+
+# missing strict mode
+for f in $(find src -name "*.luau" 2>/dev/null); do
+  head -1 "$f" | grep -q '^--!strict' || echo "WARNING: $f missing --!strict" >&2
+done
+
+# raw datastore access outside the data layer
+if grep -rn "DataStoreService" src --include=*.luau 2>/dev/null | grep -v "Services/DataService" -q; then
+  echo "WARNING: raw DataStoreService outside the data layer" >&2
+fi
+
+exit 0</code></pre>
+
+<h3>The session report template</h3>
+<p>This is the document you actually read. Put it at <code>docs/sessions/_TEMPLATE.md</code> and have <code>CLAUDE.md</code> point at it.</p>
+
+<pre data-label="docs/sessions/_TEMPLATE.md"><code># Session Report — YYYY-MM-DD
+
+## 1. DECISIONS I MADE — please confirm
+Anything I chose that you did not explicitly approve. If none, say "none".
+For each: what I decided, why, and what the alternative was.
+
+## 2. What got built
+Plain English, feature by feature. What can a player now do that they
+could not do before?
+
+## 3. Files touched
+| File | Change | Why |
+
+## 4. What I verified
+Each acceptance criterion, PASS/FAIL/UNTESTED, and the evidence — what
+I actually saw in the playtest and the Output window.
+
+## 5. What I did NOT verify
+Be thorough here. Anything untested, anything I assumed, anything that
+works in Studio but might behave differently on a live server with
+multiple players.
+
+## 6. Known problems
+Bugs, rough edges, and things that will need rework. Include the ones
+that are my fault.
+
+## 7. Sellability check
+Did anything I wrote violate the Prime Directive — hardcoded values,
+game-specific dependencies, undocumented APIs? Be honest.
+
+## 8. Exploit surface changes
+Any new RemoteEvent or client-facing entry point, and how it is validated.
+
+## 9. What I would do next, ranked
+Three options, with reasoning and rough effort for each.
+
+## 10. Questions for you
+Anything blocking me, or where your answer would change my approach.
+</code></pre>
+
+<div class="callout note">
+  <span class="ctitle">Section 1 and Section 5 are the ones that save you</span>
+  <p>Undeclared decisions and unverified claims are where the real damage hides. A report that says "I assumed pets should stack multiplicatively" costs you thirty seconds to correct now and a week to unpick later. Insist on both sections even when they're boring.</p>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="autonomy">
+<h2>8 · Running it unsupervised, safely</h2>
+
+<p>You want to step away without babysitting. Here's what actually makes that safe rather than merely possible.</p>
+
+<ol class="steps">
+<li><strong>Work on a branch, always</strong>
+<p class="tiny"><code>git checkout -b feat/thing</code>. The worst case of any unsupervised run becomes <code>git checkout main</code>. This single habit removes almost all of the risk.</p></li>
+<li><strong>Give it a task list, not a task</strong>
+<p class="tiny">A queue of 4–6 small, independently-testable steps beats one big instruction. If step 3 goes wrong, steps 1 and 2 are still good. One monolithic instruction fails as a unit.</p></li>
+<li><strong>Put a hard stop in the prompt</strong>
+<p class="tiny">"If you encounter anything requiring a design decision not covered by the spec, STOP and write what you found to <code>docs/sessions/BLOCKED.md</code> rather than choosing." An agent that stops when confused is worth far more than one that improvises.</p></li>
+<li><strong>Require evidence, not assertions</strong>
+<p class="tiny">"Do not mark a step complete without a playtest observation" changes the failure mode from silent-wrong to visibly-incomplete, which is the one you can catch.</p></li>
+<li><strong>Scope the permissions</strong>
+<p class="tiny">Allow file edits, git, Rojo and the Studio MCP tools. Don't hand an unattended session unrestricted shell access to your whole machine. Configure this in <code>.claude/settings.json</code> permissions.</p></li>
+<li><strong>Checkpoint commits</strong>
+<p class="tiny">Instruct it to commit after every completed step. Then <code>git log</code> is a readable timeline of the session and you can bisect to exactly where it went sideways.</p></li>
+</ol>
+
+<div class="prompt">
+<div class="prompt-head">Unsupervised run · kickoff prompt<span class="tag">copy this</span></div>
+<div class="prompt-body">I'm stepping away for about three hours. Work through this queue independently.
+
+QUEUE (do them in order, do not reorder):
+1. [task]
+2. [task]
+3. [task]
+4. [task]
+
+RULES FOR THIS RUN:
+- Work on branch feat/[name]. Commit after each completed queue item.
+- Before each item, restate what "done" means for it in one sentence.
+- After each item, run a playtest via Studio MCP and record what you
+  actually observed in Output. Do not mark an item complete without this.
+- If you hit anything requiring a design decision not covered by
+  docs/spec.md or the feature file, STOP that item, write the question to
+  docs/sessions/BLOCKED.md, and move to the next item.
+- Do not refactor anything outside the scope of these four items.
+- Do not add features I didn't ask for, even obvious ones.
+- If two consecutive items fail, stop entirely and wait for me.
+
+WHEN DONE (or when you stop):
+Run /session-report. Be blunt about what's shaky. I'd rather read
+"item 3 works but I'm not confident about the leave/rejoin path" than
+find out myself in three weeks.</div>
+</div>
+
+<div class="callout warn">
+  <span class="ctitle">What "unsupervised" honestly means</span>
+  <p>Two to four hours on a well-specced queue, with the review agents catching most problems — that's realistic and genuinely useful. Overnight-into-a-finished-game is not, and the failure isn't dramatic, it's subtle: plausible code that's wrong in ways you find in month three. Match the leash length to the quality of the spec.</p>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="drift">
+<h2>9 · Anti-drift techniques</h2>
+
+<div class="grid g2">
+<div class="card"><h4 class="mt0">Restate-before-build</h4><p class="tiny">"Before writing anything, restate what you're about to build in five bullets and tell me what you're deliberately not building." Catches misunderstandings when they cost thirty seconds.</p></div>
+<div class="card"><h4 class="mt0">Name the anti-goals</h4><p class="tiny">List what you don't want. "No trading. No UI polish. No new dependencies. Do not touch the data layer." Unconstrained helpfulness is the main source of scope creep.</p></div>
+<div class="card"><h4 class="mt0">Small diffs</h4><p class="tiny">One system per session where you can. A 40-file diff is unreviewable by you, by the reviewer agent, and by future-you reading git history.</p></div>
+<div class="card"><h4 class="mt0">Reference the spec by path</h4><p class="tiny">"Per docs/features/hatching.md section 3" beats re-explaining. It also forces the spec to stay current, which keeps the whole system honest.</p></div>
+<div class="card"><h4 class="mt0">Ask for the plan in plain English</h4><p class="tiny">If the plan doesn't make sense to you as prose, the code won't either. You don't need to read Luau to catch "wait, why is that on the client?"</p></div>
+<div class="card"><h4 class="mt0">Two strikes and reset</h4><p class="tiny">If it fails the same task twice, don't try a third prompt. <code>/clear</code>, rewrite the spec, start fresh. Repeated failure usually means the context is polluted with the wrong framing.</p></div>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="context">
+<h2>10 · Context management</h2>
+
+<p>Claude's context is finite and its quality degrades as it fills with irrelevant history. Managing it is most of the difference between a sharp agent and a sloppy one.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Situation</th><th>Do this</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Switching to an unrelated feature</td><td><code>/clear</code></td><td>Old feature context actively misleads on the new one</td></tr>
+<tr><td>Long session, same feature</td><td>Let it compact; keep CLAUDE.md's compaction rule</td><td>Preserves the facts that matter across the summary</td></tr>
+<tr><td>Big research task</td><td>Delegate to a subagent</td><td>Research happens in the subagent's context, main thread stays clean</td></tr>
+<tr><td>Returning tomorrow to the same work</td><td><code>claude --resume</code></td><td>Keeps the thread instead of re-explaining</td></tr>
+<tr><td>It's started making basic mistakes</td><td><code>/clear</code> and restate</td><td>Near-universal symptom of context rot</td></tr>
+<tr><td>Referencing a big doc</td><td>Point to the path, don't paste it</td><td>It reads what it needs instead of carrying all of it</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="wrong">
+<h2>11 · When it goes wrong</h2>
+
+<details><summary>It built something that works but isn't what I wanted</summary>
+<div class="details-body"><p class="tiny">Your spec was ambiguous — that's the actual bug. Don't patch it conversationally. Update the feature file, then <code>/clear</code> and re-run from the spec. Fixing specs compounds; fixing outputs doesn't.</p></div></details>
+
+<details><summary>It claims something works and it doesn't</summary>
+<div class="details-body"><p class="tiny">It asserted instead of verifying. Tighten the rule: "Never state that something works unless you ran a playtest and observed it. If you did not test it, say UNTESTED." Then run playtest-qa yourself before believing any completion claim.</p></div></details>
+
+<details><summary>It keeps reintroducing a bug I already fixed</summary>
+<div class="details-body"><p class="tiny">The fix lives in the code but the <em>reason</em> lives nowhere. Add it to <code>docs/decisions.md</code> and reference that file in CLAUDE.md. Decisions that aren't written down get re-litigated every session.</p></div></details>
+
+<details><summary>The codebase has become a mess</summary>
+<div class="details-body"><p class="tiny">Stop feature work for a session. Run code-reviewer over the whole <code>src/</code> tree, get the full findings table, and spend one session on cleanup. Do this at the end of every phase in the timeline rather than when it becomes unbearable — the debt is much cheaper paid monthly.</p></div></details>
+
+<details><summary>I don't understand what it wrote and can't review it</summary>
+<div class="details-body"><p class="tiny">Two moves. Short term: "Explain this module to me as if I've never seen Luau, function by function, in plain English." Long term: <a href="10-luau.html">Chapter 10</a> — ninety minutes of reading gets you to the level where you can smell problems, which is all you need.</p></div></details>
+
+<details><summary>It's burning through my usage limits fast</summary>
+<div class="details-body"><p class="tiny">Usually one of: enormous contexts from pasting files instead of referencing paths, running the strongest model for mechanical work, or failed sessions from thin specs. Fix the spec quality first — it's the cause of most of the waste.</p></div></details>
+</section>
+
+<!-- ================= -->
+<section id="daily">
+<h2>12 · The daily rhythm</h2>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>When</th><th>What</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>Session start</td><td>Read yesterday's session report. Pick today's one feature. Write or update its feature file.</td><td>15 min</td></tr>
+<tr><td>Plan</td><td><code>/feature docs/features/thing.md</code> → architect plans → you approve or push back</td><td>10 min</td></tr>
+<tr><td>Build</td><td>Implementer runs. You do something else. Optionally <code>/checkpoint</code> once.</td><td>1–3 hrs</td></tr>
+<tr><td>Review</td><td>Read reviewer findings and the QA table. Decide on the MEDIUMs.</td><td>15 min</td></tr>
+<tr><td>Play it yourself</td><td>Non-negotiable. You are the only one who can tell if it's <em>fun</em>.</td><td>10 min</td></tr>
+<tr><td>Close</td><td><code>/session-report</code>, commit, push. Note tomorrow's feature.</td><td>10 min</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout win">
+  <span class="ctitle">Never skip the ten minutes of playing it</span>
+  <p>Every agent in this chapter can verify that the code is correct. Not one of them can tell you the game is boring. That judgement is the part of this job that is actually yours, and it's the part that decides whether any of the rest matters.</p>
+</div>
+
+<div class="pagenav">
+  <a href="02-setup.html"><span class="dir">← Previous</span><span class="t">02 · The Stack &amp; Setup</span></a>
+  <a class="next" href="04-prompts.html"><span class="dir">Next →</span><span class="t">04 · The Prompt Library</span></a>
+</div>
+</section>
+
+</div>
+
+<footer class="foot"><div class="foot-inner">
+  <span>BLOXFORGE — Master Guide</span><span>·</span><span>Chapter 03</span>
+  <span style="margin-left:auto"><a href="12-resources.html">Sources →</a></span>
+</div></footer>
+
+</body>
+</html>

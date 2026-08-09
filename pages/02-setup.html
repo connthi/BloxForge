@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 · The Stack &amp; Setup — BLOXFORGE</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="24" fill="#12162c"/><rect x="26" y="26" width="48" height="48" rx="10" fill="url(#m)"/><defs><linearGradient id="m" x1="26" y1="26" x2="74" y2="74"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
+      BLOXFORGE
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="01-strategy.html">Strategy</a>
+      <a href="02-setup.html" class="active">Setup</a>
+      <a href="03-vibecoding.html">Vibecoding</a>
+      <a href="04-prompts.html">Prompts</a>
+      <a href="05-games.html">Games</a>
+      <a href="06-timeline.html">Timeline</a>
+      <a href="07-monetization.html">Money</a>
+      <a href="08-growth.html">Growth</a>
+      <a href="09-backend.html">The Product</a>
+      <a href="10-luau.html">Luau</a>
+      <a href="11-costs.html">Costs</a>
+      <a href="12-resources.html">Resources</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">◆ Chapter 02 · ~3 hours</span>
+    <h1>The Stack &amp; <span class="gradient-text">Setup</span></h1>
+    <p class="lede">Everything installed, connected and verified — written for someone who has never opened Roblox Studio. Follow it in order. By the end, Claude will be able to build inside your game while you watch.</p>
+  </div>
+</header>
+
+<div class="narrow page">
+
+<div class="toc">
+  <div class="toc-title">In this chapter</div>
+  <ol>
+    <li><a href="#arch">How the pieces fit</a></li>
+    <li><a href="#accounts">Accounts &amp; prerequisites</a></li>
+    <li><a href="#studio">Roblox Studio</a></li>
+    <li><a href="#claude">Claude Code</a></li>
+    <li><a href="#mcp">The Studio MCP bridge</a></li>
+    <li><a href="#rojo">Rojo + VS Code</a></li>
+    <li><a href="#git">Git &amp; the safety net</a></li>
+    <li><a href="#skeleton">Project skeleton</a></li>
+    <li><a href="#verify">Verification gauntlet</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+    <li><a href="#cowork">Cowork vs Claude Code</a></li>
+  </ol>
+</div>
+
+<!-- ================= -->
+<section id="arch">
+<h2>1 · How the pieces fit together</h2>
+
+<p>Four things are running at once. Understanding the shape of it makes every later problem diagnosable.</p>
+
+<figure>
+<svg viewBox="0 0 900 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture diagram of Claude Code, Rojo, files and Roblox Studio">
+<defs>
+  <linearGradient id="bgz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e1226"/><stop offset="1" stop-color="#080a14"/></linearGradient>
+</defs>
+<rect width="900" height="460" rx="16" fill="url(#bgz)"/>
+
+<!-- Claude Code -->
+<rect x="50" y="60" width="230" height="120" rx="14" fill="#101a2e" stroke="#22d3ee" stroke-width="2"/>
+<text x="165" y="96" fill="#22d3ee" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">CLAUDE CODE</text>
+<text x="165" y="120" fill="#c3c8e6" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">runs in your terminal</text>
+<text x="165" y="140" fill="#8b92b8" font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">writes files · runs git</text>
+<text x="165" y="158" fill="#8b92b8" font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">calls the MCP tools</text>
+
+<!-- Files -->
+<rect x="335" y="60" width="230" height="120" rx="14" fill="#151030" stroke="#a78bfa" stroke-width="2"/>
+<text x="450" y="96" fill="#a78bfa" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">YOUR REPO</text>
+<text x="450" y="120" fill="#c3c8e6" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">src/*.luau on disk</text>
+<text x="450" y="140" fill="#8b92b8" font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">version controlled</text>
+<text x="450" y="158" fill="#8b92b8" font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">the source of truth</text>
+
+<!-- Studio -->
+<rect x="620" y="60" width="230" height="120" rx="14" fill="#1d1024" stroke="#f472b6" stroke-width="2"/>
+<text x="735" y="96" fill="#f472b6" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700" text-anchor="middle">ROBLOX STUDIO</text>
+<text x="735" y="120" fill="#c3c8e6" font-family="Inter, sans-serif" font-size="12" text-anchor="middle">the live game tree</text>
+<text x="735" y="140" fill="#8b92b8" font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">playtest · publish</text>
+<text x="735" y="158" fill="#8b92b8" font-family="Inter, sans-serif" font-size="11.5" text-anchor="middle">MCP server on :3004</text>
+
+<!-- arrows -->
+<path d="M282 105 H 331" stroke="#22d3ee" stroke-width="2"/><polygon points="333,105 321,100 321,110" fill="#22d3ee"/>
+<text x="306" y="94" fill="#646b91" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">writes</text>
+
+<path d="M567 105 H 616" stroke="#a3e635" stroke-width="2" stroke-dasharray="4 4"/><polygon points="618,105 606,100 606,110" fill="#a3e635"/>
+<path d="M616 140 H 569" stroke="#a3e635" stroke-width="2" stroke-dasharray="4 4"/><polygon points="567,140 579,135 579,145" fill="#a3e635"/>
+<text x="592" y="94" fill="#a3e635" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">ROJO</text>
+<text x="592" y="168" fill="#646b91" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">live sync</text>
+
+<!-- MCP arc -->
+<path d="M165 184 C 165 300, 735 300, 735 186" stroke="#fbbf24" stroke-width="2.5" fill="none"/>
+<polygon points="735,182 729,196 741,196" fill="#fbbf24"/>
+<rect x="352" y="272" width="196" height="46" rx="12" fill="#1c1708" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="450" y="292" fill="#fbbf24" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">MCP BRIDGE</text>
+<text x="450" y="309" fill="#8b92b8" font-family="Inter, sans-serif" font-size="10.5" text-anchor="middle">Claude inspects &amp; edits the live tree</text>
+
+<!-- You -->
+<rect x="335" y="368" width="230" height="62" rx="14" fill="#0f1428" stroke="#8b92b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="450" y="393" fill="#e9ecfb" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" text-anchor="middle">YOU</text>
+<text x="450" y="412" fill="#8b92b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">spec · review · playtest · decide</text>
+<path d="M450 366 V 322" stroke="#8b92b8" stroke-width="1.5" stroke-dasharray="4 4"/>
+</svg>
+<figcaption>Files on disk are the source of truth. Rojo mirrors them into Studio. MCP lets Claude see and touch the live game.</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Piece</th><th>What it's for</th><th>Could you skip it?</th></tr></thead>
+<tbody>
+<tr><td><strong>Roblox Studio</strong></td><td>The engine, editor, playtest and publish target</td><td>No</td></tr>
+<tr><td><strong>Claude Code</strong></td><td>The agent that writes and refactors the code</td><td>No — this is the whole premise</td></tr>
+<tr><td><strong>Studio MCP server</strong></td><td>Lets Claude read the game tree, insert objects, run code, read errors</td><td>Technically yes, but you'd lose most of the speed advantage</td></tr>
+<tr><td><strong>Rojo</strong></td><td>Two-way sync between files on disk and Studio</td><td>Not if you want version control or a sellable codebase</td></tr>
+<tr><td><strong>Git + GitHub</strong></td><td>Undo button for an autonomous agent; also where your product lives later</td><td>Absolutely not — this is your safety net</td></tr>
+<tr><td><strong>VS Code + Luau LSP</strong></td><td>Where you read what Claude wrote, with type checking</td><td>Recommended</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="accounts">
+<h2>2 · Accounts &amp; prerequisites</h2>
+
+<ol class="steps">
+<li><strong>A Roblox account with 2FA enabled</strong>
+<p class="tiny">This account will eventually hold real money. Turn on two-factor authentication before anything else: Settings → Security. Use an authenticator app, not SMS.</p></li>
+<li><strong>Age verification (do it now, it takes days sometimes)</strong>
+<p class="tiny">Required for DevEx payouts later, and relevant to the higher 18+ DevEx rate. Start it early so it isn't blocking you at the moment you first want to cash out.</p></li>
+<li><strong>A Roblox group for the studio</strong>
+<p class="tiny">Costs 100 Robux. Publish games under the group, not your personal account — it looks professional, lets collaborators in with scoped permissions, and separates business from personal. <span class="badge amber">Caveat</span> Creator Store <em>models</em> must currently be sold from an individual account, not a group. So: games under the group, sellable models under your personal account.</p></li>
+<li><strong>A GitHub account</strong>
+<p class="tiny">Free. You'll want it for code, for this guide, and eventually for delivering the paid framework to subscribers via private repo access.</p></li>
+<li><strong>A Claude subscription</strong>
+<p class="tiny">Pro at $20/month is the right starting point. Typical Roblox project usage lands around $5–15/month of value, so Pro covers it. Move to Max ($100/$200) only if you're genuinely running long agent sessions daily and hitting limits — don't pre-buy capacity you haven't needed yet.</p></li>
+<li><strong>A machine that can run Studio</strong>
+<p class="tiny">Windows or macOS. Studio is not available on Linux (Wine setups exist and are a distraction). 8GB RAM minimum, 16GB comfortable.</p></li>
+</ol>
+</section>
+
+<!-- ================= -->
+<section id="studio">
+<h2>3 · Roblox Studio</h2>
+
+<ol class="steps">
+<li><strong>Install</strong>
+<p class="tiny">Download from <a href="https://create.roblox.com/">create.roblox.com</a> and sign in. First launch takes a few minutes.</p></li>
+<li><strong>Create a baseline place</strong>
+<p class="tiny">New → Baseplate. Save it locally as <code>prototype-01.rbxl</code>. Don't publish yet.</p></li>
+<li><strong>Turn on the settings that matter</strong>
+<p class="tiny">File → Studio Settings (or Preferences on Mac):</p>
+<ul class="tiny">
+<li><strong>Script Editor → Auto-Indent / Auto-Complete:</strong> on</li>
+<li><strong>Studio → Enable Live Scripting / script analysis:</strong> on, so you see errors immediately</li>
+<li><strong>Studio → Output:</strong> pin the Output window open permanently (View → Output). You will live in it.</li>
+<li><strong>Game Settings → Security:</strong> enable <em>Allow HTTP Requests</em> and <em>Enable Studio Access to API Services</em>. The second one is required for DataStores to work in Studio testing, and forgetting it is the single most common "why doesn't my save work" moment.</li>
+</ul></li>
+<li><strong>Learn four windows and stop there</strong>
+<p class="tiny"><strong>Explorer</strong> (the object tree), <strong>Properties</strong>, <strong>Output</strong> (errors and prints), <strong>Toolbox</strong> (free assets). Everything else can wait. All are under the View tab.</p></li>
+</ol>
+
+<div class="callout warn">
+  <span class="ctitle">Enable API Services or nothing saves</span>
+  <p>Game Settings → Security → "Enable Studio Access to API Services". Without it, every DataStore call fails silently in Studio and you'll spend an afternoon debugging code that was fine.</p>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="claude">
+<h2>4 · Claude Code</h2>
+
+<p>Claude Code is a terminal application. If you've never used a terminal much, this is the least comfortable part of the setup and it lasts about ten minutes.</p>
+
+<pre data-label="install — macOS / Linux"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+
+<pre data-label="install — Windows (PowerShell)"><code>irm https://claude.ai/install.ps1 | iex</code></pre>
+
+<p>Then, from inside your project folder:</p>
+
+<pre data-label="first run"><code>cd path/to/your/project
+claude</code></pre>
+
+<p>It will walk you through signing in with your Claude account. Check the current install instructions at <a href="https://code.claude.com/docs/">code.claude.com/docs</a> if anything differs — this moves fast.</p>
+
+<h3>The five things to know on day one</h3>
+<div class="grid g2">
+<div class="card"><h4 class="mt0"><span class="kbd">Shift+Tab</span> — Plan mode</h4><p class="tiny">Makes Claude research and propose a plan <em>without editing anything</em>. Use it before every non-trivial feature. This one habit prevents most wasted sessions.</p></div>
+<div class="card"><h4 class="mt0"><span class="kbd">/clear</span> — Reset context</h4><p class="tiny">Between unrelated tasks, clear the conversation. A context full of a previous feature makes it worse at the next one, not better.</p></div>
+<div class="card"><h4 class="mt0"><span class="kbd">Esc</span> — Interrupt</h4><p class="tiny">Stop it mid-action the moment you see it going the wrong way. Cheaper than letting it finish and undoing.</p></div>
+<div class="card"><h4 class="mt0"><span class="kbd">#</span> — Add to memory</h4><p class="tiny">Starting a message with <code>#</code> writes that instruction into your project memory so it persists across sessions.</p></div>
+<div class="card"><h4 class="mt0"><span class="kbd">/mcp</span> — Check the bridge</h4><p class="tiny">Lists connected MCP servers. Your first debugging step whenever Claude claims it can't see Studio.</p></div>
+<div class="card"><h4 class="mt0"><span class="kbd">claude --resume</span></h4><p class="tiny">Picks up a previous session with its context intact. Useful across days on a long feature.</p></div>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="mcp">
+<h2>5 · The Studio MCP bridge</h2>
+
+<p>This is the piece that turns Claude from "writes code you paste in" into "operates your game engine". As of February 2026 Roblox ships an MCP server inside Studio itself, which removed the fiddly toolchain that used to be required.</p>
+
+<ol class="steps">
+<li><strong>Enable it in Studio</strong>
+<p class="tiny">File → Studio Settings → <strong>Beta Features</strong> → enable <strong>MCP Server</strong>. Restart Studio. It listens on <code>localhost:3004</code> by default.</p></li>
+<li><strong>Point Claude Code at it</strong>
+<p class="tiny">Register the server so Claude Code knows it exists:</p>
+<pre data-label="terminal"><code>claude mcp add roblox-studio --transport sse http://localhost:3004/sse</code></pre>
+<p class="tiny">Transport and path can differ between Studio versions — if that doesn't connect, check the Beta Feature's description in Studio for the exact endpoint it advertises, and see <a href="https://github.com/Roblox/studio-rust-mcp-server">Roblox's studio-rust-mcp-server repo</a> for the reference implementation and current setup notes.</p></li>
+<li><strong>Verify the handshake</strong>
+<p class="tiny">With Studio open, run <code>/mcp</code> inside Claude Code. You should see the Roblox server listed as connected, with its tools available.</p></li>
+<li><strong>Smoke test it</strong>
+<p class="tiny">Ask Claude: <em>"Using the Roblox Studio MCP tools, list the top-level children of the DataModel in my open place, then insert a bright red Part named TestCube at position (0, 10, 0)."</em> If a red cube appears in Studio, the bridge works and you are done with the hard part.</p></li>
+</ol>
+
+<div class="callout danger">
+  <span class="ctitle">Studio must be open and focused on the right place</span>
+  <p>The MCP server lives inside Studio. If Studio is closed, Claude silently loses those tools and will often improvise — writing files it hopes are right instead of checking. If Claude starts guessing about your game's structure, the first thing to check is whether Studio is actually running with the correct place open.</p>
+</div>
+
+<h3>Alternative and supplementary tools</h3>
+<div class="links">
+<a class="link-card" href="https://github.com/Roblox/studio-rust-mcp-server"><span class="dot"></span><span><span class="lc-t">Roblox studio-rust-mcp-server</span><span class="lc-d">Official reference MCP server. Use if the built-in beta isn't available on your version.</span></span></a>
+<a class="link-card" href="https://create.roblox.com/docs/assistant"><span class="dot"></span><span><span class="lc-t">Roblox Studio Assistant</span><span class="lc-d">Built into Studio, free, Roblox-accurate. Good for one-off "what does this property do" questions.</span></span></a>
+<a class="link-card" href="https://rojo.space/"><span class="dot"></span><span><span class="lc-t">Rojo</span><span class="lc-d">File sync. Covered next — this is what makes your code a real, versioned project.</span></span></a>
+<a class="link-card" href="https://code.claude.com/docs/en/mcp"><span class="dot"></span><span><span class="lc-t">Claude Code MCP docs</span><span class="lc-d">Reference for adding, scoping and debugging MCP servers.</span></span></a>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="rojo">
+<h2>6 · Rojo + VS Code</h2>
+
+<p>Rojo syncs <code>.luau</code> files on disk into the Studio object tree, live. Without it your code lives trapped inside a binary <code>.rbxl</code> file — unversionable, undiffable, and impossible to sell as a product later.</p>
+
+<ol class="steps">
+<li><strong>Install VS Code</strong>
+<p class="tiny"><a href="https://code.visualstudio.com/">code.visualstudio.com</a>. Then install two extensions: <strong>Rojo</strong> (by Roblox) and <strong>Luau Language Server</strong>. The Rojo extension can install the CLI and the Studio plugin for you, which is the least painful route.</p></li>
+<li><strong>Install the Rojo CLI</strong>
+<p class="tiny">If you'd rather do it manually:</p>
+<pre data-label="terminal"><code># Windows
+winget install Rojo.Rojo
+
+# macOS (Homebrew)
+brew install rojo
+
+# Any platform, via Rust
+cargo install rojo</code></pre>
+<p class="tiny">Verify with <code>rojo --version</code>. Full instructions: <a href="https://rojo.space/docs/v7/getting-started/installation/">rojo.space installation docs</a>.</p></li>
+<li><strong>Install the Rojo Studio plugin</strong>
+<p class="tiny">Either via the VS Code extension, or in Studio: Toolbox → Plugins → search "Rojo" → Install. Grant it the permissions it asks for.</p></li>
+<li><strong>Start the server and connect</strong>
+<pre data-label="terminal — in your project folder"><code>rojo serve</code></pre>
+<p class="tiny">Then in Studio, open the Rojo plugin panel and hit <strong>Connect</strong>. Saving a file in VS Code now updates Studio within milliseconds.</p></li>
+</ol>
+
+<div class="callout note">
+  <span class="ctitle">Mental model</span>
+  <p>Disk is the master copy. Studio is a live mirror you playtest in. Build things in files; use Studio for placing physical objects in the world, testing, and publishing. When those two ideas fight — someone edited a script directly in Studio — disk wins, and you re-sync.</p>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="git">
+<h2>7 · Git &amp; the safety net</h2>
+
+<div class="callout danger">
+  <span class="ctitle">This section is not optional</span>
+  <p>You are going to let an AI agent modify your codebase, sometimes for long stretches. Git is the difference between "that session went badly, revert it" and "that session went badly, rebuild the weekend." Set it up before your first real feature.</p>
+</div>
+
+<pre data-label="one-time setup"><code>cd your-project
+git init
+git branch -M main
+
+# tell git to ignore binaries and local junk
+cat &gt; .gitignore &lt;&lt;'EOF'
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+/build
+.DS_Store
+node_modules/
+EOF
+
+git add .
+git commit -m "chore: project skeleton"
+gh repo create my-roblox-studio --private --source=. --push</code></pre>
+
+<h3>The working rhythm</h3>
+<ol class="steps">
+<li><strong>Branch per feature</strong>
+<p class="tiny"><code>git checkout -b feat/data-persistence</code> before you start a session. If the session goes badly you delete the branch and lose nothing.</p></li>
+<li><strong>Commit at every green checkpoint</strong>
+<p class="tiny">Any time the game runs and does the thing, commit. Small commits give you fine-grained undo. Have Claude write them — it's good at conventional commit messages.</p></li>
+<li><strong>Never let a session run long without a commit</strong>
+<p class="tiny">Rule of thumb: if there's an hour of unreviewed agent work uncommitted, stop and review. This single rule caps the damage of any bad run at one hour.</p></li>
+<li><strong>Tag your releases</strong>
+<p class="tiny"><code>git tag v0.1-launch</code> when you publish. You'll want to know exactly what was live when the numbers changed.</p></li>
+</ol>
+</section>
+
+<!-- ================= -->
+<section id="skeleton">
+<h2>8 · The project skeleton</h2>
+
+<p>Create this structure on day one. It is the layout that makes systems extractable and sellable later — which, per <a href="01-strategy.html">Chapter 1</a>, is half the business.</p>
+
+<pre data-label="folder structure"><code>my-roblox-studio/
+├── default.project.json      # Rojo's map from files → Studio tree
+├── .gitignore
+├── CLAUDE.md                 # agent operating manual (Chapter 3)
+├── README.md
+├── docs/
+│   ├── spec.md               # what this game IS — the source of truth
+│   ├── decisions.md          # architecture decisions log
+│   └── sessions/             # auto-written session reports
+├── src/
+│   ├── server/               # ServerScriptService
+│   │   ├── init.server.luau
+│   │   └── Services/         # one file per server system
+│   ├── client/               # StarterPlayerScripts
+│   │   ├── init.client.luau
+│   │   └── Controllers/
+│   └── shared/               # ReplicatedStorage — used by both
+│       ├── Config/           # ALL tunable numbers live here
+│       ├── Modules/          # reusable, sellable systems
+│       └── Remotes/
+└── packages/                 # third-party (ProfileStore, etc.)</code></pre>
+
+<pre data-label="default.project.json"><code>{
+  "name": "MyRobloxStudio",
+  "tree": {
+    "$className": "DataModel",
+
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "Server": { "$path": "src/server" }
+    },
+
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Shared":   { "$path": "src/shared" },
+      "Packages": { "$path": "packages" }
+    },
+
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "Client": { "$path": "src/client" }
+      }
+    },
+
+    "Workspace":  { "$className": "Workspace", "$properties": { "FilteringEnabled": true } },
+    "Lighting":   { "$className": "Lighting" },
+    "SoundService": { "$className": "SoundService" }
+  }
+}</code></pre>
+
+<div class="callout win">
+  <span class="ctitle">The Config folder is the whole trick</span>
+  <p>Every tunable number — prices, multipliers, cooldowns, drop rates, rebirth curves — goes in <code>src/shared/Config</code> and nowhere else. Two reasons. First, you can rebalance your game without touching logic. Second, when you sell a system to another developer, "edit this one config file" is the entire onboarding experience, and that is what makes a kit feel like a product instead of a pile of scripts.</p>
+</div>
+
+<h3>Libraries to install up front</h3>
+<div class="links">
+<a class="link-card" href="https://github.com/MadStudioRoblox/ProfileStore"><span class="dot"></span><span><span class="lc-t">ProfileStore</span><span class="lc-d">Session-locked data saving. The successor to ProfileService — auto-save, retries, no duplicate-session data loss. Do not write your own DataStore layer.</span></span></a>
+<a class="link-card" href="https://sleitnick.github.io/RbxUtil/"><span class="dot"></span><span><span class="lc-t">RbxUtil / Signal / Trove</span><span class="lc-d">Small battle-tested utilities for events and cleanup. Saves reinventing basics.</span></span></a>
+<a class="link-card" href="https://github.com/Sleitnick/Knit"><span class="dot"></span><span><span class="lc-t">Knit (optional)</span><span class="lc-d">Service/controller framework. Adds structure; also adds a dependency your buyers must learn. Consider plain modules for sellable kits.</span></span></a>
+<a class="link-card" href="https://github.com/evaera/roblox-lua-promise"><span class="dot"></span><span><span class="lc-t">Promise</span><span class="lc-d">Async handling that doesn't turn into callback soup. Useful once you have network calls.</span></span></a>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="verify">
+<h2>9 · The verification gauntlet</h2>
+
+<p>Don't move to Chapter 3 until every one of these passes. Debugging a broken stack while also learning to direct an agent is miserable.</p>
+
+<ul class="checklist">
+<li>Studio opens a Baseplate place and you can see Explorer, Properties and Output</li>
+<li>Game Settings → Security has API Services and HTTP requests enabled</li>
+<li><code>claude</code> launches in your project folder and responds</li>
+<li><code>/mcp</code> lists the Roblox Studio server as connected</li>
+<li>Claude can insert a red <code>TestCube</code> part into the live place on request</li>
+<li><code>rojo serve</code> runs; the Studio plugin connects; editing a file changes Studio</li>
+<li><code>git log</code> shows at least one commit and <code>git remote -v</code> shows your GitHub repo</li>
+<li>A script in <code>src/server</code> that <code>print</code>s on join shows up in Output when you press Play</li>
+<li>A DataStore write-then-read round-trips successfully in a Studio playtest</li>
+</ul>
+
+<div class="callout">
+  <span class="ctitle">The last one is the real test</span>
+  <p>Ask Claude for a five-line script that saves a number to a DataStore on player leave and prints it on join. Playtest, leave, rejoin. If the number persists, your entire stack — files, sync, engine, API access — works end to end. That's your green light.</p>
+</div>
+</section>
+
+<!-- ================= -->
+<section id="trouble">
+<h2>10 · Troubleshooting</h2>
+
+<details><summary>Claude says it can't find the Roblox MCP tools</summary>
+<div class="details-body">
+<ul class="tiny">
+<li>Is Studio actually open, with the right place loaded?</li>
+<li>Is the MCP Server beta feature still enabled? Studio updates occasionally reset beta flags.</li>
+<li>Run <code>/mcp</code> — if the server isn't listed, re-add it with <code>claude mcp add</code>.</li>
+<li>Something else occupying port 3004? Check with <code>lsof -i :3004</code> (macOS/Linux) or <code>netstat -ano | findstr 3004</code> (Windows).</li>
+<li>Restart order that usually fixes it: quit Claude Code → restart Studio → start Claude Code.</li>
+</ul>
+</div></details>
+
+<details><summary>Rojo connects but nothing syncs</summary>
+<div class="details-body">
+<ul class="tiny">
+<li>Is <code>rojo serve</code> running in the folder containing <code>default.project.json</code>?</li>
+<li>Do the <code>$path</code> values in that file match your actual folders? Typos here fail silently.</li>
+<li>Version mismatch between the Rojo CLI and the Studio plugin — update both to the same major version.</li>
+<li>Check the Studio Output window; the plugin reports sync errors there.</li>
+</ul>
+</div></details>
+
+<details><summary>DataStore calls fail in Studio</summary>
+<div class="details-body">
+<p class="tiny">Almost always Game Settings → Security → "Enable Studio Access to API Services" being off. Also note DataStores only work in a <em>published</em> place — a purely local unsaved file has no place ID to attach data to. Publish an unlisted place first.</p>
+</div></details>
+
+<details><summary>Claude edits scripts in Studio and my files don't change</summary>
+<div class="details-body">
+<p class="tiny">Expected: MCP edits the live tree, Rojo pushes disk → Studio. Changes made only in Studio don't flow back automatically. Fix this with a standing instruction in <code>CLAUDE.md</code>: <em>"Always write game logic to files in src/. Use MCP for inspection, world objects, and playtesting — never as the storage location for scripts."</em> Chapter 3 covers this properly.</p>
+</div></details>
+
+<details><summary>Everything is slow / Studio hangs on playtest</summary>
+<div class="details-body">
+<p class="tiny">Usually free Toolbox models with runaway scripts, or an infinite loop without a <code>task.wait()</code>. Check Output for repeated warnings, and be extremely sceptical of Toolbox models — many contain malicious or broken scripts. Prefer things Claude writes over things strangers uploaded.</p>
+</div></details>
+</section>
+
+<!-- ================= -->
+<section id="cowork">
+<h2>11 · Cowork vs Claude Code — where to work</h2>
+
+<p>You asked which one to use. They're different tools and the split is clean.</p>
+
+<div class="grid g2">
+<div class="card accent-cyan">
+<h4 class="mt0">Claude Code — the build</h4>
+<p class="tiny">Studio is a native desktop app and the MCP bridge runs on <code>localhost</code>. Claude Code runs on your machine with full filesystem and terminal access, so it can drive Rojo, git and Studio together. <strong>All game development happens here.</strong></p>
+</div>
+<div class="card accent-violet">
+<h4 class="mt0">Cowork — the business</h4>
+<p class="tiny">Runs in a cloud sandbox, so it can't reach a desktop app on your machine — but it's better for research, documents, spreadsheets, planning, marketplace copy, pricing analysis, course outlines and keeping this guide updated. <strong>All the non-code work happens here.</strong></p>
+</div>
+</div>
+
+<p class="tiny muted">Practical rhythm: plan the week in Cowork, build the week in Claude Code, review the session reports in either.</p>
+
+<div class="pagenav">
+  <a href="01-strategy.html"><span class="dir">← Previous</span><span class="t">01 · The Strategy</span></a>
+  <a class="next" href="03-vibecoding.html"><span class="dir">Next →</span><span class="t">03 · The Vibecoding Playbook</span></a>
+</div>
+</section>
+
+</div>
+
+<footer class="foot"><div class="foot-inner">
+  <span>BLOXFORGE — Master Guide</span><span>·</span><span>Chapter 02</span>
+  <span style="margin-left:auto"><a href="12-resources.html">Sources →</a></span>
+</div></footer>
+
+</body>
+</html>

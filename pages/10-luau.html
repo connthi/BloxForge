@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 · Luau for Reviewers — BLOXFORGE</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="24" fill="#12162c"/><rect x="26" y="26" width="48" height="48" rx="10" fill="url(#m)"/><defs><linearGradient id="m" x1="26" y1="26" x2="74" y2="74"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
+      BLOXFORGE
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="01-strategy.html">Strategy</a>
+      <a href="02-setup.html">Setup</a>
+      <a href="03-vibecoding.html">Vibecoding</a>
+      <a href="04-prompts.html">Prompts</a>
+      <a href="05-games.html">Games</a>
+      <a href="06-timeline.html">Timeline</a>
+      <a href="07-monetization.html">Money</a>
+      <a href="08-growth.html">Growth</a>
+      <a href="09-backend.html">The Product</a>
+      <a href="10-luau.html" class="active">Luau</a>
+      <a href="11-costs.html">Costs</a>
+      <a href="12-resources.html">Resources</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">◆ Chapter 10 · ~90 minutes</span>
+    <h1>Luau for <span class="gradient-text">Reviewers</span></h1>
+    <p class="lede">You don't need to write it. You need to be able to catch it lying. This is the minimum viable understanding required to review an AI agent's Roblox code — and to sell that code to someone else with a straight face.</p>
+  </div>
+</header>
+
+<div class="narrow page">
+
+<div class="callout">
+  <span class="ctitle">Why bother if Claude writes it all?</span>
+  <p>Three reasons. You are selling this code, so you're accountable for it. A reviewer who can't read the work is a reviewer in name only, and the agent knows that. And the five failure modes in section 4 are things a subagent will sometimes miss and a human skimming for ten seconds will catch. This is the highest-return ninety minutes in the guide.</p>
+</div>
+
+<div class="toc">
+  <div class="toc-title">In this chapter</div>
+  <ol>
+    <li><a href="#basics">Syntax in 20 minutes</a></li>
+    <li><a href="#roblox">Roblox concepts</a></li>
+    <li><a href="#shape">The shape of a good module</a></li>
+    <li><a href="#fails">The five failure modes</a></li>
+    <li><a href="#flags">Red flag checklist</a></li>
+    <li><a href="#diff">Reading a diff</a></li>
+    <li><a href="#next">Where to learn more</a></li>
+  </ol>
+</div>
+
+<!-- ============ -->
+<section id="basics">
+<h2>1 · Syntax in twenty minutes</h2>
+
+<p>Luau is Roblox's dialect of Lua, with type annotations added. If you've seen any programming language, most of this is familiar.</p>
+
+<pre data-label="the whole language, roughly"><code>--!strict                       -- turns on type checking. Every file should have it.
+
+-- comments start with two dashes
+--[[ block comments
+     look like this ]]
+
+-- VARIABLES
+local coins = 100               -- always use `local`. No `local` = global = bad.
+local name: string = "Connor"   -- with a type annotation
+local isReady: boolean = true
+local nothing = nil             -- nil means "no value"
+
+-- TABLES do everything: lists, dictionaries, objects
+local list = {"a", "b", "c"}    -- lists are 1-INDEXED, not 0. list[1] is "a".
+local dict = { coins = 100, gems = 5 }
+print(dict.coins)               -- 100
+print(#list)                    -- 3  (# means length)
+
+-- FUNCTIONS
+local function add(a: number, b: number): number
+    return a + b
+end
+
+-- CONDITIONS
+if coins &gt; 50 then
+    print("rich")
+elseif coins &gt; 10 then
+    print("ok")
+else
+    print("broke")
+end
+
+-- ~= means "not equal". This trips people up.
+if name ~= "Connor" then print("stranger") end
+
+-- LOOPS
+for i = 1, 10 do print(i) end                    -- numeric
+for index, value in ipairs(list) do end          -- through a list
+for key, value in pairs(dict) do end             -- through a dictionary
+
+while coins &lt; 100 do
+    coins += 1
+    task.wait()                 -- ALWAYS yield in a while loop or the server freezes
+end
+
+-- STRINGS
+local s = "hello " .. "world"   -- .. joins strings, not +
+print(string.format("%d coins", coins))
+
+-- ERRORS
+local ok, err = pcall(function()
+    riskyThing()
+end)
+if not ok then warn("failed: " .. tostring(err)) end</code></pre>
+
+<div class="callout warn">
+  <span class="ctitle">Four things that will confuse you</span>
+  <p><strong>1.</strong> Tables are 1-indexed. <strong>2.</strong> <code>~=</code> means "not equal", not <code>!=</code>. <strong>3.</strong> <code>..</code> joins strings, <code>+</code> does not. <strong>4.</strong> Only <code>nil</code> and <code>false</code> are falsy — <code>0</code> and <code>""</code> are both true, which causes real bugs.</p>
+</div>
+</section>
+
+<!-- ============ -->
+<section id="roblox">
+<h2>2 · Roblox concepts you must hold in your head</h2>
+
+<h3>Client and server</h3>
+<p>This is the single most important idea in Roblox development, and almost every serious bug lives here.</p>
+
+<div class="grid g2">
+<div class="card accent-lime"><h4 class="mt0">Server</h4><p class="tiny">Runs on Roblox's machines. One per game instance. <strong>Trustworthy.</strong> Owns all real state: currency, inventory, progression. Scripts live in <code>ServerScriptService</code>.</p></div>
+<div class="card accent-red" style="border-color:rgba(251,113,133,.3)"><h4 class="mt0">Client</h4><p class="tiny">Runs on the player's device. <strong>Completely untrustworthy.</strong> A determined player can execute arbitrary code there. It handles display, input and prediction. Nothing it says is a fact.</p></div>
+</div>
+
+<pre data-label="the mental model that prevents most bugs"><code>-- The client ASKS. The server DECIDES.
+
+-- CLIENT: "I'd like to buy the speed upgrade"
+buyUpgradeRemote:FireServer("speed")
+
+-- SERVER: decides whether that's allowed
+buyUpgradeRemote.OnServerEvent:Connect(function(player, upgradeId)
+    -- everything the client sent is a suggestion, not a fact
+    if type(upgradeId) ~= "string" then return end
+    local cfg = UpgradeConfig[upgradeId]
+    if not cfg then return end                     -- does it even exist?
+    if not Currency:TrySpend(player, cfg.cost) then return end  -- can they afford it?
+    Upgrades:Grant(player, upgradeId)
+end)</code></pre>
+
+<h3>Script types</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Type</th><th>Runs where</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td><code>Script</code> (<code>.server.luau</code>)</td><td>Server</td><td>Game logic, anything that matters</td></tr>
+<tr><td><code>LocalScript</code> (<code>.client.luau</code>)</td><td>Client</td><td>UI, input, effects, prediction</td></tr>
+<tr><td><code>ModuleScript</code> (<code>.luau</code>)</td><td>Whichever requires it</td><td>Reusable code. Almost everything you build.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Remotes — the bridge</h3>
+<ul>
+<li><strong>RemoteEvent</strong> — one-way message. Client → server, or server → client. Most things.</li>
+<li><strong>RemoteFunction</strong> — a call that waits for a reply. <strong>Never call one from server to client</strong> — a malicious client can simply never respond and hang your server thread.</li>
+</ul>
+
+<div class="callout danger">
+  <span class="ctitle">Every remote is a door in your wall</span>
+  <p>Exploiters can call any RemoteEvent with any arguments at any frequency. When you review code, find every <code>OnServerEvent</code> and ask: what happens if a player fires this with garbage, or a thousand times a second? If the answer isn't obviously "nothing bad", you've found a bug.</p>
+</div>
+
+<h3>Services and the tree</h3>
+<pre data-label="the standard opening lines of most files"><code>local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local DataStoreService = game:GetService("DataStoreService")
+local MarketplaceService = game:GetService("MarketplaceService")
+
+-- WaitForChild pauses until the thing exists. Common on the client,
+-- where replication may not have finished.
+local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Buy")</code></pre>
+</section>
+
+<!-- ============ -->
+<section id="shape">
+<h2>3 · The shape of a module that's worth selling</h2>
+
+<pre data-label="what good looks like"><code>--!strict
+--[[
+    CurrencyService
+    ---------------
+    Server-authoritative currency management.
+
+    PUBLIC API
+      CurrencyService:Get(player, currency): number
+      CurrencyService:Add(player, currency, amount): boolean
+      CurrencyService:TrySpend(player, currency, amount): boolean
+         Atomically checks and deducts. Returns false if insufficient.
+      CurrencyService.Changed: Signal(player, currency, newValue)
+
+    CONFIG: src/shared/Config/Economy.luau
+    REQUIRES: DataService must be initialised first.
+]]
+
+local DataService = require(script.Parent.DataService)
+local Economy = require(game.ReplicatedStorage.Shared.Config.Economy)
+
+local CurrencyService = {}
+
+function CurrencyService:TrySpend(player: Player, currency: string, amount: number): boolean
+    -- validate inputs before touching anything
+    if type(amount) ~= "number" or amount &lt;= 0 then return false end
+    if not Economy.Currencies[currency] then return false end
+
+    local data = DataService:GetData(player)
+    if not data then return false end
+
+    local balance = data.currencies[currency] or 0
+    if balance &lt; amount then return false end
+
+    data.currencies[currency] = balance - amount
+    self.Changed:Fire(player, currency, data.currencies[currency])
+    return true
+end
+
+return CurrencyService</code></pre>
+
+<p>Four things to look for, and you can check all of them in thirty seconds:</p>
+<ul class="checklist">
+<li><code>--!strict</code> at the top</li>
+<li>A comment block documenting the public API and its dependencies</li>
+<li>Input validation before anything is mutated</li>
+<li>Config values imported, not written inline</li>
+</ul>
+</section>
+
+<!-- ============ -->
+<section id="fails">
+<h2>4 · The five failure modes</h2>
+
+<p>These are what actually goes wrong with agent-written Roblox code. Learn to spot these five and you'll catch the overwhelming majority of real problems.</p>
+
+<!-- 1 -->
+<h3>① Trusting the client</h3>
+<pre data-label="BAD — a free money button"><code>buyRemote.OnServerEvent:Connect(function(player, itemId, price)
+    -- the CLIENT told us the price. an exploiter sends price = 0.
+    if Currency:Get(player) &gt;= price then
+        Currency:Subtract(player, price)
+        Inventory:Add(player, itemId)
+    end
+end)</code></pre>
+<pre data-label="GOOD — the server looks the price up itself"><code>buyRemote.OnServerEvent:Connect(function(player, itemId)
+    if type(itemId) ~= "string" then return end
+    local item = ShopConfig.Items[itemId]
+    if not item then return end
+    if not Currency:TrySpend(player, item.price) then return end
+    Inventory:Add(player, itemId)
+end)</code></pre>
+<p class="tiny"><strong>How to spot it:</strong> any value used in a decision that arrived as a remote argument. Prices, quantities, IDs of things the player claims to own, target players. The server must look these up, never accept them.</p>
+
+<!-- 2 -->
+<h3>② Check-then-act race conditions</h3>
+<pre data-label="BAD — two clicks, one balance, two items"><code>if Currency:Get(player) &gt;= 100 then
+    -- a second call can slip in here before the subtract lands
+    Currency:Subtract(player, 100)
+    Inventory:Add(player, "sword")
+end</code></pre>
+<pre data-label="GOOD — one atomic operation"><code>if Currency:TrySpend(player, 100) then
+    Inventory:Add(player, "sword")
+end</code></pre>
+<p class="tiny"><strong>How to spot it:</strong> a <code>Get</code> or a check on one line, and a <code>Subtract</code> or mutation a few lines later. Anywhere that pattern appears, a fast enough player can do it twice. This is the classic duplication bug.</p>
+
+<!-- 3 -->
+<h3>③ Data loss</h3>
+<pre data-label="BAD — several ways to lose a player's progress"><code>game.Players.PlayerRemoving:Connect(function(player)
+    local data = playerData[player]
+    dataStore:SetAsync(player.UserId, data)   -- no pcall: one failure and it's gone
+end)
+-- no BindToClose either: a server shutting down loses everyone's session</code></pre>
+<p class="tiny"><strong>How to spot it:</strong> any use of <code>DataStoreService</code> outside your data layer; any <code>SetAsync</code> without error handling; no <code>game:BindToClose</code>; no session locking. The fix is not to write this better — it's to use ProfileStore and never hand-roll persistence. If you see raw DataStore calls scattered around, that's a blocker.</p>
+
+<!-- 4 -->
+<h3>④ Leaks and freezes</h3>
+<pre data-label="BAD — two different disasters"><code>-- connection never disconnected: leaks for the life of the server
+player.CharacterAdded:Connect(function(char) ... end)
+
+-- loop with no yield: freezes the entire server
+while true do
+    updateEverything()
+end</code></pre>
+<pre data-label="GOOD"><code>local conn = player.CharacterAdded:Connect(function(char) ... end)
+-- ...later
+conn:Disconnect()
+
+while true do
+    updateEverything()
+    task.wait(0.1)          -- always yield
+end</code></pre>
+<p class="tiny"><strong>How to spot it:</strong> <code>:Connect(</code> whose result isn't stored anywhere, and any <code>while</code> loop — check every single one for a <code>task.wait()</code>. Also flag <code>wait()</code>, <code>spawn()</code> and <code>delay()</code>, which are the deprecated versions of the <code>task</code> functions.</p>
+
+<!-- 5 -->
+<h3>⑤ Confident nonsense</h3>
+<pre data-label="BAD — plausible, entirely fictional"><code>-- These APIs do not exist. They look like they should.
+local success = DataStoreService:SaveAsync(player, data)
+player:GetPlayerCurrency("Coins")
+Instance.CreateFromTemplate("Pet")</code></pre>
+<p class="tiny"><strong>How to spot it:</strong> a method you haven't seen before that solves the problem suspiciously neatly. Check it against the <a href="https://create.roblox.com/docs/reference/engine">official API reference</a>, or simply run the playtest — invented APIs fail immediately at runtime. This failure mode is why "did you actually run it?" is a standing rule in <code>CLAUDE.md</code>.</p>
+
+<div class="callout win">
+  <span class="ctitle">These five in one sentence each</span>
+  <p>Does the server trust the client? Is there a gap between check and act? Is data written outside the data layer? Are connections and loops managed? Does this API actually exist? That's your review, and it takes about two minutes on a normal diff.</p>
+</div>
+</section>
+
+<!-- ============ -->
+<section id="flags">
+<h2>5 · The red flag checklist</h2>
+
+<p>Print this. Run it against every diff before you accept a session's work.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Look for</th><th>Why it matters</th><th>Severity</th></tr></thead>
+<tbody>
+<tr><td>Remote argument used without a type check</td><td>Arbitrary input reaching your logic</td><td class="mono" style="color:var(--red)">BLOCKER</td></tr>
+<tr><td>Price, amount or ID taken from the client</td><td>Free items</td><td class="mono" style="color:var(--red)">BLOCKER</td></tr>
+<tr><td><code>Get</code> then <code>Subtract</code> on separate lines</td><td>Duplication race</td><td class="mono" style="color:var(--red)">BLOCKER</td></tr>
+<tr><td><code>DataStoreService</code> outside the data layer</td><td>Data loss and corruption</td><td class="mono" style="color:var(--red)">BLOCKER</td></tr>
+<tr><td><code>ProcessReceipt</code> without receipt-ID tracking</td><td>Double-grant or lost purchase</td><td class="mono" style="color:var(--red)">BLOCKER</td></tr>
+<tr><td><code>while</code> loop with no <code>task.wait()</code></td><td>Server freeze</td><td class="mono" style="color:var(--amber)">HIGH</td></tr>
+<tr><td><code>:Connect(</code> result not stored</td><td>Memory leak over hours</td><td class="mono" style="color:var(--amber)">HIGH</td></tr>
+<tr><td><code>wait()</code>, <code>spawn()</code>, <code>delay()</code></td><td>Deprecated, unreliable timing</td><td class="mono" style="color:var(--amber)">HIGH</td></tr>
+<tr><td>Numeric literal in game logic</td><td>Not tunable, not sellable</td><td class="mono" style="color:var(--cyan)">MEDIUM</td></tr>
+<tr><td>Missing <code>--!strict</code></td><td>No type checking</td><td class="mono" style="color:var(--cyan)">MEDIUM</td></tr>
+<tr><td>File over ~300 lines</td><td>Doing too much; hard to sell as a module</td><td class="mono" style="color:var(--cyan)">MEDIUM</td></tr>
+<tr><td>No public API comment block</td><td>Unsellable as a product</td><td class="mono" style="color:var(--cyan)">MEDIUM</td></tr>
+<tr><td><code>pcall</code> swallowing an error silently</td><td>Failures you'll never see</td><td class="mono" style="color:var(--cyan)">MEDIUM</td></tr>
+</tbody>
+</table>
+</div>
+
+<pre data-label="grep your way through most of it in ten seconds"><code># deprecated timing functions
+grep -rEn "(^|[^.a-zA-Z])(wait|spawn|delay)\(" src --include=*.luau
+
+# raw datastore access outside the data layer
+grep -rn "DataStoreService" src --include=*.luau | grep -v "DataService"
+
+# files missing strict mode
+for f in $(find src -name "*.luau"); do head -1 $f | grep -q '^--!strict' || echo $f; done
+
+# every server-side remote handler — read each one
+grep -rn "OnServerEvent\|OnServerInvoke" src --include=*.luau</code></pre>
+</section>
+
+<!-- ============ -->
+<section id="diff">
+<h2>6 · Reading a diff in five minutes</h2>
+
+<ol class="steps">
+<li><strong>Read the session report first</strong><p class="tiny">Especially section 1 (decisions made without approval) and section 5 (what wasn't verified). That tells you where to look.</p></li>
+<li><strong>Check the file list</strong><p class="tiny"><code>git diff --stat</code>. Did it touch things it had no reason to touch? Unexpected files in a diff are the earliest signal of scope drift.</p></li>
+<li><strong>Grep for the blockers</strong><p class="tiny">The commands above. Thirty seconds, catches the expensive mistakes.</p></li>
+<li><strong>Read every new remote handler in full</strong><p class="tiny">These are the security boundary. Everything else can be wrong and fixable; these can be wrong and expensive.</p></li>
+<li><strong>Skim for numeric literals</strong><p class="tiny">Anything that should be config. Cheap to fix now, annoying to fix after you've sold it.</p></li>
+<li><strong>Play it</strong><p class="tiny">Ten minutes. Try to break it. Spam the button. Rejoin. This catches things no amount of reading will.</p></li>
+</ol>
+
+<div class="callout note">
+  <span class="ctitle">When you don't understand something</span>
+  <p>Ask. "Explain lines 40–70 of this file as if I've never seen Luau, and tell me what a malicious player could do with it." Not understanding a piece of code is a perfectly good reason to demand an explanation — and if the explanation doesn't make sense either, that's usually the code's fault, not yours.</p>
+</div>
+</section>
+
+<!-- ============ -->
+<section id="next">
+<h2>7 · Where to learn more</h2>
+
+<div class="links">
+<a class="link-card" href="https://create.roblox.com/docs/luau"><span class="dot"></span><span><span class="lc-t">Official Luau documentation</span><span class="lc-d">Roblox's own reference. The authoritative source when you need to check whether an API is real.</span></span></a>
+<a class="link-card" href="https://luau.org/"><span class="dot"></span><span><span class="lc-t">luau.org</span><span class="lc-d">The language itself — type system, syntax, semantics.</span></span></a>
+<a class="link-card" href="https://create.roblox.com/docs/reference/engine"><span class="dot"></span><span><span class="lc-t">Engine API reference</span><span class="lc-d">Every class, method and event. Your fact-check for invented APIs.</span></span></a>
+<a class="link-card" href="https://www.youtube.com/@TheDevKing"><span class="dot"></span><span><span class="lc-t">TheDevKing</span><span class="lc-d">Beginner and advanced scripting playlists. Widely recommended as the most complete free course.</span></span></a>
+<a class="link-card" href="https://www.youtube.com/@AlvinBlox"><span class="dot"></span><span><span class="lc-t">AlvinBlox</span><span class="lc-d">The other standard recommendation. Complete game-building series and scripting fundamentals.</span></span></a>
+<a class="link-card" href="https://devforum.roblox.com/c/help-and-feedback/scripting-support/55"><span class="dot"></span><span><span class="lc-t">DevForum Scripting Support</span><span class="lc-d">Where real problems get solved. Also where you'll build reputation later.</span></span></a>
+</div>
+
+<p class="tiny muted">You don't need to work through a full course. Two hours of a beginner playlist plus this chapter is enough to review competently. If you find you enjoy it, the courses are there — but reviewing well is the actual requirement.</p>
+
+<div class="pagenav">
+  <a href="09-backend.html"><span class="dir">← Previous</span><span class="t">09 · The Product Business</span></a>
+  <a class="next" href="11-costs.html"><span class="dir">Next →</span><span class="t">11 · Costs &amp; Budget</span></a>
+</div>
+</section>
+
+</div>
+
+<footer class="foot"><div class="foot-inner">
+  <span>BLOXFORGE — Master Guide</span><span>·</span><span>Chapter 10</span>
+  <span style="margin-left:auto"><a href="12-resources.html">Sources →</a></span>
+</div></footer>
+
+</body>
+</html>

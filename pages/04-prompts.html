@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · The Prompt Library — BLOXFORGE</title>
+<link rel="stylesheet" href="../assets/css/theme.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html">
+      <svg class="mark" viewBox="0 0 100 100" fill="none"><rect width="100" height="100" rx="24" fill="#12162c"/><rect x="26" y="26" width="48" height="48" rx="10" fill="url(#m)"/><defs><linearGradient id="m" x1="26" y1="26" x2="74" y2="74"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs></svg>
+      BLOXFORGE
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="01-strategy.html">Strategy</a>
+      <a href="02-setup.html">Setup</a>
+      <a href="03-vibecoding.html">Vibecoding</a>
+      <a href="04-prompts.html" class="active">Prompts</a>
+      <a href="05-games.html">Games</a>
+      <a href="06-timeline.html">Timeline</a>
+      <a href="07-monetization.html">Money</a>
+      <a href="08-growth.html">Growth</a>
+      <a href="09-backend.html">The Product</a>
+      <a href="10-luau.html">Luau</a>
+      <a href="11-costs.html">Costs</a>
+      <a href="12-resources.html">Resources</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">◆ Chapter 04 · 38 prompts</span>
+    <h1>The <span class="gradient-text">Prompt</span> Library</h1>
+    <p class="lede">Copy-paste prompts for every system you'll build this year, written to the standards in Chapter 3. Fill in the bracketed parts. These are also, eventually, a product in their own right.</p>
+  </div>
+</header>
+
+<div class="narrow page">
+
+<div class="callout">
+  <span class="ctitle">How to use these</span>
+  <p>Every prompt assumes your <code>CLAUDE.md</code> from Chapter 3 is in place — that's what carries the strict-mode, config-only, server-authoritative rules, so the prompts don't have to repeat them. Run anything substantial through <code>/feature</code> rather than pasting it raw, so it gets planned and reviewed. And always read the plan before approving.</p>
+</div>
+
+<div class="toc">
+  <div class="toc-title">Sections</div>
+  <ol>
+    <li><a href="#meta">Meta &amp; workflow</a></li>
+    <li><a href="#found">Foundation</a></li>
+    <li><a href="#core">Core loop</a></li>
+    <li><a href="#econ">Economy &amp; progression</a></li>
+    <li><a href="#pets">Collectibles &amp; inventory</a></li>
+    <li><a href="#social">Social &amp; retention</a></li>
+    <li><a href="#money">Monetization</a></li>
+    <li><a href="#secure">Anti-exploit</a></li>
+    <li><a href="#ui">UI &amp; game feel</a></li>
+    <li><a href="#ops">Live ops &amp; analytics</a></li>
+    <li><a href="#launch">Launch prep</a></li>
+    <li><a href="#product">Productizing</a></li>
+    <li><a href="#biz">Business &amp; marketing</a></li>
+  </ol>
+</div>
+
+<!-- ============ META ============ -->
+<section id="meta">
+<div class="divider-label">Section 1 — Meta &amp; workflow</div>
+<p>The prompts you'll use most often. These aren't about features, they're about keeping the agent honest.</p>
+
+<div class="prompt">
+<div class="prompt-head">P01 · Cold start<span class="tag">first session on a new project</span></div>
+<div class="prompt-body">Read CLAUDE.md, docs/spec.md and the current contents of src/.
+
+Then, before writing anything, tell me:
+1. Your understanding of what this game is, in three sentences
+2. The systems you believe already exist, and their state
+3. The five things you'd build next, ranked by what unblocks the most
+4. Anything in the spec that is ambiguous or contradictory
+
+Do not write code yet.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P02 · Spec interrogation<span class="tag">before any feature</span></div>
+<div class="prompt-body">I want to build [FEATURE]. Before I write the spec, interrogate me.
+
+Ask me the 8 questions whose answers would most change how you'd
+implement this. Focus on: edge cases I probably haven't considered,
+the exploit surface, what happens on rejoin, what happens with multiple
+players, and where the tunable numbers live.
+
+Ask all 8 at once. Don't build anything.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P03 · Explain it to me like I don't read Luau<span class="tag">review aid</span></div>
+<div class="prompt-body">Walk me through [FILE] as if I've never written Luau.
+
+For each function: what it does in one plain sentence, when it runs,
+what could go wrong with it, and whether a malicious player could abuse it.
+
+At the end, tell me the one part of this file most likely to cause a
+bug later, and why.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P04 · Hostile self-review<span class="tag">before you trust anything</span></div>
+<div class="prompt-body">Review the work from this session as if you were a security consultant
+who is being paid to find problems and thinks I'm careless.
+
+Specifically hunt for:
+- RemoteEvents accepting unvalidated arguments
+- Anywhere the server trusts a client-supplied value
+- Ways to duplicate currency or items
+- Race conditions around player join/leave
+- Data that won't survive a server crash mid-write
+
+For each finding: severity, file, line, the exploit in concrete steps,
+and the fix. If you find nothing, say so explicitly and tell me what
+you checked.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P05 · Debug with evidence<span class="tag">when something's broken</span></div>
+<div class="prompt-body">Bug: [what happens] — Expected: [what should happen]
+Repro: [exact steps]
+
+Do NOT guess at a fix. Work it out:
+1. List the three most likely causes, ranked, with your reasoning
+2. For each, tell me what evidence would confirm or eliminate it
+3. Add temporary logging via Studio MCP and run a playtest to gather
+   that evidence
+4. Tell me what you actually observed
+5. Only then propose the fix, and explain why it addresses the root
+   cause rather than the symptom
+6. Remove the temporary logging afterwards</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P06 · Architecture audit<span class="tag">end of each phase</span></div>
+<div class="prompt-body">Audit the entire src/ tree against CLAUDE.md's Prime Directive.
+
+Produce a table: file, which rule it violates, severity, effort to fix.
+Cover specifically:
+- Tunable values living outside Config
+- Modules that couldn't be dropped into a different game
+- Missing public API doc blocks
+- Files over 300 lines
+- Duplicated logic that should be shared
+- Anything a paying customer would file a support ticket about
+
+Then give me a prioritised cleanup plan for one session's work.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P07 · The "are we lost" check<span class="tag">weekly</span></div>
+<div class="prompt-body">Compare what we've actually built against docs/spec.md.
+
+1. Which specced features exist and work?
+2. Which exist but are incomplete?
+3. What have we built that isn't in the spec at all?
+4. What's in the spec that we haven't touched?
+5. Given the core loop, what's the single biggest gap between what a
+   player experiences now and what the spec promises?
+
+Be blunt if we've drifted.</div>
+</div>
+
+</section>
+
+<!-- ============ FOUNDATION ============ -->
+<section id="found">
+<div class="divider-label">Section 2 — Foundation</div>
+<p>Build these first, in this order. Everything else depends on them, and these are also the systems most likely to become your first products.</p>
+
+<div class="prompt">
+<div class="prompt-head">P08 · Project bootstrap<span class="tag">day one</span></div>
+<div class="prompt-body">Set up the project skeleton for a Roblox game using Rojo.
+
+Create:
+- default.project.json mapping src/server → ServerScriptService,
+  src/client → StarterPlayerScripts, src/shared → ReplicatedStorage,
+  packages → ReplicatedStorage.Packages
+- The folder structure from our guide, including src/shared/Config
+- src/server/init.server.luau and src/client/init.client.luau, each
+  printing a startup line so I can confirm both sides are running
+- A Config/Game.luau with placeholder constants and a comment explaining
+  that ALL tunables live in this folder
+- .gitignore excluding .rbxl/.rbxlx and lock files
+- README.md documenting the structure
+
+Then verify with Studio MCP that the tree appears correctly, run a
+playtest, and confirm both startup lines print in Output.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P09 · Data persistence layer<span class="tag">the most important system you'll build</span></div>
+<div class="prompt-body">Build the player data layer using ProfileStore (add it to packages/).
+
+Requirements:
+- A DataService in src/server/Services that owns ALL persistence.
+  Nothing else in the codebase may touch DataStoreService directly.
+- A schema defined in src/shared/Config/DataSchema.luau with defaults
+- Session locking so the same player in two servers cannot corrupt data
+- Automatic profile release on player leave, and on server shutdown
+- A versioned migration path: schema has a version number, and there's
+  a documented place to add migration functions for future changes
+- Public API: GetData(player), SetValue(player, path, value),
+  IncrementValue(player, path, amount), OnDataLoaded signal
+- Replication of a safe subset to the client — never send the whole
+  profile, only what the UI needs
+- If a profile fails to load, kick the player with a clear message
+  rather than letting them play with default data and overwrite it
+
+This module will be sold as a standalone product, so: zero dependencies
+on this game's content, full API doc block, and a comment explaining
+that the buyer must enable Studio Access to API Services.
+
+Verify: set a value, leave, rejoin, confirm it persisted. Then simulate
+a failed load and confirm the kick path works.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P10 · Remote event framework<span class="tag">the security boundary</span></div>
+<div class="prompt-body">Build a typed, validated RemoteEvent wrapper in src/shared/Modules/Net.
+
+Requirements:
+- Remotes declared in one place (src/shared/Remotes) with their expected
+  argument types
+- Server handlers automatically reject calls whose arguments don't match
+  the declared types, and log the offending player
+- Per-player rate limiting, configurable per remote in Config
+- A clear error when a remote is fired before it's registered
+- Client-side helper that makes calling a remote feel like a function call
+- No RemoteFunction from server → client anywhere (exploitable hang)
+
+Document the API thoroughly. Then show me an example of how a handler
+looks with and without this wrapper, so I can see what it's buying us.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P11 · Config system<span class="tag">makes everything sellable</span></div>
+<div class="prompt-body">Set up src/shared/Config as the single source of truth for tunables.
+
+- One file per domain (Economy, Progression, Pets, UI, Zones...)
+- Every file returns a frozen table so nothing can mutate config at runtime
+- A validation module that runs on server start and errors loudly if
+  anything is malformed — rarity weights not summing to 1, negative
+  prices, missing required keys
+- Heavy commenting: every value explains what it does and what a
+  sensible range is, written for a stranger who bought this
+
+Then grep the whole codebase for numeric literals in game logic and give
+me a list of everything that should be moved into Config.</div>
+</div>
+
+</section>
+
+<!-- ============ CORE LOOP ============ -->
+<section id="core">
+<div class="divider-label">Section 3 — Core loop</div>
+
+<div class="prompt">
+<div class="prompt-head">P12 · The collecting loop<span class="tag">simulator core</span></div>
+<div class="prompt-body">Build the core collecting loop.
+
+Behaviour: the player performs [ACTION — e.g. clicks, stands in a zone,
+swings a tool] and earns [CURRENCY]. Earn rate is
+base × sum of active multipliers.
+
+Requirements:
+- Server-authoritative: the client requests, the server decides the amount
+- Multiplier sources are pluggable — a registry other systems can add to
+  (pets, gamepasses, zones, rebirth, boosts) rather than a hardcoded list
+- Client-side prediction for responsiveness, corrected by the server
+- Visual and audio feedback on every earn (this is most of the game feel)
+- Rate limiting so an exploiter firing the remote 1000×/sec gets nothing
+- All rates, base values and cooldowns in Config
+
+Acceptance:
+- Earning works and feels instant
+- Server rejects impossible earn rates
+- Multipliers from two different sources stack correctly
+- A player with no multipliers earns exactly the base rate</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P13 · Zone progression<span class="tag">the "what's next" driver</span></div>
+<div class="prompt-body">Build a zone-unlock system.
+
+- Zones defined in Config: name, unlock cost, currency multiplier,
+  spawn point, required previous zone
+- A barrier the player cannot pass until unlocked; clear UI prompt
+  showing cost and current progress
+- Unlocked zones persist across sessions
+- Teleport to any unlocked zone from a menu
+- The next locked zone is always visible from the current one — players
+  need to see what they're working toward
+
+Acceptance: unlock deducts once, persists, and the multiplier applies.
+Locked barriers cannot be bypassed by walking, jumping, or teleporting.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P14 · Upgrade shop<span class="tag">the spending sink</span></div>
+<div class="prompt-body">Build an upgrade system with a shop UI.
+
+- Upgrades defined in Config: id, name, description, base cost, cost
+  growth curve, max level, what stat it modifies and by how much
+- Server validates every purchase: can they afford it, are they at max,
+  does the upgrade exist
+- Cost curve is a function in Config so I can retune the whole economy
+  by editing one line
+- Levels persist; the UI shows current level, next-level effect, and cost
+- Buying an upgrade immediately affects the earn rate with no rejoin
+
+Acceptance: cannot buy without funds, cannot exceed max level, cannot
+buy a nonexistent upgrade id, effect applies instantly and persists.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P15 · Rebirth / prestige<span class="tag">the long-term retention engine</span></div>
+<div class="prompt-body">Build a rebirth system.
+
+- Requirement to rebirth defined in Config (currency threshold, scaling
+  per rebirth)
+- On rebirth: reset the specified progress, grant a permanent multiplier,
+  keep everything on the "persistent" list (pets, gamepasses, cosmetics)
+- What resets and what persists must be a config list, not scattered
+  through the code
+- Confirmation dialog that clearly states what will be lost
+- Rebirth count visible, and tied into the leaderboard
+- A small permanent unlock at rebirth milestones so it doesn't feel
+  purely numerical
+
+Acceptance: cannot rebirth below the threshold, persistent items survive,
+multiplier applies and stacks correctly with other sources, count saves.
+
+Be careful here: a bug in rebirth destroys player progress and is the
+fastest way to lose a playerbase. Test the leave/rejoin path immediately
+after rebirthing, and the case where a player rebirths and the server
+shuts down two seconds later.</div>
+</div>
+
+</section>
+
+<!-- ============ ECONOMY ============ -->
+<section id="econ">
+<div class="divider-label">Section 4 — Economy &amp; progression</div>
+
+<div class="prompt">
+<div class="prompt-head">P16 · Currency service<span class="tag">the money spine</span></div>
+<div class="prompt-body">Build a multi-currency service.
+
+- Currencies declared in Config (soft currency, premium currency,
+  event currency) with display name, icon, abbreviation rules
+- Public API: Get, Add, Subtract, TrySpend (atomic: checks and deducts
+  in one operation, returns success boolean)
+- TrySpend must be impossible to race — two simultaneous purchases
+  cannot both succeed on the same balance
+- Every transaction goes through this service; nothing writes a balance
+  directly
+- Transaction log kept in memory per session for debugging, with a hook
+  for sending to analytics
+- Number abbreviation for display (1.2K, 3.4M, 1.1B) as a shared util
+
+Acceptance: concurrent TrySpend calls cannot overdraw. Balances persist.
+No other file in the codebase mutates a currency value directly — grep
+to prove it.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P17 · Economy balance pass<span class="tag">design, not code</span></div>
+<div class="prompt-body">Act as a live-ops economy designer for our game.
+
+Read Config/Economy.luau and Config/Progression.luau, then model the
+first 3 hours of a new player's experience:
+- Time to first upgrade
+- Time to first zone unlock
+- Time to first rebirth
+- Where the curve stalls badly enough that a player would quit
+
+Give me a table of session milestones by minute. Then recommend specific
+number changes, with reasoning, to hit these targets:
+- First meaningful reward inside 60 seconds
+- A visible goal always under 10 minutes away
+- First rebirth reachable in one long session or two short ones
+
+Do not change any code. Give me the numbers and the argument for them.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P18 · Offline earnings<span class="tag">a strong return-rate lever</span></div>
+<div class="prompt-body">Build offline earnings.
+
+- On leave, timestamp the profile. On join, compute elapsed time.
+- Earnings = offline rate × capped elapsed time (cap in Config, default
+  a few hours)
+- Present it as a claim popup on join — the claim moment is the point,
+  don't just silently add it
+- Offline rate is a fraction of active rate, configurable
+- A gamepass can increase both the cap and the rate (hook it in, don't
+  hardcode)
+- Guard against clock manipulation: use os.time server-side only, and
+  reject negative or implausibly large elapsed values
+
+Acceptance: leave for 5 minutes, rejoin, get the right amount. Cap
+applies. Cannot be farmed by rapid rejoining.</div>
+</div>
+
+</section>
+
+<!-- ============ PETS ============ -->
+<section id="pets">
+<div class="divider-label">Section 5 — Collectibles &amp; inventory</div>
+
+<div class="prompt">
+<div class="prompt-head">P19 · Inventory system<span class="tag">reusable across every game you make</span></div>
+<div class="prompt-body">Build a generic inventory system.
+
+- Item definitions in Config: id, name, rarity, stackable, max stack,
+  metadata table
+- Player inventory in the profile with a configurable slot cap
+- API: AddItem, RemoveItem, HasItem, GetCount, GetAll, and a
+  CanAdd check that respects the cap
+- Every mutation server-side; client gets a replicated read-only view
+- Signal fired on any change so UI can react without polling
+- Handles the full-inventory case gracefully everywhere it can occur
+
+This is a flagship sellable module. Zero game-specific content, complete
+API docs, and an example integration.
+
+Acceptance: add/remove/stack all correct, cap enforced, persists,
+client view stays in sync, no way for the client to mutate it.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P20 · Loot &amp; hatching<span class="tag">the dopamine engine</span></div>
+<div class="prompt-body">Build a weighted random reward system with a hatching presentation.
+
+- Loot pools in Config: pool id, entries with weight, guaranteed drops
+- Weights validated on server start; error loudly if a pool is malformed
+- Rolling happens server-side, always. The client is told the result,
+  never asked for it.
+- Multi-roll support (hatch 3, hatch 10) with a single transaction
+- Luck multipliers that shift weights toward rarer entries, pluggable
+- A reveal presentation: suspense build, rarity-appropriate effect,
+  and a skip option for players who've done it a thousand times
+- Recent-drops feed showing rare pulls by other players in the server
+
+Acceptance: distribution over 10,000 simulated rolls matches configured
+weights within tolerance — actually run this simulation and show me the
+numbers. Client cannot influence the outcome. Multi-roll charges once.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P21 · Equipping &amp; stat aggregation<span class="tag">where multiplier bugs hide</span></div>
+<div class="prompt-body">Build equipping for collectibles.
+
+- Max equipped count in Config, increasable by gamepass
+- Equipped items contribute stats via the multiplier registry from P12
+- Stat aggregation is computed in exactly one place and cached, and
+  invalidated on any equip/unequip/upgrade
+- Equipped state persists
+- Visual: equipped pets follow the player with smooth, non-jittery
+  movement that doesn't collide with the player or each other
+
+Acceptance: equip/unequip changes earn rate immediately and correctly.
+Equipping the same item twice is impossible. Cache invalidation is
+correct — verify by equipping, checking rate, unequipping, checking rate,
+rejoining, checking rate again.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P22 · Secure trading<span class="tag">high risk, high value — do this carefully</span></div>
+<div class="prompt-body">Build a player-to-player trading system. Treat this as the highest-risk
+system in the game: a duplication bug here destroys the economy
+permanently and is unrecoverable.
+
+Flow: request → accept → both add items → both ready → both confirm →
+execute. Any change to either side's offer resets both ready states.
+
+Hard requirements:
+- The entire exchange is a single atomic server-side operation. Either
+  both inventories update or neither does.
+- Ownership re-validated at the moment of execution, not at offer time
+- If either player leaves at any point, the trade voids with no changes
+- Locked/untradeable items flagged in Config and rejected
+- Rate limiting on trade requests
+- A trade log for support and abuse investigation
+- Countdown on final confirm so a swapped offer can't be sneaked through
+
+Before writing code, list every way you can think of to duplicate an item
+through this system, and how the design prevents each one. I want to read
+that list before you implement.
+
+Acceptance: no path duplicates or destroys items. Test: disconnect
+mid-trade, spam confirm, alter offer during confirm, trade the same item
+in two simultaneous trades.</div>
+</div>
+
+</section>
+
+<!-- ============ SOCIAL ============ -->
+<section id="social">
+<div class="divider-label">Section 6 — Social &amp; retention</div>
+
+<div class="prompt">
+<div class="prompt-head">P23 · Leaderboards<span class="tag">cheap retention</span></div>
+<div class="prompt-body">Build global leaderboards using OrderedDataStore.
+
+- Configurable boards (most currency, most rebirths, rarest pet)
+- Physical in-world leaderboard displays plus a UI panel
+- Updates on a configurable interval, not on every change — respect
+  DataStore limits
+- Shows the local player's own rank even when off the board
+- Handles the empty-board and first-player cases without erroring
+- Caches results; never queries per-frame
+
+Acceptance: values appear and update, ranks are correct, no DataStore
+throttling warnings in Output during a 10-minute playtest.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P24 · Daily rewards &amp; streaks<span class="tag">directly targets D1/D7 return</span></div>
+<div class="prompt-body">Build a daily reward system with streaks.
+
+- 7-day reward table in Config, escalating, with a strong day-7 payoff
+- Streak breaks if a day is missed; configurable grace period
+- Uses server time only — no client clock trust
+- Claim UI appears automatically on join when available, showing the
+  full 7-day track so players see what they're building toward
+- A returning player who broke their streak gets a gentle re-entry,
+  not a punishment screen
+
+Acceptance: claiming works once per day, streak increments and breaks
+correctly, cannot be farmed by rejoining or changing device time.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P25 · Quests / daily objectives<span class="tag">gives players a reason for today</span></div>
+<div class="prompt-body">Build a daily quest system.
+
+- Quest templates in Config: type (collect N, spend N, hatch N, reach
+  zone X), target range, reward
+- Three daily quests rolled per player per day, seeded so all players
+  on a day see a consistent set
+- Progress tracked server-side via hooks into existing systems — do not
+  scatter quest-tracking code through every service; use signals
+- Progress UI with a claim button on completion
+- Resets on a defined daily boundary in server time
+
+Acceptance: progress tracks accurately, rewards claim once, reset works,
+quests never generate an impossible target for a new player.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P26 · Codes system<span class="tag">the marketing lever</span></div>
+<div class="prompt-body">Build a redeemable code system.
+
+- Codes defined in a place I can update without republishing the game
+  (a DataStore-backed admin entry or a MessagingService-driven config)
+- Per-code: reward, expiry, optional max redemptions
+- Per-player redemption tracking so codes cannot be reused
+- Case-insensitive input, trimmed whitespace, clear success/error messages
+- Rate limited to stop brute-force guessing of codes
+
+Acceptance: valid code redeems once, invalid gives a clear error, expired
+is rejected, spamming attempts gets rate limited.
+
+Note: codes are the main reason players watch your videos and join your
+Discord. Make redemption feel good — a proper reward popup, not a toast.</div>
+</div>
+
+</section>
+
+<!-- ============ MONETIZATION ============ -->
+<section id="money">
+<div class="divider-label">Section 7 — Monetization</div>
+
+<div class="prompt">
+<div class="prompt-head">P27 · Game pass integration<span class="tag">permanent perks</span></div>
+<div class="prompt-body">Build game pass handling.
+
+- Passes declared in Config: id, name, what it grants, price
+- Ownership checked on join AND cached, with MarketplaceService
+  PromptGamePassPurchaseFinished updating the cache live so a purchase
+  applies without rejoining
+- Effects applied through the multiplier registry, never bolted on
+  ad hoc
+- A shop UI listing passes with clear, honest descriptions of what
+  they do
+- Graceful handling of the API failing — never grant on error, but
+  never permanently deny either; retry
+
+Acceptance: purchase applies immediately, persists across rejoin,
+ownership cache is correct, a failed API call doesn't grant free perks.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P28 · Developer products<span class="tag">repeat revenue</span></div>
+<div class="prompt-body">Build developer product handling.
+
+- Products in Config: id, what it grants, price tier
+- ProcessReceipt implemented CORRECTLY — this is the single most
+  dangerous function in Roblox monetization:
+  · Idempotent: the same receipt processed twice must grant once
+  · Records processed receipt ids in the player's profile
+  · Returns NotProcessedYet on any failure so Roblox retries
+  · Never returns PurchaseGranted before the data write has succeeded
+- Handles the player leaving mid-purchase
+- Purchase confirmation UI feedback
+
+Before implementing, explain to me in plain English what happens if
+ProcessReceipt returns PurchaseGranted but the data save then fails,
+and how your implementation prevents that.
+
+Acceptance: purchase grants exactly once, a simulated duplicate receipt
+grants nothing extra, a failed grant results in a retry rather than a
+silent loss.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P29 · Monetization placement audit<span class="tag">design review</span></div>
+<div class="prompt-body">Review our monetization as a player-experience problem, not a revenue one.
+
+Map every point where a player encounters a purchase prompt in their
+first hour. For each: is it appearing at a moment of genuine desire, or
+is it interrupting?
+
+Then tell me:
+1. Where are we leaving obvious revenue on the table?
+2. Where are we being annoying enough to hurt retention?
+3. What's the one purchase most players would make at minute 20, and do
+   we offer it?
+4. Are any of our prices outside the sensible bands for their type?
+
+Recommend changes with reasoning. Remember retention is worth more than
+any single conversion — a player who quits at minute 10 buys nothing.</div>
+</div>
+
+</section>
+
+<!-- ============ SECURITY ============ -->
+<section id="secure">
+<div class="divider-label">Section 8 — Anti-exploit</div>
+
+<div class="prompt">
+<div class="prompt-head">P30 · Exploit surface map<span class="tag">run this before every launch</span></div>
+<div class="prompt-body">Produce a complete map of this game's exploit surface.
+
+For every RemoteEvent and RemoteFunction:
+- What it does
+- What a malicious client could send
+- What validation currently exists
+- What's missing
+- Severity if abused (economy-breaking / annoying / harmless)
+
+Then separately: list anything a client can do without a remote at all —
+movement, physics, local state that the server later trusts.
+
+Rank everything by severity. I want a table I can work through.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P31 · Server-side sanity checks<span class="tag">the cheap safety net</span></div>
+<div class="prompt-body">Add server-side sanity monitoring.
+
+- Track per-player earn rate; flag anyone exceeding the maximum
+  theoretically possible rate given their multipliers
+- Track remote call frequency per player per remote; flag outliers
+- Detect impossible movement (teleporting, speed beyond max possible)
+- Configurable response ladder: log → soft-reset the anomalous value →
+  kick. Never auto-ban; false positives cost you real players.
+- All thresholds in Config, generous by default
+
+Important: this catches casual exploiters, not determined ones. The real
+defence is server authority everywhere else. Tell me honestly which of
+our systems would still be exploitable even with this in place.</div>
+</div>
+
+</section>
+
+<!-- ============ UI ============ -->
+<section id="ui">
+<div class="divider-label">Section 9 — UI &amp; game feel</div>
+
+<div class="prompt">
+<div class="prompt-head">P32 · UI framework<span class="tag">build once, reuse forever</span></div>
+<div class="prompt-body">Build a reusable UI framework in src/client.
+
+- A component approach: reusable Button, Panel, Modal, Toast,
+  ProgressBar, CurrencyDisplay
+- Consistent theming from one Config file — colours, corner radius,
+  fonts, animation timings
+- Scales correctly on phone, tablet and desktop. Test all three: most
+  Roblox players are on mobile, and a desktop-only UI loses most of
+  your audience.
+- Open/close animations with proper cleanup — no orphaned tweens
+- A single UI manager controlling what's open, so two panels can't
+  fight over the screen
+- Safe-area handling for notched phones
+
+Acceptance: every panel usable on a phone-sized viewport with buttons
+big enough to hit with a thumb. No overlapping UI at any tested aspect
+ratio.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P33 · Game feel pass<span class="tag">the difference between OK and addictive</span></div>
+<div class="prompt-body">Do a game feel pass on [SYSTEM].
+
+Add, tastefully:
+- Reactive UI: numbers that pop and count up rather than snapping
+- Sound on every meaningful action, with variation so it doesn't grate
+- Particles on rewards, scaled to rarity
+- Screen shake on big moments only — subtle, and respect a toggle
+- Tweened transitions everywhere instead of instant state changes
+- Haptics on mobile where supported
+
+Constraints: everything client-side, everything in a Config so intensity
+can be tuned, and a master toggle so players on weak devices can turn
+effects off. Do not tank performance — if we're spawning particles per
+click, pool them.
+
+Then tell me the three highest-impact additions I could still make.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P34 · The first 60 seconds<span class="tag">the highest-leverage work in the game</span></div>
+<div class="prompt-body">Design and build the new-player experience for the first 60 seconds.
+
+Roblox's algorithm treats a player leaving inside 60 seconds as a strong
+negative signal, so this minute matters more than any other.
+
+Requirements:
+- Something rewarding happens within 5 seconds of spawning, with no
+  reading required
+- The core action is discoverable without instruction — if a player
+  needs to read a tutorial, the design has failed
+- A visible goal appears within 20 seconds
+- First upgrade or unlock affordable within 60 seconds
+- Zero purchase prompts in this window
+
+Then walk me through it as a player who has never seen the game and
+doesn't read English well. Where would they hesitate? Fix those points.</div>
+</div>
+
+</section>
+
+<!-- ============ OPS ============ -->
+<section id="ops">
+<div class="divider-label">Section 10 — Live ops &amp; analytics</div>
+
+<div class="prompt">
+<div class="prompt-head">P35 · Analytics<span class="tag">you cannot improve what you can't see</span></div>
+<div class="prompt-body">Instrument the game with analytics.
+
+Track at minimum:
+- Session start/end with duration
+- Funnel: spawned → first earn → first upgrade → first zone → first
+  rebirth, with drop-off at each step
+- Where players are when they leave (position and progression state)
+- Every purchase, and what preceded it
+- Every error, with context
+
+Use Roblox's built-in analytics events where they fit, and a custom
+event pipeline for the rest. Keep the event schema in Config.
+
+Then tell me the five numbers I should look at every morning, and what
+each one being bad would mean.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P36 · Update pipeline<span class="tag">shipping without breaking people's saves</span></div>
+<div class="prompt-body">Set up a safe update pipeline.
+
+- A staging place separate from production, with its own DataStore scope
+  so testing can never touch live player data
+- A pre-publish checklist script: run the reviewer, run the QA agent,
+  confirm no BLOCKERs, confirm the data schema version is handled
+- Version constant in Config, surfaced in-game so I know what's live
+- A documented rollback procedure using git tags
+- Soft shutdown handling so an update doesn't drop players mid-session
+  without saving
+
+Then document the whole thing in docs/release.md as a checklist I can
+follow in ten minutes.</div>
+</div>
+
+</section>
+
+<!-- ============ LAUNCH ============ -->
+<section id="launch">
+<div class="divider-label">Section 11 — Launch prep</div>
+
+<div class="prompt">
+<div class="prompt-head">P37 · Pre-launch gauntlet<span class="tag">run before every publish</span></div>
+<div class="prompt-body">Run the full pre-launch check and give me a go/no-go.
+
+1. code-reviewer over the entire diff since the last release tag
+2. playtest-qa against every acceptance criterion in docs/features/
+3. Exploit surface map (P30) — any new unvalidated remotes?
+4. Data safety: schema version correct, migration path exists,
+   profile release on shutdown works
+5. Performance: run a playtest and report memory growth over 10 minutes,
+   any script exceeding reasonable activity, any per-frame work that
+   shouldn't be
+6. Mobile: confirm every UI panel is usable at phone aspect ratios
+7. Monetization: every pass and product id valid and granting correctly
+8. First 60 seconds: walk it as a new player and report friction
+
+Output: a table of every check with PASS/FAIL/RISK, then a single
+recommendation — ship or don't — with your reasoning.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P38 · Post-launch triage<span class="tag">first 48 hours</span></div>
+<div class="prompt-body">We've been live for [N] hours. Here's the data: [paste analytics].
+
+Analyse and tell me:
+1. Where in the funnel are we losing the most players, and is that
+   normal or alarming?
+2. What does the 60-second bounce rate suggest about the first minute?
+3. Is the D1 return rate good enough to justify spending on ads?
+4. What's the single highest-impact change I could ship in the next
+   24 hours?
+5. Is there anything here that looks like a bug rather than a design
+   problem?
+
+Be direct. If the numbers say this concept isn't working, say that
+plainly — I'd rather kill it now than spend three more months.</div>
+</div>
+
+</section>
+
+<!-- ============ PRODUCT ============ -->
+<section id="product">
+<div class="divider-label">Section 12 — Productizing (Line B)</div>
+<p>These run once a system is proven in a live game. This is where the codebase becomes inventory.</p>
+
+<div class="prompt">
+<div class="prompt-head">P39 · Extract a sellable module<span class="tag">the money prompt</span></div>
+<div class="prompt-body">Extract [SYSTEM] from our game into a standalone product in
+dist/[SystemName]/.
+
+Deliver:
+1. The module, with every dependency on this specific game removed
+2. Config.luau with commented, sensible defaults
+3. README.md: what it does, a 5-line quickstart, full API reference,
+   three common customisations, troubleshooting, and a prominent note
+   about any Roblox setting the buyer must enable
+4. example/ with a minimal working integration a buyer can open and run
+5. CHANGELOG.md at 1.0.0
+
+Then act as a hostile buyer: read your own README, try to install it
+mentally, and list every point where you'd get stuck or file a support
+ticket. Fix those, then tell me what you fixed.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P40 · Kit assembly<span class="tag">bundle for a higher price point</span></div>
+<div class="prompt-body">Assemble our extracted modules into a starter kit product.
+
+- A single .rbxl demo place where all the systems work together and a
+  buyer can immediately see what they've bought
+- A getting-started guide that takes someone from zero to a running
+  game in under 30 minutes
+- Documentation index linking every module's README
+- A "customise this into your own game" walkthrough covering the five
+  most likely first changes
+
+Then draft the marketplace listing: title, hook, feature bullets,
+what's included, who it's for, who it's NOT for (being honest here
+prevents refunds), and a suggested price with reasoning.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P41 · Support-readiness review<span class="tag">before you take money</span></div>
+<div class="prompt-body">You're about to sell [PRODUCT] to inexperienced developers who will
+email me when it breaks.
+
+Predict the support burden:
+1. The 10 questions I will most likely be asked
+2. For each: is the answer "read the README" (fine) or "the product is
+   confusing here" (fix it first)?
+3. What will people break by editing the wrong thing, and can I make
+   that harder?
+4. What environment differences (Studio settings, Roblox versions,
+   existing frameworks) will cause failures I can't reproduce?
+
+Then write a FAQ.md covering all of it, and tell me the three changes to
+the product itself that would most reduce support volume.</div>
+</div>
+
+</section>
+
+<!-- ============ BIZ ============ -->
+<section id="biz">
+<div class="divider-label">Section 13 — Business &amp; marketing</div>
+<p class="tiny muted">Run these in Cowork rather than Claude Code — they're research and writing, not code.</p>
+
+<div class="prompt">
+<div class="prompt-head">P42 · Competitive teardown<span class="tag">before picking a concept</span></div>
+<div class="prompt-body">Research the current top-performing games in the [GENRE] category on
+Roblox.
+
+For the top 10: core loop in one sentence, what they monetize, how
+often they update, roughly how long players stay, and what the negative
+reviews and comments complain about.
+
+Then tell me:
+1. What every successful game in this genre has in common
+2. What the complaints suggest is underserved
+3. Three specific angles a small team could take that aren't crowded
+4. Whether this genre is growing or saturating right now
+
+Cite your sources.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P43 · Devlog script<span class="tag">for your editor</span></div>
+<div class="prompt-body">Write a script for devlog episode [N] of our build-in-public series.
+
+Context: [what we built this week, what broke, what we learned]
+
+Format: 6–9 minutes, YouTube.
+- Hook in the first 8 seconds that isn't "hey guys welcome back"
+- The honest version, including what went wrong — build-in-public works
+  because of the failures, not despite them
+- One concrete thing the viewer learns and could use themselves
+- A soft mention of the tools/kit at the end, not a hard sell
+
+Also give me: three title options, a thumbnail concept, and three
+30-second vertical cutdowns for TikTok/Shorts with their own hooks.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P44 · Listing copy<span class="tag">converts browsers into buyers</span></div>
+<div class="prompt-body">Write the marketplace listing for [PRODUCT].
+
+Audience: a developer who wants to make a Roblox game, has some Studio
+experience, and is intimidated by the backend work.
+
+Include: a title with the search terms they'd actually type, a one-line
+hook, a "what you get" list, a "what this saves you" framing with a
+concrete time estimate, proof (our live game's numbers), who it's not
+for, and an FAQ.
+
+Write three versions at different lengths — a short one for the Creator
+Store, a long one for a marketplace listing, and a Discord/forum post
+that doesn't read like an advert.</div>
+</div>
+
+<div class="prompt">
+<div class="prompt-head">P45 · Pricing analysis<span class="tag">don't guess at this</span></div>
+<div class="prompt-body">Research current prices for comparable Roblox developer products across
+the Creator Store, DevOutlet, ClearlyDev and BuiltByBit.
+
+For [PRODUCT], tell me:
+1. What comparable things sell for, with examples
+2. Where we should price for volume vs positioning
+3. Whether a one-time price or a subscription fits this better
+4. What bundle would raise average order value
+5. The launch-discount strategy, and whether it damages perceived value
+
+Note the platform constraints in your reasoning — Creator Store models
+have price floors and ceilings, and the fee structures differ across
+marketplaces.</div>
+</div>
+
+</section>
+
+<div class="callout win" style="margin-top:50px">
+  <span class="ctitle">These prompts are themselves a product</span>
+  <p>Once you've used these for a year and refined them against reality — with real before/after examples from your own game — this library becomes the "prompt playbook" product from Chapter 9. The version you sell should include what didn't work and why, because that's the part nobody else can copy from a blog post.</p>
+</div>
+
+<div class="pagenav">
+  <a href="03-vibecoding.html"><span class="dir">← Previous</span><span class="t">03 · The Vibecoding Playbook</span></a>
+  <a class="next" href="05-games.html"><span class="dir">Next →</span><span class="t">05 · Game Concepts</span></a>
+</div>
+
+</div>
+
+<footer class="foot"><div class="foot-inner">
+  <span>BLOXFORGE — Master Guide</span><span>·</span><span>Chapter 04</span>
+  <span style="margin-left:auto"><a href="12-resources.html">Sources →</a></span>
+</div></footer>
+
+</body>
+</html>
