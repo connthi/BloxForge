@@ -1,0 +1,201 @@
+"""
+The build log, as data.
+
+The homepage is generated from this file. Edit here, run
+`python3 scripts/build-home.py`, and the log, the status strip, the week
+number and the Phase 0 readout all update together.
+
+Why this is data and not HTML: the log is the only part of the site that is
+supposed to change every week. Hand-editing index.html means the day the
+first game is chosen, the entry saying it is undecided quietly stays up —
+which is exactly what happened before this file existed.
+
+Why the entries are still written by hand: a log generated from commit
+messages is a changelog, and a changelog is the thing that made this site
+read as machine-written in the first place. The mechanical parts are
+computed; the judgement is not.
+
+  status   ok | open | fail   — shipped, in progress, or it broke
+  proof    links and evidence. Use ("missing", "...") for evidence that
+           does not exist yet; it renders as a visible gap.
+"""
+
+import datetime
+
+# Week 00 began the day the project started.
+START_DATE = datetime.date(2026, 8, 9)
+
+# The honest numbers. These are the first thing a visitor reads, so they are
+# the last thing that should ever be out of date.
+STATUS = [
+    ("Games shipped", "0", "pending",
+     "Nothing published yet. Phase 0 is stack verification."),
+    ("Revenue", "$0", "pending",
+     "No place, no passes, no Creator Store listing."),
+    ("Studio MCP bridge", "Unverified", "pending",
+     "Studio is installed; the bridge has never been connected. Blocks everything downstream."),
+    ("Products for sale", "0", "pending",
+     "The kit exists as code with two modules implemented, not as a product."),
+]
+
+# Newest first.
+LOG = [
+    dict(
+        id="2026-08-10-selfcheck",
+        date="10 Aug 2026",
+        status="ok",
+        tags=["Shipped", "Site"],
+        title="The docs now check themselves, because I won't",
+        body=[
+            "I start building tomorrow and I am not going to re-read any of this. Anything "
+            "that needs maintaining will rot, so the last useful work was making things "
+            "self-checking rather than writing more to read.",
+            "A monthly job now re-verifies every third-party video reference and flags any "
+            "dated claim past 120 days, and <strong>opens an issue</strong> when something "
+            "rots &mdash; a red X on a repo nobody is looking at is the same as no check. "
+            "It also inventories every hard-coded platform rate with file and line, so when "
+            "Roblox moves the DevEx number it is one sweep instead of a hunt.",
+            "This page is now generated from a data file for the same reason. The entry "
+            "below saying the first game was undecided had already been false for a day.",
+        ],
+        proof=[("../BloxForge-site/scripts/check-freshness.py", "check-freshness.py"),
+               ("done", "3 dated claims tracked, 25 rate references indexed")],
+    ),
+    dict(
+        id="2026-08-10-tycoon",
+        date="10 Aug 2026",
+        status="ok",
+        tags=["Decided", "Game"],
+        title="First game is a tycoon. The theme is deliberately not chosen.",
+        body=[
+            "A tycoon's architecture is theme-independent &mdash; currency, generators, "
+            "purchase prompts, rebirth and persistence behave identically whether it is a "
+            "bakery or a spaceship. So the whole system layer gets built now and skinned "
+            "later, with nothing rewritten.",
+            "The concept scorer actually ranked collector simulator higher, at 92% against "
+            "82%. That is not being ignored: prototype-01 is a pipeline proof, not the bet. "
+            "Written down so a later reading does not look like I overruled my own tool.",
+            "<strong>Kill criteria are now written</strong> &mdash; 60-second bounce above "
+            "60%, D1 below 8%, median session under four minutes. Any two trip and it stops. "
+            "Set today, before a line of game code, specifically so the version of me who is "
+            "attached to this game did not choose them.",
+        ],
+        proof=[("pages/13-idea-bank.html", "The idea bank &rarr;"),
+               ("tools/concept-scorer.html", "Concept scorer &rarr;"),
+               ("missing", "theme &mdash; not chosen")],
+    ),
+    dict(
+        id="2026-08-10-prep",
+        date="10 Aug 2026",
+        status="ok",
+        tags=["Shipped", "Prep"],
+        title="Two repos, a scorer, and links that finally look like something",
+        body=[
+            "The scaffold exists. <strong>bloxforge-kit</strong> is its own repo &mdash; the "
+            "framework as a package, so &ldquo;extractable and sellable&rdquo; is enforced by "
+            "a boundary instead of by discipline. <strong>prototype-01</strong> consumes it, "
+            "and the starter kit is finally instantiated: five subagents, four commands and "
+            "the hooks are live in a real project rather than sitting as templates.",
+            "<strong>Analytics is implemented first</strong>, because it is the only system "
+            "that cannot be retrofitted &mdash; session tracking, the first-minute funnel and "
+            "the 60-second bounce. The other five modules are documented stubs that "
+            "<em>raise</em>. A stub returning nil gets found in month three by a player; one "
+            "that shouts gets found today.",
+        ],
+        proof=[("pages/00-phase-zero.html", "Phase 0 &rarr;"),
+               ("missing", "nothing run in Studio yet")],
+    ),
+    dict(
+        id="2026-08-09-tools",
+        date="09 Aug 2026",
+        status="ok",
+        tags=["Shipped", "Tools"],
+        title="Two calculators, because the maths was only ever written down",
+        body=[
+            "The guide asserted that roughly a quarter of what a player spends reaches me, "
+            "and that a drop table needs a pity timer. Both are now things you can put your "
+            "own numbers into.",
+            "<strong>Robux &rarr; dollars</strong> models the full chain in either direction, "
+            "with every rate editable, because Roblox changes them. <strong>The loot "
+            "simulator</strong> runs a real Monte Carlo against your weights and tells you "
+            "how long the unluckiest tenth of players wait, in minutes. It exports a Luau "
+            "config you can paste straight into the game.",
+        ],
+        proof=[("tools/robux-calculator.html", "Robux &rarr; dollars &rarr;"),
+               ("tools/loot-simulator.html", "Loot simulator &rarr;"),
+               ("done", "both verified against hand-computed values")],
+    ),
+    dict(
+        id="2026-08-09-phase0",
+        date="09 Aug 2026",
+        status="open",
+        tags=["In progress", "Phase 0"],
+        title="The setup checklist, before any game code",
+        body=[
+            "Forty-nine things that have to exist first &mdash; accounts, channels, "
+            "boundaries and decisions &mdash; sorted by whether they block the build, sit in "
+            "someone else's queue, or can run alongside it. The ones that genuinely can't be "
+            "deferred are tagged as such, and the rest must not stop me building.",
+            "Includes the things that are cheap today and expensive later: the account "
+            "topology, whether this is one brand or two, and where the package boundary goes.",
+        ],
+        proof=[("pages/00-phase-zero.html", "Work through it &rarr;")],
+    ),
+    dict(
+        id="2026-08-09-redesign",
+        date="09 Aug 2026",
+        status="ok",
+        tags=["Shipped", "Site"],
+        title="Rebuilt the guide around evidence instead of cards",
+        body=[
+            "Audited the old site: thirteen pages, ~33,000 words, <strong>zero screenshots "
+            "and zero video</strong>. It described enabling a toggle in Studio and never "
+            "showed the toggle. That's why it read as machine-written &mdash; not the "
+            "typography, the missing proof.",
+            "New structure: this log is the spine and carries only footage I shot myself. "
+            "The chapters became a reference system with real wayfinding. Third-party video "
+            "is allowed there as sourcing, never here as evidence.",
+        ],
+        proof=[("pages/02-setup.html", "Chapter 02, rebuilt &rarr;"),
+               ("missing", "devlog clip &mdash; not filmed")],
+    ),
+    dict(
+        id="2026-08-09-stack",
+        date="09 Aug 2026",
+        status="fail",
+        tags=["Blocked", "Toolchain"],
+        title="Studio isn't installed, and the setup instructions were wrong anyway",
+        body=[
+            "Tried to verify the toolchain and failed before step one: <strong>Roblox Studio "
+            "wasn't installed on this machine at all.</strong>",
+            "The more useful failure is the second one. The old guide said to enable the "
+            "bridge under <em>Studio Settings &rarr; Beta Features</em> and connect over SSE "
+            "on <code>localhost:3004</code>. Roblox's own documentation says otherwise: it's "
+            "under <strong>Assistant &rarr; &hellip; &rarr; Manage MCP Servers</strong>, it "
+            "isn't flagged as beta, and it speaks <strong>stdio &mdash; not a TCP port</strong>. "
+            "So my first check, &ldquo;is anything listening on 3004&rdquo;, was testing "
+            "something that was never going to be true. It proved nothing, and I reported it "
+            "as evidence.",
+            "Both mistakes are the same mistake: writing down a procedure nobody had run. "
+            "Every instruction in the chapters now carries a verification date and a source, "
+            "or it's marked unverified.",
+        ],
+        cast=dict(
+            bar="bash &mdash; stack verification, 9 Aug 2026",
+            lines=[
+                ('$ <u>ls -d /Applications/RobloxStudio.app</u>', None),
+                ('<i>RobloxStudio.app NOT in /Applications</i>', None),
+                ('', None),
+                ('<b># the path Roblox\'s docs specify for the macOS MCP client</b>', None),
+                ('$ <u>ls /Applications/RobloxStudio.app/Contents/MacOS/StudioMCP</u>', None),
+                ('<i>not found &mdash; Studio not installed</i>', None),
+                ('', None),
+                ('$ <u>which rojo</u>', None),
+                ('<i>rojo not found</i>', None),
+            ],
+            caption=("Cast 01", "Real output. Three failures, no cube, and one retracted claim."),
+        ),
+        proof=[("pages/02-setup.html#bridge", "The corrected procedure &rarr;"),
+               ("missing", "Studio screenshots &mdash; needs capture")],
+    ),
+]

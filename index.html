@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BLOXFORGE — building a Roblox studio in public</title>
+<title>BLOXFORGE &#8212; building a Roblox studio in public</title>
 <meta name="description" content="A year-long build log: shipping Roblox games with Claude, and packaging every system built along the way into products sold to other developers. Filmed from day zero, including the parts that break.">
 <!-- share:start -->
 <link rel="canonical" href="https://connthi.github.io/BloxForge/">
@@ -84,10 +84,9 @@
 
 <main id="main" class="wrap">
 
-  <!-- ============ HERO ============ -->
   <section class="hero">
     <div>
-      <span class="eyebrow lbl">Week 00 · started 9 August 2026</span>
+      <span class="eyebrow lbl">Week 00 &#183; started 9 August 2026</span>
       <h1>Building a Roblox studio in public.</h1>
       <p class="dek">
         One year. Ship small games with Claude, let retention pick the winner, and sell every
@@ -95,20 +94,19 @@
         infrastructure beat them.
       </p>
       <p class="dek" style="margin-top:16px">
-        Filmed from day zero — including the weeks where nothing works.
+        Filmed from day zero &mdash; including the weeks where nothing works.
       </p>
       <a class="cta" href="#log">Read the log</a>
     </div>
 
     <figure class="m m--slot"
-            data-fmt="video · 4 min"
+            data-fmt="video &#183; 4 min"
             data-who="connor"
-            data-need="Devlog 01 — screen capture of the first part appearing in Studio via the MCP bridge, plus a face-to-camera intro. This is the single highest-value asset on the site.">
+            data-need="Devlog 01 &#8212; screen capture of the first part appearing in Studio via the MCP bridge, plus a face-to-camera intro. This is the single highest-value asset on the site.">
       <figcaption><span class="n">Hero</span> The film that makes this a build log rather than a blog.</figcaption>
     </figure>
   </section>
 
-  <!-- ============ HONEST STATUS ============ -->
   <section class="status" aria-label="Current status">
     <div>
       <span class="k lbl">Games shipped</span>
@@ -123,171 +121,107 @@
     <div>
       <span class="k lbl">Studio MCP bridge</span>
       <span class="v pending">Unverified</span>
-      <span class="note">Nothing listening on <code>:3004</code> as of 9 Aug. Blocks everything downstream.</span>
+      <span class="note">Studio is installed; the bridge has never been connected. Blocks everything downstream.</span>
     </div>
     <div>
       <span class="k lbl">Products for sale</span>
       <span class="v pending">0</span>
-      <span class="note">The kit exists as a spec, not as code.</span>
+      <span class="note">The kit exists as code with two modules implemented, not as a product.</span>
     </div>
   </section>
 
-  <!-- ============ THE LOG ============ -->
   <div class="shead">
     <h2 id="log">The log</h2>
-    <span class="lbl">Newest first · every entry carries its evidence</span>
+    <span class="lbl">Newest first &#183; every entry carries its evidence</span>
   </div>
 
   <div class="log">
 
+    <article class="entry" id="e-2026-08-10-selfcheck">
+      <div class="when">10 Aug<br>2026</div>
+      <div class="body">
+        <div class="tags"><span class="tag tag--ok">Shipped</span><span class="tag">Site</span></div>
+        <h3><a href="#e-2026-08-10-selfcheck">The docs now check themselves, because I won't</a></h3>
+        <p>I start building tomorrow and I am not going to re-read any of this. Anything that needs maintaining will rot, so the last useful work was making things self-checking rather than writing more to read.</p>
+        <p>A monthly job now re-verifies every third-party video reference and flags any dated claim past 120 days, and <strong>opens an issue</strong> when something rots &mdash; a red X on a repo nobody is looking at is the same as no check. It also inventories every hard-coded platform rate with file and line, so when Roblox moves the DevEx number it is one sweep instead of a hunt.</p>
+        <p>This page is now generated from a data file for the same reason. The entry below saying the first game was undecided had already been false for a day.</p>
+        <div class="proof"><a href="../BloxForge-site/scripts/check-freshness.py">check-freshness.py</a><span>3 dated claims tracked, 25 rate references indexed</span></div>
+      </div>
+    </article>
+
+    <article class="entry" id="e-2026-08-10-tycoon">
+      <div class="when">10 Aug<br>2026</div>
+      <div class="body">
+        <div class="tags"><span class="tag tag--ok">Decided</span><span class="tag">Game</span></div>
+        <h3><a href="#e-2026-08-10-tycoon">First game is a tycoon. The theme is deliberately not chosen.</a></h3>
+        <p>A tycoon's architecture is theme-independent &mdash; currency, generators, purchase prompts, rebirth and persistence behave identically whether it is a bakery or a spaceship. So the whole system layer gets built now and skinned later, with nothing rewritten.</p>
+        <p>The concept scorer actually ranked collector simulator higher, at 92% against 82%. That is not being ignored: prototype-01 is a pipeline proof, not the bet. Written down so a later reading does not look like I overruled my own tool.</p>
+        <p><strong>Kill criteria are now written</strong> &mdash; 60-second bounce above 60%, D1 below 8%, median session under four minutes. Any two trip and it stops. Set today, before a line of game code, specifically so the version of me who is attached to this game did not choose them.</p>
+        <div class="proof"><a href="pages/13-idea-bank.html">The idea bank &rarr;</a><a href="tools/concept-scorer.html">Concept scorer &rarr;</a><span class="missing">theme &mdash; not chosen</span></div>
+      </div>
+    </article>
+
     <article class="entry" id="e-2026-08-10-prep">
       <div class="when">10 Aug<br>2026</div>
       <div class="body">
-        <div class="tags">
-          <span class="tag tag--ok">Shipped</span>
-          <span class="tag">Prep</span>
-        </div>
-        <h3><a href="tools/concept-scorer.html">Two repos, a scorer, and links that finally look like something</a></h3>
-        <p>
-          The scaffold exists. <strong>bloxforge-kit</strong> is its own repo &mdash; the framework as a
-          package, so &ldquo;extractable and sellable&rdquo; is enforced by a boundary instead of by
-          discipline. <strong>prototype-01</strong> consumes it, and the starter kit is finally
-          instantiated: five subagents, four commands and the hooks are live in a real project rather
-          than sitting as templates.
-        </p>
-        <p>
-          <strong>Analytics is implemented first</strong>, because it is the only system that cannot be
-          retrofitted &mdash; session tracking, the first-minute funnel and the 60-second bounce. The
-          other five modules are documented stubs that <em>raise</em>. A stub returning nil gets found
-          in month three by a player; one that shouts gets found today.
-        </p>
-        <p>
-          The <a href="tools/concept-scorer.html">concept scorer</a> settles which game goes first, and
-          every page now has share metadata and a generated card &mdash; before this, posting a
-          calculator link anywhere rendered a bare URL.
-        </p>
-        <div class="proof">
-          <a href="tools/concept-scorer.html">Score the concepts &rarr;</a>
-          <a href="pages/00-phase-zero.html">Phase 0 &rarr;</a>
-          <span class="missing">nothing run in Studio yet</span>
-        </div>
+        <div class="tags"><span class="tag tag--ok">Shipped</span><span class="tag">Prep</span></div>
+        <h3><a href="#e-2026-08-10-prep">Two repos, a scorer, and links that finally look like something</a></h3>
+        <p>The scaffold exists. <strong>bloxforge-kit</strong> is its own repo &mdash; the framework as a package, so &ldquo;extractable and sellable&rdquo; is enforced by a boundary instead of by discipline. <strong>prototype-01</strong> consumes it, and the starter kit is finally instantiated: five subagents, four commands and the hooks are live in a real project rather than sitting as templates.</p>
+        <p><strong>Analytics is implemented first</strong>, because it is the only system that cannot be retrofitted &mdash; session tracking, the first-minute funnel and the 60-second bounce. The other five modules are documented stubs that <em>raise</em>. A stub returning nil gets found in month three by a player; one that shouts gets found today.</p>
+        <div class="proof"><a href="pages/00-phase-zero.html">Phase 0 &rarr;</a><span class="missing">nothing run in Studio yet</span></div>
       </div>
     </article>
 
     <article class="entry" id="e-2026-08-09-tools">
       <div class="when">09 Aug<br>2026</div>
       <div class="body">
-        <div class="tags">
-          <span class="tag tag--ok">Shipped</span>
-          <span class="tag">Tools</span>
-        </div>
-        <h3><a href="tools/robux-calculator.html">Two calculators, because the maths was only ever written down</a></h3>
-        <p>
-          The guide asserted that roughly a quarter of what a player spends reaches me, and that a
-          drop table needs a pity timer. Both are now things you can put your own numbers into.
-        </p>
-        <p>
-          <strong>Robux &rarr; dollars</strong> models the full chain in either direction &mdash; from
-          a price, or backwards from an income target &mdash; with every rate editable, because
-          Roblox changes them. <strong>The loot simulator</strong> runs a real Monte Carlo against
-          your weights and tells you how long the unluckiest tenth of players wait, in minutes. It
-          exports a Luau config you can paste straight into the game.
-        </p>
-        <div class="proof">
-          <a href="tools/robux-calculator.html">Robux &rarr; dollars &rarr;</a>
-          <a href="tools/loot-simulator.html">Loot simulator &rarr;</a>
-          <span>both verified against hand-computed values</span>
-        </div>
+        <div class="tags"><span class="tag tag--ok">Shipped</span><span class="tag">Tools</span></div>
+        <h3><a href="#e-2026-08-09-tools">Two calculators, because the maths was only ever written down</a></h3>
+        <p>The guide asserted that roughly a quarter of what a player spends reaches me, and that a drop table needs a pity timer. Both are now things you can put your own numbers into.</p>
+        <p><strong>Robux &rarr; dollars</strong> models the full chain in either direction, with every rate editable, because Roblox changes them. <strong>The loot simulator</strong> runs a real Monte Carlo against your weights and tells you how long the unluckiest tenth of players wait, in minutes. It exports a Luau config you can paste straight into the game.</p>
+        <div class="proof"><a href="tools/robux-calculator.html">Robux &rarr; dollars &rarr;</a><a href="tools/loot-simulator.html">Loot simulator &rarr;</a><span>both verified against hand-computed values</span></div>
       </div>
     </article>
 
     <article class="entry" id="e-2026-08-09-phase0">
       <div class="when">09 Aug<br>2026</div>
       <div class="body">
-        <div class="tags">
-          <span class="tag tag--open">In progress</span>
-          <span class="tag">Phase 0</span>
-        </div>
-        <h3><a href="pages/00-phase-zero.html">The setup checklist, before any game code</a></h3>
-        <p>
-          Forty-five things that have to exist first &mdash; accounts, channels, boundaries and
-          decisions &mdash; sorted by whether they block the build, sit in someone else's queue, or can
-          run alongside it. Nineteen of them genuinely can't be deferred. The rest must not stop me
-          building, which is the whole reason they're tagged.
-        </p>
-        <p>
-          Includes the things that are cheap today and expensive later: the account topology, whether
-          this is one brand or two, and where the package boundary goes.
-        </p>
-        <div class="proof">
-          <a href="pages/00-phase-zero.html">Work through it &rarr;</a>
-          <span class="missing">19 blockers outstanding</span>
-        </div>
+        <div class="tags"><span class="tag tag--open">In progress</span><span class="tag">Phase 0</span></div>
+        <h3><a href="#e-2026-08-09-phase0">The setup checklist, before any game code</a></h3>
+        <p>Forty-nine things that have to exist first &mdash; accounts, channels, boundaries and decisions &mdash; sorted by whether they block the build, sit in someone else's queue, or can run alongside it. The ones that genuinely can't be deferred are tagged as such, and the rest must not stop me building.</p>
+        <p>Includes the things that are cheap today and expensive later: the account topology, whether this is one brand or two, and where the package boundary goes.</p>
+        <div class="proof"><a href="pages/00-phase-zero.html">Work through it &rarr;</a></div>
       </div>
     </article>
 
     <article class="entry" id="e-2026-08-09-redesign">
       <div class="when">09 Aug<br>2026</div>
       <div class="body">
-        <div class="tags">
-          <span class="tag tag--ok">Shipped</span>
-          <span class="tag">Site</span>
-        </div>
+        <div class="tags"><span class="tag tag--ok">Shipped</span><span class="tag">Site</span></div>
         <h3><a href="#e-2026-08-09-redesign">Rebuilt the guide around evidence instead of cards</a></h3>
-        <p>
-          Audited the old site: thirteen pages, ~33,000 words, <strong>zero screenshots and zero
-          video</strong>. It described enabling a toggle in Studio and never showed the toggle. That's
-          why it read as machine-written — not the typography, the missing proof.
-        </p>
-        <p>
-          New structure: this log is the spine and carries only footage I shot myself. The twelve
-          chapters become a reference system with real wayfinding. Third-party video is allowed
-          there as sourcing, never here as evidence.
-        </p>
-        <div class="proof">
-          <a href="pages/02-setup.html">Chapter 02, rebuilt →</a>
-          <span class="missing">devlog clip — not filmed</span>
-        </div>
+        <p>Audited the old site: thirteen pages, ~33,000 words, <strong>zero screenshots and zero video</strong>. It described enabling a toggle in Studio and never showed the toggle. That's why it read as machine-written &mdash; not the typography, the missing proof.</p>
+        <p>New structure: this log is the spine and carries only footage I shot myself. The chapters became a reference system with real wayfinding. Third-party video is allowed there as sourcing, never here as evidence.</p>
+        <div class="proof"><a href="pages/02-setup.html">Chapter 02, rebuilt &rarr;</a><span class="missing">devlog clip &mdash; not filmed</span></div>
       </div>
     </article>
 
     <article class="entry" id="e-2026-08-09-stack">
       <div class="when">09 Aug<br>2026</div>
       <div class="body">
-        <div class="tags">
-          <span class="tag tag--fail">Blocked</span>
-          <span class="tag">Toolchain</span>
-        </div>
+        <div class="tags"><span class="tag tag--fail">Blocked</span><span class="tag">Toolchain</span></div>
         <h3><a href="#e-2026-08-09-stack">Studio isn't installed, and the setup instructions were wrong anyway</a></h3>
-        <p>
-          Tried to verify the toolchain and failed before step one: <strong>Roblox Studio isn't
-          installed on this machine at all.</strong> No red test cube was inserted, because there was
-          nothing to insert it into.
-        </p>
-        <p>
-          The more useful failure is the second one. The old guide said to enable the bridge under
-          <em>Studio Settings → Beta Features → MCP Server</em> and connect over SSE on
-          <code>localhost:3004</code>. Roblox's own documentation says otherwise: it's under
-          <strong>Assistant → … → Manage MCP Servers</strong>, it isn't flagged as a beta feature,
-          and it speaks <strong>stdio — not a TCP port</strong>. So my first check, "is anything
-          listening on 3004", was testing something that was never going to be true. It proved
-          nothing, and I reported it as evidence.
-        </p>
-        <p>
-          Both mistakes are the same mistake: writing down a procedure nobody had run. Every
-          instruction in the chapters now carries a verification date and a source, or it's marked
-          unverified.
-        </p>
-
+        <p>Tried to verify the toolchain and failed before step one: <strong>Roblox Studio wasn't installed on this machine at all.</strong></p>
+        <p>The more useful failure is the second one. The old guide said to enable the bridge under <em>Studio Settings &rarr; Beta Features</em> and connect over SSE on <code>localhost:3004</code>. Roblox's own documentation says otherwise: it's under <strong>Assistant &rarr; &hellip; &rarr; Manage MCP Servers</strong>, it isn't flagged as beta, and it speaks <strong>stdio &mdash; not a TCP port</strong>. So my first check, &ldquo;is anything listening on 3004&rdquo;, was testing something that was never going to be true. It proved nothing, and I reported it as evidence.</p>
+        <p>Both mistakes are the same mistake: writing down a procedure nobody had run. Every instruction in the chapters now carries a verification date and a source, or it's marked unverified.</p>
         <figure class="m m--cast">
           <div class="m-inner">
-            <div class="bar">bash — stack verification, 9 Aug 2026</div>
+            <div class="bar">bash &mdash; stack verification, 9 Aug 2026</div>
 <pre>$ <u>ls -d /Applications/RobloxStudio.app</u>
 <i>RobloxStudio.app NOT in /Applications</i>
 
 <b># the path Roblox's docs specify for the macOS MCP client</b>
 $ <u>ls /Applications/RobloxStudio.app/Contents/MacOS/StudioMCP</u>
-<i>not found — Studio not installed</i>
+<i>not found &mdash; Studio not installed</i>
 
 $ <u>which rojo</u>
 <i>rojo not found</i>
@@ -295,61 +229,49 @@ $ <u>which rojo</u>
           </div>
           <figcaption><span class="n">Cast 01</span> Real output. Three failures, no cube, and one retracted claim.</figcaption>
         </figure>
-
-        <div class="proof">
-          <a href="pages/02-setup.html#bridge">The corrected procedure →</a>
-          <span class="missing">Studio screenshots — needs capture</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="entry" id="e-2026-08-09-plan">
-      <div class="when">09 Aug<br>2026</div>
-      <div class="body">
-        <div class="tags">
-          <span class="tag tag--open">Open</span>
-          <span class="tag">Strategy</span>
-        </div>
-        <h3><a href="#e-2026-08-09-plan">Two different "first games" are written down, and only one can be first</a></h3>
-        <p>
-          The plan says collector simulator, then says a tycoon is the recommended first prototype.
-          Those are different builds with different systems. Undecided, and flagged here rather than
-          quietly resolved in a spec file nobody reads.
-        </p>
-        <div class="proof">
-          <span class="missing">decision — not made</span>
-        </div>
+        <div class="proof"><a href="pages/02-setup.html#bridge">The corrected procedure &rarr;</a><span class="missing">Studio screenshots &mdash; needs capture</span></div>
       </div>
     </article>
 
   </div>
 
-  <!-- ============ CHAPTERS ============ -->
+  <div class="shead">
+    <h2>Phase 0</h2>
+    <a class="more" href="pages/00-phase-zero.html">The whole checklist &rarr;</a>
+  </div>
+  <p style="color:var(--ink-2);max-width:60ch">
+    <strong>11 of 49</strong> done. The rest is tracked with the evidence attached, and
+    the items that genuinely cannot be deferred are tagged so they stay separate from the ones
+    that must not stop the build.
+  </p>
+
   <div class="shead">
     <h2>The reference</h2>
-    <a class="more" href="pages/12-resources.html">All sources →</a>
+    <a class="more" href="pages/12-resources.html">All sources &rarr;</a>
   </div>
 
   <nav class="chapters" aria-label="Chapters">
-    <a href="pages/01-strategy.html"><span class="no">01</span><span class="t">Strategy<span>The business model and the kill criteria</span></span></a>
-    <a href="pages/02-setup.html"><span class="no">02</span><span class="t">Stack &amp; Setup<span>Rebuilt · verification dated</span></span></a>
-    <a href="pages/03-vibecoding.html"><span class="no">03</span><span class="t">Vibecoding<span>Running the agent so it builds what you meant</span></span></a>
-    <a href="pages/04-prompts.html"><span class="no">04</span><span class="t">Prompt library<span>Thirty-plus, copy-paste</span></span></a>
-    <a href="pages/05-games.html"><span class="no">05</span><span class="t">Game concepts<span>Scored on effort vs ceiling</span></span></a>
-    <a href="pages/06-timeline.html"><span class="no">06</span><span class="t">52-week timeline<span>With go/no-go gates</span></span></a>
-    <a href="pages/07-monetization.html"><span class="no">07</span><span class="t">Money<span>Robux, DevEx, and the full 26.6% chain</span></span></a>
-    <a href="pages/08-growth.html"><span class="no">08</span><span class="t">Discovery &amp; growth<span>The bounce-rate trap</span></span></a>
-    <a href="pages/09-backend.html"><span class="no">09</span><span class="t">The product business<span>Turning the codebase into four things to sell</span></span></a>
-    <a href="pages/10-luau.html"><span class="no">10</span><span class="t">Luau for reviewers<span>Catching the agent when it lies</span></span></a>
-    <a href="pages/11-costs.html"><span class="no">11</span><span class="t">Costs<span>Every line item, three tiers</span></span></a>
-    <a href="pages/12-resources.html"><span class="no">12</span><span class="t">Resources<span>Links and a verified video library</span></span></a>
+    <a href="pages/00-phase-zero.html"><span class="no">&mdash;</span><span class="t">Phase 0 setup<span>Accounts, channels, boundaries and decisions — sorted by what blocks&hellip;.</span></span></a>
+    <a href="pages/01-strategy.html"><span class="no">01</span><span class="t">Strategy<span>The business model, the three revenue lines, the honest maths on&hellip;.</span></span></a>
+    <a href="pages/02-setup.html"><span class="no">02</span><span class="t">Stack &amp; Setup<span>Claude Code, Roblox Studio's built-in MCP server, Rojo and git —&hellip;.</span></span></a>
+    <a href="pages/03-vibecoding.html"><span class="no">03</span><span class="t">Vibecoding<span>How to run Claude so it builds what you meant: CLAUDE.md, subagents,&hellip;.</span></span></a>
+    <a href="pages/05-games.html"><span class="no">05</span><span class="t">Game concepts<span>Which genres actually earn, why, and eight concepts scored on build&hellip;.</span></span></a>
+    <a href="pages/06-timeline.html"><span class="no">06</span><span class="t">52-week timeline<span>A year, week by week: what you build, what your collaborators do in&hellip;.</span></span></a>
+    <a href="pages/13-idea-bank.html"><span class="no">13</span><span class="t">Idea bank<span>Forty-one Roblox game concepts scored on repeatability, playability,&hellip;.</span></span></a>
+    <a href="pages/10-luau.html"><span class="no">10</span><span class="t">Luau for reviewers<span>You don't need to write it, you need to catch it lying.</span></span></a>
+    <a href="pages/04-prompts.html"><span class="no">04</span><span class="t">Prompt library<span>Copy-paste prompts for every system you'll build — persistence,&hellip;.</span></span></a>
+    <a href="pages/12-resources.html"><span class="no">12</span><span class="t">Resources<span>Every link in one place — official docs, libraries, marketplaces,&hellip;.</span></span></a>
+    <a href="pages/07-monetization.html"><span class="no">07</span><span class="t">Money<span>Passes versus developer products, the 30% cut, DevEx maths, and what&hellip;.</span></span></a>
+    <a href="pages/08-growth.html"><span class="no">08</span><span class="t">Growth<span>What the 2026 algorithm rewards, the 60-second bounce trap, icon&hellip;.</span></span></a>
+    <a href="pages/09-backend.html"><span class="no">09</span><span class="t">The product<span>Turning a codebase into four things you can sell, where to sell&hellip;.</span></span></a>
+    <a href="pages/11-costs.html"><span class="no">11</span><span class="t">Costs<span>Every line item, three budget tiers, when to spend and when not to,&hellip;.</span></span></a>
   </nav>
 
 </main>
 
 <footer class="foot">
   <div class="wrap">
-    <span>BLOXFORGE — built in public by Connor</span>
+    <span>BLOXFORGE &mdash; built in public by Connor</span>
     <span>Week 00</span>
     <span style="margin-left:auto"><a href="https://github.com/connthi/BloxForge">Source on GitHub</a></span>
   </div>

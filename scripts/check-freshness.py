@@ -111,6 +111,43 @@ def rate_inventory() -> None:
     print(f"  {DIM}is a default, not a rewrite. Prose is the part that goes wrong.{OFF}")
 
 
+def check_log(max_quiet: int = 21) -> int:
+    """A build log that stops getting entries is the failure mode this whole
+    site was rebuilt to avoid. Nobody notices silence, so this does."""
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+    import log_data
+
+    print(f"\n{BOLD}Build log{OFF}  {DIM}({len(log_data.LOG)} entries, quiet after {max_quiet} days){OFF}")
+    print("-" * 76)
+    if not log_data.LOG:
+        print(f"  {RED}no entries at all{OFF}")
+        return 1
+
+    newest = None
+    for e in log_data.LOG:
+        for m in CLAIM_RE.finditer("checked " + e["date"]):
+            _, d, mon, y = m.groups()
+            key = mon.capitalize()
+            if key in MONTHS:
+                when = datetime.date(int(y), MONTHS[key], int(d))
+                newest = when if newest is None else max(newest, when)
+
+    if newest is None:
+        print(f"  {YEL}could not parse any entry dates{OFF}")
+        return 0
+
+    quiet = (datetime.date.today() - newest).days
+    if quiet > max_quiet:
+        print(f"  {RED}QUIET{OFF}  {quiet} days since the last entry ({newest})")
+        print(f"  {DIM}Add one to scripts/log_data.py and run build-home.py.{OFF}")
+        print(f"  {DIM}An entry that says 'this broke and I do not know why' still counts —{OFF}")
+        print(f"  {DIM}a log with gaps is worth more than a log that stops.{OFF}")
+        return 1
+
+    print(f"  {GRN}ok{OFF}     {quiet} days since the last entry ({newest})")
+    return 0
+
+
 def main() -> int:
     days = 120
     if "--days" in sys.argv:
@@ -121,6 +158,7 @@ def main() -> int:
         return 0
 
     code = check_claims(days)
+    code |= check_log()
     rate_inventory()
     print()
     return code

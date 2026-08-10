@@ -90,3 +90,42 @@ can verify figures against the primary reference.
 ## Licence
 
 Private. This is your working document and, eventually, part of a product.
+
+## Keeping the site current
+
+Everything that changes is data. Edit the data, run the generator.
+
+| To change | Edit | Then run |
+|---|---|---|
+| Build log entry, status strip | `scripts/log_data.py` | `build-home.py` |
+| Phase 0 items and completions | `scripts/build-phase-zero.py` | `build-phase-zero.py` |
+| Game ideas and scores | `scripts/build-idea-bank.py` | `build-idea-bank.py` |
+| Pages, nav, share cards | `scripts/sitemap.py` | `build-nav.py`, `build-og.py`, `build-meta.py` |
+| Video references | `assets/media.json` | `check-media.py --write` |
+
+Rebuild everything:
+
+```bash
+python3 scripts/build-phase-zero.py && python3 scripts/build-idea-bank.py \
+  && python3 scripts/build-home.py && python3 scripts/build-nav.py \
+  && python3 scripts/build-meta.py
+```
+
+`build-nav.py` and `build-meta.py` run **last** — they rewrite the header
+and share metadata on every page, including ones just regenerated.
+
+The week number, Phase 0 progress and the chapter list are computed, so
+they cannot drift. What is deliberately *not* automated is the writing: a
+log generated from commit messages is a changelog, and a changelog is what
+made this site read as machine-written in the first place.
+
+### What tells you when it has rotted
+
+`.github/workflows/rot-check.yml` runs monthly and opens an issue if a
+video reference dies, a dated claim passes 120 days, or **the build log
+goes quiet for three weeks**. Run the checks by hand any time:
+
+```bash
+python3 scripts/check-media.py
+python3 scripts/check-freshness.py
+```
