@@ -78,7 +78,9 @@ def extract_div(src: str, opener: str) -> str | None:
 
 
 def build_rail(current: str) -> str:
-    out = ['  <nav class="rail" aria-label="Chapters">']
+    out = ['  <nav class="rail" aria-label="Chapters">',
+           '    <div class="grp">Before you build</div>',
+           '    <a href="00-phase-zero.html"><span class="dot"></span>00 &#183; Phase 0 setup</a>']
     group = None
     for num, label, grp in CHAPTERS:
         if grp != group:

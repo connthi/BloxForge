@@ -569,3 +569,85 @@ a.panel:hover .arrow { color: var(--accent); }
 .fig .f-ok     { fill: var(--ok); }
 .fig .st-accent{ stroke: var(--accent); fill: none; }
 .fig .st-dash  { stroke: var(--line-2); fill: none; stroke-dasharray: 5 5; }
+
+/* =====================================================================
+   CHECKLIST
+   Phase 0 is a thing you work through, not a thing you read. Progress
+   is stored locally so ticks survive a reload, and the counts are
+   generated from the items themselves rather than typed by hand.
+   ===================================================================== */
+.ck-progress {
+  position: sticky; top: 53px; z-index: 20;
+  display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap;
+  background: var(--bg);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: var(--sp-3) var(--sp-4);
+  margin: 0 0 var(--sp-6);
+}
+.ck-progress .count { font-weight: 700; font-stretch: 84%; font-size: var(--t-lg); color: var(--ink); font-variant-numeric: tabular-nums; }
+.ck-progress .bar { flex: 1 1 160px; height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; min-width: 120px; }
+.ck-progress .bar i { display: block; height: 100%; width: 0; background: var(--ok); transition: width .25s; }
+.ck-progress .blockers { font-family: var(--mono); font-size: var(--t-xs); color: var(--warn); }
+.ck-progress .blockers.clear { color: var(--ok); }
+.ck-reset {
+  font-family: var(--mono); font-size: var(--t-xs); letter-spacing: .06em; text-transform: uppercase;
+  background: none; border: 1px solid var(--line-2); color: var(--ink-3);
+  padding: 4px 10px; border-radius: var(--radius); cursor: pointer;
+}
+.ck-reset:hover { border-color: var(--fail); color: var(--fail); }
+
+.ck-sec { margin: var(--sp-7) 0 var(--sp-4); display: flex; align-items: baseline; gap: var(--sp-3); }
+.ck-sec .done-of { margin-left: auto; font-family: var(--mono); font-size: var(--t-xs); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+.ck { list-style: none; padding: 0; margin: 0 0 var(--sp-5); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.ck > li { display: grid; grid-template-columns: 34px minmax(0,1fr) auto; gap: 0 var(--sp-3); align-items: start; padding: var(--sp-4); border-bottom: 1px solid var(--line); }
+.ck > li:last-child { border-bottom: 0; }
+.ck > li:hover { background: var(--surface); }
+
+.ck input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 18px; height: 18px; margin: 2px 0 0;
+  border: 1.5px solid var(--line-2); border-radius: 3px;
+  background: var(--bg); cursor: pointer; display: grid; place-items: center;
+}
+.ck input[type="checkbox"]:checked { background: var(--ok); border-color: var(--ok); }
+.ck input[type="checkbox"]:checked::after {
+  content: ''; width: 5px; height: 9px;
+  border: solid var(--bg); border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-1px,-1px);
+}
+.ck input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.ck .t { font-weight: 650; color: var(--ink); font-size: var(--t-ui); cursor: pointer; display: block; }
+.ck .w { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; margin-top: 3px; max-width: 62ch; }
+.ck .meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding-left: var(--sp-3); }
+.ck .who { font-family: var(--mono); font-size: var(--t-xs); color: var(--ink-3); white-space: nowrap; }
+
+.ck > li.done .t { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+.ck > li.done .w { color: var(--ink-3); }
+.ck > li.done { background: var(--surface); }
+
+.tagx {
+  font-family: var(--mono); font-size: var(--t-xs); letter-spacing: .07em; text-transform: uppercase;
+  padding: 2px 7px; border-radius: var(--radius); white-space: nowrap; font-weight: 600;
+  border: 1px solid currentColor;
+}
+.tagx.go       { color: var(--ok); }
+.tagx.queue    { color: var(--warn); }
+.tagx.block    { color: var(--accent); }
+.tagx.oneway   { color: var(--fail); }
+.tagx.parallel { color: var(--ink-3); }
+.tagx.later    { color: var(--ink-3); }
+
+.legend { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin: var(--sp-4) 0 var(--sp-6); font-size: var(--t-sm); color: var(--ink-3); align-items: center; }
+.legend span.k { display: inline-flex; align-items: center; gap: 6px; }
+
+.dont { display: grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap: var(--sp-3); margin: var(--sp-4) 0; max-width: var(--measure); }
+.dont div { border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); background: var(--surface); }
+.dont .t { font-weight: 650; color: var(--ink); font-size: var(--t-ui); margin-bottom: 3px; }
+.dont .r { font-size: var(--t-sm); color: var(--ink-3); line-height: 1.45; }
+
+@media (max-width: 640px) {
+  .ck > li { grid-template-columns: 30px minmax(0,1fr); }
+  .ck .meta { grid-column: 2; flex-direction: row; align-items: center; padding-left: 0; margin-top: 6px; }
+}

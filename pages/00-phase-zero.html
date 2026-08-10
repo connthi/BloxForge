@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 0 &#183; Setup checklist &#8212; BLOXFORGE</title>
+<meta name="description" content="Everything to set up before the first game: accounts, channels, boundaries and decisions, sorted by what blocks the build, what queues on someone else, and what can wait.">
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
+</head>
+<body data-assets="../assets/">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">&#8592; Build log</a>
+  <div class="right"><a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a></div>
+</header>
+
+<div class="shell">
+
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Before you build</div>
+    <a href="00-phase-zero.html" aria-current="page"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 &#183; Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 &#183; Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 &#183; Vibecoding</a>
+
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 &#183; Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 &#183; 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 &#183; Luau for reviewers</a>
+
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 &#183; Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 &#183; Resources</a>
+
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 &#183; Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 &#183; Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 &#183; The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 &#183; Costs</a>
+
+    <div class="progress">
+      <span class="lbl">Phase 0 complete</span>
+      <div class="bar"><i data-rail-bar></i></div>
+      <span class="lbl" style="margin-top:8px;display:block" data-rail-count>0 of 45</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Phase 0 &#183; before the first game</div>
+    <h1>Setup checklist</h1>
+    <p class="standfirst">
+      Not documentation &#8212; accounts, channels, boundaries and decisions. 45 items, sorted by
+      whether they block you, wait on someone else, or can happen while you build.
+    </p>
+
+    <div class="ck-progress">
+      <span class="count" data-count>0 / 45</span>
+      <div class="bar"><i data-bar></i></div>
+      <span class="blockers" data-blockers></span>
+      <button class="ck-reset" type="button" data-reset>Reset</button>
+    </div>
+
+    <div class="note note--warn">
+      <span class="lbl">Read this first</span>
+      <p><strong>Setup is the most comfortable way to avoid shipping.</strong> This list is real, but only
+      <strong>19 of the 45</strong> genuinely cannot be deferred &#8212; the ones that block the
+      build, plus the ones sitting in someone else's queue. Everything else runs alongside building. If
+      Phase 0 is still going in October, it stopped being setup.</p>
+    </div>
+
+    <div class="legend">
+      <span class="k"><span class="tagx block">blocks</span> stops the build</span>
+      <span class="k"><span class="tagx queue">queues</span> waits on someone else</span>
+      <span class="k"><span class="tagx oneway">one-way</span> expensive to reverse</span>
+      <span class="k"><span class="tagx go">do now</span> cheap and unblocked</span>
+      <span class="k"><span class="tagx parallel">parallel</span> alongside building</span>
+    </div>
+
+    <h2 class="ck-sec" id="accounts">Identity, accounts &amp; money<span class="done-of" data-for="accounts"></span></h2>
+    <p>Boring, and some of it queues for days. That combination is why people skip it and discover in month four that they cannot get paid.</p>
+    <ul class="ck" data-section="accounts">
+      <li data-when="go"><input type="checkbox" id="accounts-2fa" data-key="accounts-2fa"><span><label class="t" for="accounts-2fa">2FA on the Roblox account</label><span class="w">Authenticator app, not SMS. This account will hold real money and SIM-swap is the common attack.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>
+      <li data-when="queue"><input type="checkbox" id="accounts-agever" data-key="accounts-agever"><span><label class="t" for="accounts-agever">Age / ID verification</label><span class="w">Gates DevEx payouts and the higher verified-18+ earning rate. Can take days. Start it long before you need it.</span></span><span class="meta"><span class="tagx queue">queues</span><span class="who">you</span></span></li>
+      <li data-when="go"><input type="checkbox" id="accounts-devex-req" data-key="accounts-devex-req"><span><label class="t" for="accounts-devex-req">Re-check DevEx requirements</label><span class="w">Minimums, eligibility and rates change. Verify against Roblox's own page before planning around any number in this guide.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>
+      <li data-when="oneway"><input type="checkbox" id="accounts-topology" data-key="accounts-topology"><span><label class="t" for="accounts-topology">Account topology decision</label><span class="w">Games publish under the group; the Creator Store sells from an individual account only. Pick the split before anything is published.</span></span><span class="meta"><span class="tagx oneway">one-way</span><span class="who">you</span></span></li>
+      <li data-when="go"><input type="checkbox" id="accounts-group" data-key="accounts-group"><span><label class="t" for="accounts-group">Create the Roblox group</label><span class="w">100 Robux. Professional home for the games, scoped collaborator permissions, and a growth channel in its own right.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>
+      <li data-when="go"><input type="checkbox" id="accounts-bank" data-key="accounts-bank"><span><label class="t" for="accounts-bank">Separate bank account + card</label><span class="w">Free, and it makes the first tax season clerical instead of forensic. Do it before any money moves.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>
+      <li data-when="later"><input type="checkbox" id="accounts-tax" data-key="accounts-tax"><span><label class="t" for="accounts-tax">Tax posture</label><span class="w">DevEx income is reportable. Set aside a fixed percentage from the first payout. No entity yet.</span></span><span class="meta"><span class="tagx later">later</span><span class="who">you</span></span></li>
+      <li data-when="go"><input type="checkbox" id="accounts-alt-account" data-key="accounts-alt-account"><span><label class="t" for="accounts-alt-account">Second Roblox account</label><span class="w">The only way to see your real new-player experience. Your main account has progress, group permissions and saved data that hide the first 60 seconds from you.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>
+    </ul>
+    <h2 class="ck-sec" id="brand">Name and brand<span class="done-of" data-for="brand"></span></h2>
+    <p>You may have a naming problem: BLOXFORGE reads as a developer-tools name, not a game-studio name. Kids installing a simulator and developers buying infrastructure are different buyers, and one name rarely serves both.</p>
+    <ul class="ck" data-section="brand">
+      <li data-when="oneway"><input type="checkbox" id="brand-brand-split" data-key="brand-brand-split"><span><label class="t" for="brand-brand-split">One brand or two?</label><span class="w">Game studio versus tools brand. Splitting later means abandoning whichever audience was attached to the old name.</span></span><span class="meta"><span class="tagx oneway">one-way</span><span class="who">you</span></span></li>
+      <li data-when="go"><input type="checkbox" id="brand-handles" data-key="brand-handles"><span><label class="t" for="brand-handles">Availability sweep, all at once</label><span class="w">Roblox group name, GitHub org, domain, TikTok, YouTube, Discord vanity, X. Check them in one sitting — partial availability is what forces awkward names.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>
+      <li data-when="go"><input type="checkbox" id="brand-logo" data-key="brand-logo"><span><label class="t" for="brand-logo">Logo and icon set</label><span class="w">First real task for the designer, and it unblocks every channel below.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">designer</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="brand-thumbs" data-key="brand-thumbs"><span><label class="t" for="brand-thumbs">Game icon &amp; thumbnail templates</label><span class="w">Icon click-through is a ranking input, not decoration. A reusable template lets you A/B rather than redraw.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">designer</span></span></li>
+    </ul>
+    <h2 class="ck-sec" id="channels">Channels — the ones that compound<span class="done-of" data-for="channels"></span></h2>
+    <p>These cost nothing and are worth more the earlier they start. An account with six months of history behaves differently on launch day than one created that morning. Highest return on the page, and almost entirely unglamorous.</p>
+    <ul class="ck" data-section="channels">
+      <li data-when="queue"><input type="checkbox" id="channels-tiktok" data-key="channels-tiktok"><span><label class="t" for="channels-tiktok">Studio TikTok</label><span class="w">Your cheapest acquisition channel by an order of magnitude. Start posting build footage before there is a game to promote.</span></span><span class="meta"><span class="tagx queue">queues</span><span class="who">editor</span></span></li>
+      <li data-when="queue"><input type="checkbox" id="channels-youtube" data-key="channels-youtube"><span><label class="t" for="channels-youtube">YouTube channel</label><span class="w">Long-form devlog for developers, Shorts for players. The devlog is the marketing for the product you sell in month eight.</span></span><span class="meta"><span class="tagx queue">queues</span><span class="who">editor</span></span></li>
+      <li data-when="go"><input type="checkbox" id="channels-discord" data-key="channels-discord"><span><label class="t" for="channels-discord">Discord server</label><span class="w">Player retention now; delivery and support for licence subscribers later. Set moderation up front — your player audience includes minors.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="channels-x" data-key="channels-x"><span><label class="t" for="channels-x">X account</label><span class="w">Where the Roblox dev-tools conversation happens. Low effort, wrong to skip.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">you</span></span></li>
+      <li data-when="go"><input type="checkbox" id="channels-email" data-key="channels-email"><span><label class="t" for="channels-email">Email list</label><span class="w">The only audience asset you own outright. Every other channel is rented and can change its algorithm on you. Free tier is plenty.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="channels-group-grow" data-key="channels-group-grow"><span><label class="t" for="channels-group-grow">Grow the Roblox group</label><span class="w">Group members can be notified of updates — a free re-engagement channel most solo devs never build.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">editor</span></span></li>
+    </ul>
+    <h2 class="ck-sec" id="engineering">Engineering foundation<span class="done-of" data-for="engineering"></span></h2>
+    <p>This is where the Prime Directive is either real or quietly abandoned.</p>
+    <ul class="ck" data-section="engineering">
+      <li data-when="block"><input type="checkbox" id="engineering-mcp" data-key="engineering-mcp"><span><label class="t" for="engineering-mcp">Verify the MCP bridge</label><span class="w">The gate. Studio is installed but the server is not registered with Claude Code yet. Nothing downstream is real until a red cube appears.</span></span><span class="meta"><span class="tagx block">blocks</span><span class="who">you + me</span></span></li>
+      <li data-when="block"><input type="checkbox" id="engineering-api-services" data-key="engineering-api-services"><span><label class="t" for="engineering-api-services">Enable API Services</label><span class="w">Without it every DataStore call fails silently in Studio. Costs an afternoon to discover.</span></span><span class="meta"><span class="tagx block">blocks</span><span class="who">you</span></span></li>
+      <li data-when="block"><input type="checkbox" id="engineering-rojo" data-key="engineering-rojo"><span><label class="t" for="engineering-rojo">Install Rojo, verify sync</label><span class="w">Without it your code is trapped in a binary .rbxl — unversionable, undiffable, unsellable.</span></span><span class="meta"><span class="tagx block">blocks</span><span class="who">me</span></span></li>
+      <li data-when="block"><input type="checkbox" id="engineering-repo" data-key="engineering-repo"><span><label class="t" for="engineering-repo">Game repo + starter kit</label><span class="w">The CLAUDE.md, five subagents and four commands currently exist only as templates in the site repo. None are active in a project.</span></span><span class="meta"><span class="tagx block">blocks</span><span class="who">me</span></span></li>
+      <li data-when="block"><input type="checkbox" id="engineering-cwd" data-key="engineering-cwd"><span><label class="t" for="engineering-cwd">Resolve the working directory</label><span class="w">The folder this project runs from is empty and carries settings from an unrelated Lens Studio project.</span></span><span class="meta"><span class="tagx block">blocks</span><span class="who">me</span></span></li>
+      <li data-when="oneway"><input type="checkbox" id="engineering-arch" data-key="engineering-arch"><span><label class="t" for="engineering-arch">Repo &amp; package architecture</label><span class="w">Framework as its own package from day one; games consume it at a pinned version. Decide before the first module, not after.</span></span><span class="meta"><span class="tagx oneway">one-way</span><span class="who">you + me</span></span></li>
+      <li data-when="block"><input type="checkbox" id="engineering-wally" data-key="engineering-wally"><span><label class="t" for="engineering-wally">Dependency manager + ProfileStore</label><span class="w">Never write a custom DataStore layer. Wire the package manager before the first dependency, not around it.</span></span><span class="meta"><span class="tagx block">blocks</span><span class="who">me</span></span></li>
+      <li data-when="block"><input type="checkbox" id="engineering-ci" data-key="engineering-ci"><span><label class="t" for="engineering-ci">Minimal CI: lint + type-check on push</label><span class="w">You do not read Luau. Automated checks are your proxy for code review — the thing that catches the agent quietly breaking something.</span></span><span class="meta"><span class="tagx block">blocks</span><span class="who">me</span></span></li>
+      <li data-when="later"><input type="checkbox" id="engineering-private-repo" data-key="engineering-private-repo"><span><label class="t" for="engineering-private-repo">Private repo for subscribers</label><span class="w">The delivery mechanism for the paid framework. Should exist before the first sale, not after it.</span></span><span class="meta"><span class="tagx later">later</span><span class="who">me</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="engineering-backup" data-key="engineering-backup"><span><label class="t" for="engineering-backup">Backup &amp; recovery plan</label><span class="w">.rbxl is binary and Studio can corrupt it. Accounts also get actioned. Decide now what losing the place file costs.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">me</span></span></li>
+    </ul>
+    <h2 class="ck-sec" id="measurement">Measurement — before launch, never after<span class="done-of" data-for="measurement"></span></h2>
+    <p>You cannot retrofit a baseline. If the first game launches without instrumentation, its first week — the only week that tells you whether the concept works — is unrecoverable.</p>
+    <ul class="ck" data-section="measurement">
+      <li data-when="block"><input type="checkbox" id="measurement-events" data-key="measurement-events"><span><label class="t" for="measurement-events">Event schema</label><span class="w">Decide what you log before the first playtest: session start, first-60-second milestones, funnel steps, every purchase.</span></span><span class="meta"><span class="tagx block">blocks</span><span class="who">you + me</span></span></li>
+      <li data-when="block"><input type="checkbox" id="measurement-bounce" data-key="measurement-bounce"><span><label class="t" for="measurement-bounce">60-second bounce instrumentation</label><span class="w">The strongest negative ranking signal there is. It needs a custom event; nothing gives it to you for free.</span></span><span class="meta"><span class="tagx block">blocks</span><span class="who">me</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="measurement-sheet" data-key="measurement-sheet"><span><label class="t" for="measurement-sheet">One tracking sheet</label><span class="w">D1, D7, play days per user, median session, revenue per DAU. One sheet updated weekly, or you will argue from vibes.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">you</span></span></li>
+      <li data-when="oneway"><input type="checkbox" id="measurement-kill" data-key="measurement-kill"><span><label class="t" for="measurement-kill">Kill criteria, written as numbers</label><span class="w">Write them now, while you have no emotional investment in any concept. In month five you will rationalise, and past-you is the only honest negotiator.</span></span><span class="meta"><span class="tagx oneway">one-way</span><span class="who">you</span></span></li>
+    </ul>
+    <h2 class="ck-sec" id="people">People — the part everyone skips<span class="done-of" data-for="people"></span></h2>
+    <p>Three people are building a business together and nothing is written down. Least fun item on the page; most likely to end the project badly.</p>
+    <ul class="ck" data-section="people">
+      <li data-when="oneway"><input type="checkbox" id="people-agreement" data-key="people-agreement"><span><label class="t" for="people-agreement">Written agreement: IP &amp; revenue split</label><span class="w">Who owns the code, the brand, the channel, the audience — and what happens if someone leaves. Agree while everyone is friendly and nothing is worth anything.</span></span><span class="meta"><span class="tagx oneway">one-way</span><span class="who">all three</span></span></li>
+      <li data-when="go"><input type="checkbox" id="people-cadence" data-key="people-cadence"><span><label class="t" for="people-cadence">Weekly cadence</label><span class="w">What each person delivers each week, and what happens when someone's week disappears. You have 15–25 hours; they have less.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">all three</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="people-assets" data-key="people-assets"><span><label class="t" for="people-assets">Shared asset location + naming</label><span class="w">Where the designer delivers files and what they are called. Trivial now, miserable to retrofit across three prototypes.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">designer</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="people-decisions" data-key="people-decisions"><span><label class="t" for="people-decisions">Decision log habit</label><span class="w">The template exists. Using it is what stops you re-litigating the same argument in month seven.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">you</span></span></li>
+    </ul>
+    <h2 class="ck-sec" id="product">Validate the product before building it<span class="done-of" data-for="product"></span></h2>
+    <p>Your own plan lists “building the expensive product before validating anyone wants the cheap one” as a way you expect to fail. The fix is cheap and belongs here.</p>
+    <ul class="ck" data-section="product">
+      <li data-when="go"><input type="checkbox" id="product-waitlist" data-key="product-waitlist"><span><label class="t" for="product-waitlist">Waitlist on the site</label><span class="w">You already have the site. An email capture saying “the kit, when it's ready” is the cheapest demand test in existence. Zero signups is information worth having now.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">me</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="product-seller" data-key="product-seller"><span><label class="t" for="product-seller">Creator Store seller setup</label><span class="w">On the individual account. Do it before you have something to sell, so paperwork is never the blocker.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">you</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="product-cheap-thing" data-key="product-cheap-thing"><span><label class="t" for="product-cheap-thing">Ship one cheap thing early</label><span class="w">A small paid model or plugin teaches you the whole listing, moderation, pricing and payout pipeline for a fraction of the cost of learning it with the flagship.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">you + me</span></span></li>
+      <li data-when="later"><input type="checkbox" id="product-licence" data-key="product-licence"><span><label class="t" for="product-licence">Licence terms + refund policy</label><span class="w">Must exist before the first sale, not after the first dispute. What buyers may and may not do with the code.</span></span><span class="meta"><span class="tagx later">later</span><span class="who">you</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="product-pricing" data-key="product-pricing"><span><label class="t" for="product-pricing">Price research</label><span class="w">What comparable kits and plugins actually sell for. Note the plugin ceiling sits far above the model ceiling.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">you</span></span></li>
+    </ul>
+    <h2 class="ck-sec" id="pipeline">Asset &amp; content pipeline<span class="done-of" data-for="pipeline"></span></h2>
+    <ul class="ck" data-section="pipeline">
+      <li data-when="queue"><input type="checkbox" id="pipeline-moderation" data-key="pipeline-moderation"><span><label class="t" for="pipeline-moderation">Test the moderation loop early</label><span class="w">Upload a throwaway asset and watch what happens. Uploads get moderated, moderation can fail, and you want to learn its timing on something that does not matter.</span></span><span class="meta"><span class="tagx queue">queues</span><span class="who">you</span></span></li>
+      <li data-when="parallel"><input type="checkbox" id="pipeline-audio" data-key="pipeline-audio"><span><label class="t" for="pipeline-audio">Audio policy</label><span class="w">Roblox's library and external audio have different licensing rules. Decide once rather than per game.</span></span><span class="meta"><span class="tagx parallel">parallel</span><span class="who">you</span></span></li>
+      <li data-when="go"><input type="checkbox" id="pipeline-toolbox" data-key="pipeline-toolbox"><span><label class="t" for="pipeline-toolbox">Toolbox model policy</label><span class="w">Never install a free model without reading its scripts — already a hard rule in your CLAUDE.md. Backdoored models are common and the damage lands on your account.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">me</span></span></li>
+      <li data-when="queue"><input type="checkbox" id="pipeline-devlog" data-key="pipeline-devlog"><span><label class="t" for="pipeline-devlog">Devlog capture habit</label><span class="w">Film from week one. You cannot go back and shoot the beginning later, and the beginning is the most interesting part of the story you will sell.</span></span><span class="meta"><span class="tagx queue">queues</span><span class="who">editor</span></span></li>
+    </ul>
+
+    <h2 id="dont">What not to set up yet</h2>
+    <p>Each of these is a real thing you will eventually want. Doing it now costs money or time that
+    should go into shipping.</p>
+    <div class="dont">
+      <div><div class="t">An LLC</div><div class="r">Costs money annually to protect revenue you do not have. Form it when there is income to shelter.</div></div>
+      <div><div class="t">Paid ads</div><div class="r">Roblox ads run several times the cost of short-form seeding, and paid traffic into a game people leave in 60 seconds turns a small loss into a large one.</div></div>
+      <div><div class="t">Hosted backend</div><div class="r">Already cut for year one, correctly. Uptime obligations for other people's games and costs that scale with their success rather than yours.</div></div>
+      <div><div class="t">A premium domain</div><div class="r">GitHub Pages is free and already live. Buy one when something needs to look permanent.</div></div>
+      <div><div class="t">The full framework product</div><div class="r">Build it as a by-product of shipping games, exactly as planned. Do not front-load it before anyone has asked.</div></div>
+      <div><div class="t">A second prototype</div><div class="r">Not until the first is published and instrumented. The portfolio strategy needs data, and data needs a launch.</div></div>
+    </div>
+
+    <h2 id="week-zero">If you only do five things this week</h2>
+    <ol class="steps">
+      <li><b>Start age / ID verification</b>It queues, it gates getting paid, and it costs nothing to begin today.</li>
+      <li><b>Decide account topology and the brand split</b>Group publishes games, individual account sells on the Creator Store. One brand or two. Both are one-way doors and both are free to decide now.</li>
+      <li><b>Run the name availability sweep</b>All seven handles in one sitting, then register them even if they sit empty for a month.</li>
+      <li><b>Verify the MCP bridge end to end</b>Studio is installed. Register the server, run the smoke test, watch a red cube appear. Everything else waits behind this.</li>
+      <li><b>Point a camera at it</b>The editor films the verification session. It is devlog 01 and it costs an afternoon you are already spending.</li>
+    </ol>
+
+    <div class="note">
+      <span class="lbl">The measure of success for Phase 0</span>
+      <p>Not that the list is finished &#8212; it never will be. It is that <strong>you are building a game
+      by the end of the month</strong>, with the queues started, the one-way doors closed behind you, and
+      the measurement already running.</p>
+    </div>
+
+    <nav class="pagenav" aria-label="Chapter navigation">
+      <a href="../index.html"><span class="dir">Back</span><span class="t">Build log</span></a>
+      <a class="next" href="02-setup.html"><span class="dir">Next</span><span class="t">02 &#183; The Stack &amp; Setup</span></a>
+    </nav>
+  </main>
+
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#accounts">Identity, accounts &amp; money</a>
+    <a href="#brand">Name and brand</a>
+    <a href="#channels">Channels</a>
+    <a href="#engineering">Engineering foundation</a>
+    <a href="#measurement">Measurement</a>
+    <a href="#people">People</a>
+    <a href="#product">Validate the product before building it</a>
+    <a href="#pipeline">Asset &amp; content pipeline</a>
+    <a href="#dont">What not to do yet</a>
+    <a href="#week-zero">This week</a>
+  </aside>
+
+</div>
+
+<script src="../assets/js/media.js"></script>
+</body>
+</html>

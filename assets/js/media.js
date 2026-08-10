@@ -212,11 +212,104 @@
     heads.forEach((h) => obs.observe(h));
   }
 
+  /* ---------------------------------------------------------------
+     5. Phase 0 checklist
+     Ticks persist in localStorage so the page is a tool you work
+     through over weeks rather than a document you read once. State is
+     keyed per item, so adding items never invalidates existing progress.
+     --------------------------------------------------------------- */
+  const CK_KEY = 'bloxforge-phase0';
+
+  function mountChecklist() {
+    const boxes = $$('.ck input[type="checkbox"]');
+    if (!boxes.length) return;
+
+    let state = {};
+    try {
+      state = JSON.parse(localStorage.getItem(CK_KEY) || '{}');
+    } catch {
+      state = {};
+    }
+
+    const save = () => {
+      try {
+        localStorage.setItem(CK_KEY, JSON.stringify(state));
+      } catch {
+        /* private browsing — ticks still work for this session */
+      }
+    };
+
+    const countEl = document.querySelector('[data-count]');
+    const barEl = document.querySelector('[data-bar]');
+    const blockEl = document.querySelector('[data-blockers]');
+    const railBar = document.querySelector('[data-rail-bar]');
+    const railCount = document.querySelector('[data-rail-count]');
+    const total = boxes.length;
+
+    function refresh() {
+      let done = 0;
+      let blockersLeft = 0;
+
+      boxes.forEach((b) => {
+        const li = b.closest('li');
+        const on = !!state[b.dataset.key];
+        b.checked = on;
+        li.classList.toggle('done', on);
+        if (on) done += 1;
+        else if (['block', 'queue', 'oneway'].includes(li.dataset.when)) blockersLeft += 1;
+      });
+
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      if (countEl) countEl.textContent = done + ' / ' + total;
+      if (barEl) barEl.style.width = pct + '%';
+      if (railBar) railBar.style.width = pct + '%';
+      if (railCount) railCount.textContent = done + ' of ' + total;
+      if (blockEl) {
+        blockEl.textContent = blockersLeft
+          ? blockersLeft + ' left that cannot be deferred'
+          : 'nothing blocking — go build';
+        blockEl.classList.toggle('clear', blockersLeft === 0);
+      }
+
+      // per-section tallies
+      $$('.ck').forEach((list) => {
+        const id = list.dataset.section;
+        const items = $$('input[type="checkbox"]', list);
+        const n = items.filter((i) => state[i.dataset.key]).length;
+        const label = document.querySelector('.done-of[data-for="' + id + '"]');
+        if (label) label.textContent = n + ' / ' + items.length;
+      });
+    }
+
+    boxes.forEach((b) => {
+      b.addEventListener('change', () => {
+        if (b.checked) state[b.dataset.key] = 1;
+        else delete state[b.dataset.key];
+        save();
+        refresh();
+      });
+    });
+
+    const reset = document.querySelector('[data-reset]');
+    if (reset) {
+      reset.addEventListener('click', () => {
+        if (!Object.keys(state).length) return;
+        if (!window.confirm('Clear all Phase 0 progress on this device?')) return;
+        state = {};
+        save();
+        refresh();
+      });
+    }
+
+    refresh();
+  }
+
   const boot = () => {
     mountSlots();
     mountVideos();
     mountCopy();
     mountSpy();
+    mountChecklist();
   };
 
   if (document.readyState === 'loading') {
