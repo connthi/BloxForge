@@ -1,0 +1,102 @@
+"""
+The site's one source of truth.
+
+build-nav.py, build-meta.py and build-og.py all read this, so a page added
+here gets navigation, share metadata and a share card without any of them
+drifting apart.
+"""
+
+SITE_URL = "https://connthi.github.io/BloxForge"
+SITE_NAME = "BLOXFORGE"
+
+# path            repo-root relative
+# group           which column it sits in, in the jump menu
+# label           nav label (may contain entities)
+# title           share-card headline and og:title
+# kicker          small line above the headline on the card
+# desc            og:description — one sentence, written for a stranger
+PAGES: list[dict] = [
+    dict(path="index.html", group="Start", label="Build log",
+         kicker="Week 00 &middot; building in public",
+         title="Building a Roblox studio in public",
+         desc="One year of shipping Roblox games with Claude, and selling every system built along the way. Filmed from day zero, including the weeks where nothing works."),
+
+    dict(path="pages/00-phase-zero.html", group="Start", label="Phase 0 setup",
+         kicker="Phase 0 &middot; 45 items",
+         title="Everything to set up before the first game",
+         desc="Accounts, channels, boundaries and decisions — sorted by what blocks the build, what queues on someone else, and what can wait."),
+
+    dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
+         kicker="Chapter 01", title="The Strategy",
+         desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),
+
+    dict(path="pages/02-setup.html", group="Get started", label="02 &#183; Stack &amp; Setup",
+         kicker="Chapter 02", title="The Stack &amp; Setup",
+         desc="Claude Code, Roblox Studio's built-in MCP server, Rojo and git — installed, connected and verified, written for someone who has never opened Studio."),
+
+    dict(path="pages/03-vibecoding.html", group="Get started", label="03 &#183; Vibecoding",
+         kicker="Chapter 03", title="The Vibecoding Playbook",
+         desc="How to run Claude so it builds what you meant: CLAUDE.md, subagents, plan mode, hooks, and the review gates that stop it drifting for six hours."),
+
+    dict(path="pages/05-games.html", group="Build", label="05 &#183; Game concepts",
+         kicker="Chapter 05", title="Game Concepts",
+         desc="Which genres actually earn, why, and eight concepts scored on build effort against revenue ceiling."),
+
+    dict(path="pages/06-timeline.html", group="Build", label="06 &#183; 52-week timeline",
+         kicker="Chapter 06", title="The 52-Week Timeline",
+         desc="A year, week by week: what you build, what your collaborators do in parallel, and the go/no-go gate at the end of every phase."),
+
+    dict(path="pages/10-luau.html", group="Build", label="10 &#183; Luau for reviewers",
+         kicker="Chapter 10", title="Luau for Reviewers",
+         desc="You don't need to write it, you need to catch it lying. The primer that lets you read an agent's output and spot the five failure modes."),
+
+    dict(path="pages/04-prompts.html", group="Reference", label="04 &#183; Prompt library",
+         kicker="Chapter 04 &middot; 38 prompts", title="The Prompt Library",
+         desc="Copy-paste prompts for every system you'll build — persistence, economy, rebirth, trading, anti-exploit, UI, monetization."),
+
+    dict(path="pages/12-resources.html", group="Reference", label="12 &#183; Resources",
+         kicker="Chapter 12", title="Resource Library",
+         desc="Every link in one place — official docs, libraries, marketplaces, communities and tools — organised by when you'll need them."),
+
+    dict(path="pages/07-monetization.html", group="Business", label="07 &#183; Money",
+         kicker="Chapter 07", title="Money &amp; Robux Economics",
+         desc="Passes versus developer products, the 30% cut, DevEx maths, and what a given player count is actually worth in dollars."),
+
+    dict(path="pages/08-growth.html", group="Business", label="08 &#183; Growth",
+         kicker="Chapter 08", title="Discovery &amp; Growth",
+         desc="What the 2026 algorithm rewards, the 60-second bounce trap, icon click-through, and the short-form video play that beats paid ads on cost per player."),
+
+    dict(path="pages/09-backend.html", group="Business", label="09 &#183; The product",
+         kicker="Chapter 09", title="The Product Business",
+         desc="Turning a codebase into four things you can sell, where to sell each, and how the Creator Store's 100% net proceeds changes the calculus."),
+
+    dict(path="pages/11-costs.html", group="Business", label="11 &#183; Costs",
+         kicker="Chapter 11", title="Costs &amp; Budget",
+         desc="Every line item, three budget tiers, when to spend and when not to, and the break-even table for ad spend."),
+
+    dict(path="tools/robux-calculator.html", group="Tools", label="Robux &#8594; dollars",
+         kicker="Free tool", title="Robux &#8594; dollars calculator",
+         desc="What a game pass actually pays you after the 30% cut and DevEx conversion. Model it forwards from a price or backwards from an income target. Every rate editable."),
+
+    dict(path="tools/loot-simulator.html", group="Tools", label="Loot simulator",
+         kicker="Free tool", title="Loot table simulator",
+         desc="Turn drop weights into what players actually feel: real odds, a Monte Carlo run, how long the unluckiest tenth wait — and a Luau config you can paste straight in."),
+]
+
+GROUP_ORDER = ["Start", "Get started", "Build", "Reference", "Business", "Tools"]
+
+
+def by_group() -> list[tuple[str, list[dict]]]:
+    return [(g, [p for p in PAGES if p["group"] == g]) for g in GROUP_ORDER]
+
+
+def slug(path: str) -> str:
+    """assets/og filename stem for a page path."""
+    if path == "index.html":
+        return "home"
+    return path.rsplit("/", 1)[-1].removesuffix(".html")
+
+
+def rel(target: str, from_page: str) -> str:
+    """Path to `target` as seen from `from_page`, both repo-root relative."""
+    return "../" * from_page.count("/") + target

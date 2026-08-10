@@ -16,49 +16,17 @@ from __future__ import annotations
 
 import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import sitemap  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
-# (group, [(path relative to repo root, label)])
-SITEMAP: list[tuple[str, list[tuple[str, str]]]] = [
-    ("Start", [
-        ("index.html", "Build log"),
-        ("pages/00-phase-zero.html", "Phase 0 setup"),
-    ]),
-    ("Get started", [
-        ("pages/01-strategy.html", "01 &#183; Strategy"),
-        ("pages/02-setup.html", "02 &#183; Stack &amp; Setup"),
-        ("pages/03-vibecoding.html", "03 &#183; Vibecoding"),
-    ]),
-    ("Build", [
-        ("pages/05-games.html", "05 &#183; Game concepts"),
-        ("pages/06-timeline.html", "06 &#183; 52-week timeline"),
-        ("pages/10-luau.html", "10 &#183; Luau for reviewers"),
-    ]),
-    ("Reference", [
-        ("pages/04-prompts.html", "04 &#183; Prompt library"),
-        ("pages/12-resources.html", "12 &#183; Resources"),
-    ]),
-    ("Business", [
-        ("pages/07-monetization.html", "07 &#183; Money"),
-        ("pages/08-growth.html", "08 &#183; Growth"),
-        ("pages/09-backend.html", "09 &#183; The product"),
-        ("pages/11-costs.html", "11 &#183; Costs"),
-    ]),
-    ("Tools", [
-        ("tools/robux-calculator.html", "Robux &#8594; dollars"),
-        ("tools/loot-simulator.html", "Loot simulator"),
-    ]),
-]
-
-ALL_PAGES = [p for _, items in SITEMAP for p, _ in items]
+ALL_PAGES = [p["path"] for p in sitemap.PAGES]
 
 
-def rel(target: str, from_page: str) -> str:
-    """Path to `target` as seen from `from_page`, both repo-root relative."""
-    depth = from_page.count("/")
-    prefix = "../" * depth
-    return prefix + target
+rel = sitemap.rel
 
 
 def build_header(page: str, surface: str) -> str:
@@ -66,9 +34,10 @@ def build_header(page: str, surface: str) -> str:
     root = rel("index.html", page)
 
     cols = []
-    for group, items in SITEMAP:
+    for group, items in sitemap.by_group():
         links = []
-        for path, label in items:
+        for entry in items:
+            path, label = entry["path"], entry["label"]
             cur = ' aria-current="page"' if path == page else ""
             links.append(f'        <a href="{rel(path, page)}"{cur}>{label}</a>')
         cols.append(
