@@ -56,8 +56,9 @@ SECTIONS: list[dict] = [
         "items": [
             ("brand-split", "One brand or two?", "Game studio versus tools brand. Splitting later means abandoning whichever audience was attached to the old name.", "oneway", "you"),
             ("handles", "Availability sweep, all at once", "Roblox group name, GitHub org, domain, TikTok, YouTube, Discord vanity, X. Check them in one sitting — partial availability is what forces awkward names.", "go", "you"),
-            ("logo", "Logo and icon set", "First real task for the designer, and it unblocks every channel below.", "go", "designer"),
-            ("thumbs", "Game icon & thumbnail templates", "Icon click-through is a ranking input, not decoration. A reusable template lets you A/B rather than redraw.", "parallel", "designer"),
+            ("logo", "Logo and icon set", "First real task for the designer, and it unblocks every channel below.", "go", "UNOWNED"),
+            ("design-owner", "Nobody owns visual design", "The team is Connor (build), CJ (video and social) and Jackson (business). Logo, game icon and thumbnails have no owner. Icon click-through is a ranking input, so this is not cosmetic \u2014 decide whether CJ absorbs it, you buy it in, or you accept a weaker icon and say so out loud.", "oneway", "you"),
+            ("thumbs", "Game icon & thumbnail templates", "Icon click-through is a ranking input, not decoration. A reusable template lets you A/B rather than redraw.", "parallel", "UNOWNED"),
         ],
     },
     {
@@ -67,12 +68,12 @@ SECTIONS: list[dict] = [
                  "history behaves differently on launch day than one created that morning. Highest return on "
                  "the page, and almost entirely unglamorous.",
         "items": [
-            ("tiktok", "Studio TikTok", "Your cheapest acquisition channel by an order of magnitude. Start posting build footage before there is a game to promote.", "queue", "editor"),
-            ("youtube", "YouTube channel", "Long-form devlog for developers, Shorts for players. The devlog is the marketing for the product you sell in month eight.", "queue", "editor"),
+            ("tiktok", "Studio TikTok", "Your cheapest acquisition channel by an order of magnitude. Start posting build footage before there is a game to promote.", "queue", "CJ"),
+            ("youtube", "YouTube channel", "Long-form devlog for developers, Shorts for players. The devlog is the marketing for the product you sell in month eight.", "queue", "CJ"),
             ("discord", "Discord server", "Player retention now; delivery and support for licence subscribers later. Set moderation up front — your player audience includes minors.", "go", "you"),
             ("x", "X account", "Where the Roblox dev-tools conversation happens. Low effort, wrong to skip.", "parallel", "you"),
             ("email", "Email list", "The only audience asset you own outright. Every other channel is rented and can change its algorithm on you. Free tier is plenty.", "go", "you"),
-            ("group-grow", "Grow the Roblox group", "Group members can be notified of updates — a free re-engagement channel most solo devs never build.", "parallel", "editor"),
+            ("group-grow", "Grow the Roblox group", "Group members can be notified of updates — a free re-engagement channel most solo devs never build.", "parallel", "CJ"),
         ],
     },
     {
@@ -110,9 +111,9 @@ SECTIONS: list[dict] = [
         "intro": "Three people are building a business together and nothing is written down. Least fun item on "
                  "the page; most likely to end the project badly.",
         "items": [
-            ("agreement", "Written agreement: IP & revenue split", "Who owns the code, the brand, the channel, the audience — and what happens if someone leaves. Agree while everyone is friendly and nothing is worth anything.", "oneway", "all three"),
+            ("agreement", "Written agreement: IP & revenue split", "Drafts now exist in bloxforge-ops: IP assignment, plus collaborator and contractor versions. Sign the IP assignment first — it is needed either way and covers work already done.", "oneway", "all three"),
             ("cadence", "Weekly cadence", "What each person delivers each week, and what happens when someone's week disappears. You have 15–25 hours; they have less.", "go", "all three"),
-            ("assets", "Shared asset location + naming", "Where the designer delivers files and what they are called. Trivial now, miserable to retrofit across three prototypes.", "parallel", "designer"),
+            ("assets", "Shared asset location + naming", "Where visual assets are delivered and what they are called. Trivial now, miserable to retrofit across three prototypes.", "parallel", "UNOWNED"),
             ("decisions", "Decision log habit", "The template exists. Using it is what stops you re-litigating the same argument in month seven.", "parallel", "you"),
         ],
     },
@@ -137,7 +138,7 @@ SECTIONS: list[dict] = [
             ("moderation", "Test the moderation loop early", "Upload a throwaway asset and watch what happens. Uploads get moderated, moderation can fail, and you want to learn its timing on something that does not matter.", "queue", "you"),
             ("audio", "Audio policy", "Roblox's library and external audio have different licensing rules. Decide once rather than per game.", "parallel", "you"),
             ("toolbox", "Toolbox model policy", "Never install a free model without reading its scripts — already a hard rule in your CLAUDE.md. Backdoored models are common and the damage lands on your account.", "go", "me"),
-            ("devlog", "Devlog capture habit", "Film from week one. You cannot go back and shoot the beginning later, and the beginning is the most interesting part of the story you will sell.", "queue", "editor"),
+            ("devlog", "Devlog capture habit", "Film from week one. You cannot go back and shoot the beginning later, and the beginning is the most interesting part of the story you will sell.", "queue", "CJ"),
         ],
     },
 ]
