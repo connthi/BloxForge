@@ -115,7 +115,7 @@ SECTIONS: list[dict] = [
             ("events", "Event schema", "Decide what you log before the first playtest: session start, first-60-second milestones, funnel steps, every purchase.", "block", "you + me", 'session_start, first_minute{mark}, session_end{seconds, bounced_60s, bounced_180s}, plus track/trackServer. Defined before any game code.'),
             ("bounce", "60-second bounce instrumentation", "The strongest negative ranking signal there is. It needs a custom event; nothing gives it to you for free.", "block", "me", "Implemented in the kit's Analytics module and fired automatically, not left to the game."),
             ("sheet", "One tracking sheet", "D1, D7, play days per user, median session, revenue per DAU. One sheet updated weekly, or you will argue from vibes.", "parallel", "you"),
-            ("kill", "Kill criteria, written as numbers", "Write them now, while you have no emotional investment in any concept. In month five you will rationalise, and past-you is the only honest negotiator.", "oneway", "you"),
+            ("kill", "Kill criteria, written as numbers", "Write them now, while you have no emotional investment in any concept. In month five you will rationalise, and past-you is the only honest negotiator.", "oneway", "you", 'Written into prototype-01/docs/spec.md on 10 Aug, before any game code — 60s bounce above 60%, D1 below 8%, median session under 4 minutes. Framed as floors to stop at, not targets to clear.'),
         ],
     },
     {

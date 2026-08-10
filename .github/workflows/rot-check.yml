@@ -1,0 +1,108 @@
+name: Rot check
+
+# Connor is about to stop reading these documents and start building games.
+# Everything here is designed to work without him: it runs on a schedule,
+# and it only makes noise when something has actually gone wrong.
+#
+# Two kinds of rot it catches:
+#   1. dead or unembeddable YouTube references (check-media.py)
+#   2. dated claims that have quietly aged out (check-freshness.py)
+#
+# On failure it opens a GitHub issue rather than sending a silent red X,
+# because a red X on a repo you are not looking at is the same as no check.
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"   # 09:00 UTC on the 1st of each month
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "assets/media.json"
+      - "scripts/check-*.py"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  rot:
+    name: Links and dated claims
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check third-party video references
+        id: media
+        run: python3 scripts/check-media.py
+        continue-on-error: true
+
+      - name: Check dated claims
+        id: fresh
+        run: python3 scripts/check-freshness.py --days 120
+        continue-on-error: true
+
+      - name: Open an issue if anything rotted
+        if: steps.media.outcome == 'failure' || steps.fresh.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const media = '${{ steps.media.outcome }}' === 'failure';
+            const fresh = '${{ steps.fresh.outcome }}' === 'failure';
+            const parts = [];
+            if (media) parts.push('a third-party video reference is dead or no longer embeddable');
+            if (fresh) parts.push('a dated claim has aged past 120 days');
+
+            const body = [
+              'The monthly rot check found something: **' + parts.join('**, and **') + '**.',
+              '',
+              'Run locally to see the detail:',
+              '',
+              '```bash',
+              'python3 scripts/check-media.py',
+              'python3 scripts/check-freshness.py',
+              '```',
+              '',
+              'For dead videos: remove them from `assets/media.json` or find a replacement,',
+              'then `python3 scripts/check-media.py --write` to refresh the metadata.',
+              '',
+              'For stale claims: re-verify against the source and update the date.',
+              'If it is still true, saying so on a fresh date is the entire point —',
+              'the dates are what stop this site drifting back into asserting things',
+              'nobody checked.',
+              '',
+              '_Opened automatically by `.github/workflows/rot-check.yml`._',
+            ].join('\n');
+
+            const title = 'Rot check: ' + parts.join(' + ');
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'rot-check',
+            });
+
+            if (existing.data.length > 0) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.data[0].number,
+                body: body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: title,
+                labels: ['rot-check'],
+                body: body,
+              });
+            }
+
+      - name: Fail the run if anything rotted
+        if: steps.media.outcome == 'failure' || steps.fresh.outcome == 'failure'
+        run: exit 1
