@@ -74,6 +74,10 @@ PAGES: list[dict] = [
          kicker="Chapter 11", title="Costs &amp; Budget",
          desc="Every line item, three budget tiers, when to spend and when not to, and the break-even table for ad spend."),
 
+    dict(path="tools/concept-scorer.html", group="Tools", label="Concept scorer",
+         kicker="Free tool", title="Game concept scorer",
+         desc="Score concepts against build speed, content scaling, monetization fit, hook clarity and product yield &#8212; then weight what your business actually needs and get a ranked answer."),
+
     dict(path="tools/robux-calculator.html", group="Tools", label="Robux &#8594; dollars",
          kicker="Free tool", title="Robux &#8594; dollars calculator",
          desc="What a game pass actually pays you after the 30% cut and DevEx conversion. Model it forwards from a price or backwards from an income target. Every rate editable."),

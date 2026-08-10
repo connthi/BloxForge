@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept scorer &#8212; BLOXFORGE</title>
+<meta name="description" content="Score game concepts against build speed, content scaling, monetization fit, hook clarity and product yield, weight what matters to your business, and get a ranked answer instead of another argument.">
+<!-- share:start -->
+<link rel="canonical" href="https://connthi.github.io/BloxForge/tools/concept-scorer.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BLOXFORGE">
+<meta property="og:title" content="Game concept scorer">
+<meta property="og:description" content="Score concepts against build speed, content scaling, monetization fit, hook clarity and product yield — then weight what your business actually needs and get a ranked answer.">
+<meta property="og:url" content="https://connthi.github.io/BloxForge/tools/concept-scorer.html">
+<meta property="og:image" content="https://connthi.github.io/BloxForge/assets/og/concept-scorer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Game concept scorer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Game concept scorer">
+<meta name="twitter:description" content="Score concepts against build speed, content scaling, monetization fit, hook clarity and product yield — then weight what your business actually needs and get a ranked answer.">
+<meta name="twitter:image" content="https://connthi.github.io/BloxForge/assets/og/concept-scorer.png">
+<meta name="theme-color" content="#1C1A17">
+<!-- share:end -->
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
+</head>
+<body data-assets="../assets/">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">&#8592; Build log</a>
+  <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
+  <details class="jump">
+    <summary aria-label="Jump to any page">All pages</summary>
+    <div class="jump-panel">
+      <div class="jump-col">
+        <span class="jump-h">Start</span>
+        <a href="../index.html">Build log</a>
+        <a href="../pages/00-phase-zero.html">Phase 0 setup</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Get started</span>
+        <a href="../pages/01-strategy.html">01 &#183; Strategy</a>
+        <a href="../pages/02-setup.html">02 &#183; Stack &amp; Setup</a>
+        <a href="../pages/03-vibecoding.html">03 &#183; Vibecoding</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Build</span>
+        <a href="../pages/05-games.html">05 &#183; Game concepts</a>
+        <a href="../pages/06-timeline.html">06 &#183; 52-week timeline</a>
+        <a href="../pages/10-luau.html">10 &#183; Luau for reviewers</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Reference</span>
+        <a href="../pages/04-prompts.html">04 &#183; Prompt library</a>
+        <a href="../pages/12-resources.html">12 &#183; Resources</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Business</span>
+        <a href="../pages/07-monetization.html">07 &#183; Money</a>
+        <a href="../pages/08-growth.html">08 &#183; Growth</a>
+        <a href="../pages/09-backend.html">09 &#183; The product</a>
+        <a href="../pages/11-costs.html">11 &#183; Costs</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Tools</span>
+        <a href="../tools/concept-scorer.html" aria-current="page">Concept scorer</a>
+        <a href="../tools/robux-calculator.html">Robux &#8594; dollars</a>
+        <a href="../tools/loot-simulator.html">Loot simulator</a>
+      </div>
+    </div>
+  </details>
+</header>
+
+<main class="tool" id="main">
+  <div class="crumb">Tools</div>
+  <h1>Concept scorer</h1>
+  <p class="standfirst">
+    Two different first games are written down in the plan and only one can be first. Score them
+    against the five criteria from chapter 05, weight what your business actually needs, and get a
+    ranked answer you can defend later &#8212; rather than a preference you'll rationalise.
+  </p>
+
+  <div class="rig">
+
+    <!-- ============ WEIGHTS ============ -->
+    <div>
+      <div class="panelbox">
+        <h3>What matters to you</h3>
+        <p class="tiny muted" style="font-size:var(--t-sm);margin-bottom:16px">
+          Weighting is the honest part. Everyone claims to value product yield; the slider is where you
+          find out whether you do.
+        </p>
+        <div id="weights"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn ghost" type="button" id="w-equal">Weight all equally</button>
+          <button class="btn ghost" type="button" id="w-default">Business default</button>
+        </div>
+      </div>
+
+      <div class="panelbox">
+        <h3>The rubric</h3>
+        <p class="tiny muted" style="font-size:var(--t-sm)">
+          What a 1 and a 5 actually mean, from chapter 05. Score against these, not against your mood.
+        </p>
+        <div id="rubric"></div>
+      </div>
+    </div>
+
+    <!-- ============ SCORING ============ -->
+    <div>
+      <div class="headline">
+        <span class="lbl">Ranked first</span>
+        <span class="big" id="winner">&#8212;</span>
+        <span class="sub" id="verdict"></span>
+      </div>
+
+      <div class="panelbox">
+        <h3>Ranking</h3>
+        <div id="ranking"></div>
+      </div>
+
+      <div class="panelbox">
+        <h3>Scores</h3>
+        <p class="tiny muted" style="font-size:var(--t-sm)">
+          Starting values are estimates read off the genre table in chapter 05. They are a starting
+          point, not an answer &#8212; change them.
+        </p>
+        <div style="overflow-x:auto">
+          <table class="dt" id="grid"></table>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn ghost" type="button" id="add-concept">+ Add concept</button>
+          <button class="btn ghost" type="button" id="reset">Reset to chapter 05</button>
+        </div>
+      </div>
+
+      <div class="panelbox">
+        <h3>Write it down</h3>
+        <p class="tiny muted" style="font-size:var(--t-sm)">
+          A decision you can't reconstruct in month five isn't a decision. Paste this into
+          <code>docs/decisions.md</code> in the game repo.
+        </p>
+        <div class="out">
+          <div class="bar2">
+            <span class="lbl">docs/decisions.md</span>
+            <button class="btn ghost" type="button" id="copy-md">Copy</button>
+          </div>
+          <pre id="md-out"></pre>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn ghost" type="button" id="share">Copy shareable link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sourced">
+    <span><b>This ranks, it does not decide.</b></span>
+    <span>A close result means the criteria don't separate these concepts &#8212; pick on a tiebreak you
+      can defend, and write down what it was.</span>
+  </div>
+
+  <nav class="toolnav">
+    <a href="../pages/05-games.html"><span class="dir">Read the chapter</span>05 &#183; Game concepts</a>
+    <a href="loot-simulator.html"><span class="dir">Other tool</span>Loot table simulator</a>
+  </nav>
+</main>
+
+<script src="../assets/js/concept.js"></script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>
