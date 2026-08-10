@@ -46,6 +46,10 @@ PAGES: list[dict] = [
          kicker="Chapter 06", title="The 52-Week Timeline",
          desc="A year, week by week: what you build, what your collaborators do in parallel, and the go/no-go gate at the end of every phase."),
 
+    dict(path="pages/13-idea-bank.html", group="Build", label="13 &#183; Idea bank",
+         kicker="Chapter 13 &middot; 41 concepts", title="The Idea Bank",
+         desc="Forty-one Roblox game concepts scored on repeatability, playability, income ceiling, build ease and current demand &#8212; sortable, re-weightable, and split into proven, emerging and untested."),
+
     dict(path="pages/10-luau.html", group="Build", label="10 &#183; Luau for reviewers",
          kicker="Chapter 10", title="Luau for Reviewers",
          desc="You don't need to write it, you need to catch it lying. The primer that lets you read an agent's output and spot the five failure modes."),
