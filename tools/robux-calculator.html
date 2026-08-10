@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robux to dollars calculator &#8212; BLOXFORGE</title>
+<meta name="description" content="Work out what a Roblox game pass or developer product actually pays you: the 30% platform cut, DevEx conversion at both rates, the 30,000 Robux cashout minimum, and how it compares to selling on the Creator Store.">
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
+</head>
+<body data-assets="../assets/">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">&#8592; Build log</a>
+  <div class="right">
+    <a class="ghlink" href="loot-simulator.html">Loot simulator</a>
+    <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
+  </div>
+</header>
+
+<main class="tool" id="main">
+  <div class="crumb">Tools</div>
+  <h1>Robux &#8594; dollars</h1>
+  <p class="standfirst">
+    What a sale actually pays you, after the platform cut and the DevEx conversion. Model it forwards
+    from a price, or backwards from an income target. Every rate below is editable, because they change.
+  </p>
+
+  <div class="rig">
+
+    <!-- ============ CONTROLS ============ -->
+    <div>
+      <div class="panelbox">
+        <h3>What are you modelling?</h3>
+
+        <div class="field">
+          <div class="seg" role="group" aria-label="Calculation mode">
+            <button type="button" id="mode-fwd"  aria-pressed="true">I sell this &#8594; I earn</button>
+            <button type="button" id="mode-rev"  aria-pressed="false">I want this &#8594; I need</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="price">Price <span class="hint">Robux</span></label>
+          <div class="inp-group">
+            <span class="pre">R$</span>
+            <input class="inp" type="number" id="price" min="1" step="1" value="99">
+          </div>
+          <div class="chips" id="price-presets">
+            <button type="button" data-p="25">25</button>
+            <button type="button" data-p="49">49</button>
+            <button type="button" data-p="99">99</button>
+            <button type="button" data-p="199">199</button>
+            <button type="button" data-p="399">399</button>
+            <button type="button" data-p="799">799</button>
+          </div>
+        </div>
+
+        <!-- forward inputs -->
+        <div id="fwd-block">
+          <div class="field">
+            <div class="seg" role="group" aria-label="Sales input">
+              <button type="button" id="src-units"   aria-pressed="true">Units sold</button>
+              <button type="button" id="src-traffic" aria-pressed="false">From traffic</button>
+            </div>
+          </div>
+
+          <div class="field" id="units-field">
+            <label for="units">Units sold <span class="hint">per month</span></label>
+            <input class="inp" type="number" id="units" min="0" step="1" value="500">
+          </div>
+
+          <div id="traffic-fields" hidden>
+            <div class="field">
+              <label for="dau">Daily active players</label>
+              <input class="inp" type="number" id="dau" min="0" step="1" value="300">
+            </div>
+            <div class="field">
+              <label for="conv">Buy rate <span class="hint" id="conv-out">2.0%</span></label>
+              <input type="range" id="conv" min="0" max="15" step="0.1" value="2">
+              <div class="cap" style="font-family:var(--mono);font-size:var(--t-xs);color:var(--ink-3);display:flex;justify-content:space-between;margin-top:4px">
+                <span>0%</span><span>15%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- reverse inputs -->
+        <div id="rev-block" hidden>
+          <div class="field">
+            <label for="target">Target income <span class="hint">USD per month</span></label>
+            <div class="inp-group">
+              <span class="pre">$</span>
+              <input class="inp" type="number" id="target" min="0" step="50" value="2000">
+            </div>
+            <div class="chips">
+              <button type="button" data-t="500">$500</button>
+              <button type="button" data-t="2000">$2k</button>
+              <button type="button" data-t="5000">$5k</button>
+              <button type="button" data-t="10000">$10k</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="vshare">Verified 18+ share <span class="hint" id="vshare-out">0%</span></label>
+          <input type="range" id="vshare" min="0" max="100" step="1" value="0">
+          <p class="tiny muted" style="margin:8px 0 0;font-size:var(--t-sm);line-height:1.45">
+            Share of your spend coming from age-verified US players 18+, which converts at the higher
+            DevEx rate. Most simulator audiences are nowhere near this &#8212; leave it at 0 unless you
+            have data.
+          </p>
+        </div>
+      </div>
+
+      <details class="panelbox" style="margin-top:16px">
+        <summary style="cursor:pointer;font-weight:650;color:var(--ink);list-style:none">Rates &amp; assumptions</summary>
+        <div style="margin-top:16px">
+          <div class="field">
+            <label for="cut">Platform cut <span class="hint">% of in-experience sales</span></label>
+            <input class="inp" type="number" id="cut" min="0" max="100" step="0.5" value="30">
+          </div>
+          <div class="field">
+            <label for="rate-std">DevEx rate &#8212; standard <span class="hint">USD per earned R$</span></label>
+            <input class="inp" type="number" id="rate-std" min="0" step="0.0001" value="0.0038">
+          </div>
+          <div class="field">
+            <label for="rate-hi">DevEx rate &#8212; verified 18+ <span class="hint">USD per earned R$</span></label>
+            <input class="inp" type="number" id="rate-hi" min="0" step="0.0001" value="0.0054">
+          </div>
+          <div class="field">
+            <label for="mincash">Cashout minimum <span class="hint">earned R$</span></label>
+            <input class="inp" type="number" id="mincash" min="0" step="1000" value="30000">
+          </div>
+          <div class="field">
+            <label for="robuxcost">What a player pays <span class="hint">USD per 100 R$</span></label>
+            <div class="inp-group">
+              <span class="pre">$</span>
+              <input class="inp" type="number" id="robuxcost" min="0.01" step="0.05" value="1.00">
+            </div>
+            <p class="tiny muted" style="margin:8px 0 0;font-size:var(--t-sm);line-height:1.45">
+              Retail Robux pricing varies by pack size and platform, and mobile is worse because of app
+              store fees. This only affects the &ldquo;share of player spend&rdquo; figure, not your payout.
+            </p>
+          </div>
+          <button class="btn ghost" type="button" id="reset-rates">Reset to defaults</button>
+        </div>
+      </details>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <div>
+      <div class="headline">
+        <span class="lbl" id="head-label">You take home</span>
+        <span class="big" id="head-value">$0</span>
+        <span class="sub" id="head-sub"></span>
+      </div>
+
+      <div class="kpis">
+        <div><span class="k">Gross Robux</span><span class="v" id="k-gross">0</span><span class="n">what players spend</span></div>
+        <div><span class="k">Platform cut</span><span class="v" id="k-cut">0</span><span class="n" id="k-cut-n">30% to Roblox</span></div>
+        <div><span class="k">Earned Robux</span><span class="v" id="k-earned">0</span><span class="n">yours, pre-conversion</span></div>
+        <div><span class="k">Per 100 R$ spent</span><span class="v" id="k-per100">0&#162;</span><span class="n" id="k-per100-n">reaches you as cash</span></div>
+      </div>
+
+      <div class="panelbox">
+        <h3>Where the money goes</h3>
+        <div class="chain">
+          <div class="bar" id="chain-bar" role="img" aria-label="Proportional split of player spend">
+            <span class="seg-cut"  id="seg-cut"></span>
+            <span class="seg-loss" id="seg-loss"></span>
+            <span class="seg-you"  id="seg-you"></span>
+          </div>
+          <div class="legend2">
+            <span><i style="background:var(--line-2)"></i>Platform cut</span>
+            <span><i style="background:var(--line)"></i>Lost converting Robux to cash</span>
+            <span><i style="background:var(--accent)"></i>Reaches you</span>
+          </div>
+        </div>
+
+        <div class="meter">
+          <div class="track"><i id="cash-bar" style="width:0%"></i></div>
+          <div class="cap">
+            <span id="cash-left">&#8212;</span>
+            <span id="cash-min">minimum 30,000 R$</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panelbox">
+        <h3>The same sales, three ways</h3>
+        <table class="dt">
+          <thead><tr><th>Route</th><th class="num">You receive</th><th class="num">Per 100 R$ spent</th></tr></thead>
+          <tbody>
+            <tr><td>In-experience &#183; standard DevEx</td><td class="num ink" id="c-std">$0</td><td class="num" id="c-std-p">0&#162;</td></tr>
+            <tr><td>In-experience &#183; verified 18+</td><td class="num ink" id="c-hi">$0</td><td class="num" id="c-hi-p">0&#162;</td></tr>
+            <tr><td>Creator Store &#183; same customer money</td><td class="num ink" id="c-cs">$0</td><td class="num" id="c-cs-p">100&#162;</td></tr>
+          </tbody>
+        </table>
+        <p class="tiny muted" style="margin:14px 0 0;font-size:var(--t-sm);line-height:1.5" id="cs-note"></p>
+      </div>
+
+      <div class="panelbox">
+        <h3>Over time</h3>
+        <table class="dt">
+          <thead><tr><th>Period</th><th class="num">Units</th><th class="num">Earned R$</th><th class="num">USD</th></tr></thead>
+          <tbody id="proj-body"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button class="btn" type="button" id="share">Copy shareable link</button>
+        <button class="btn ghost" type="button" id="copy-summary">Copy summary</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sourced">
+    <span><b>Rates as of 9 Aug 2026.</b></span>
+    <span>Roblox changes these. Verify against the
+      <a href="https://create.roblox.com/docs/production/earning-on-roblox/developer-exchange">DevEx page</a>
+      before you make a decision that depends on an exact figure.</span>
+    <span>Not financial advice.</span>
+  </div>
+
+  <nav class="toolnav">
+    <a href="../pages/07-monetization.html"><span class="dir">Read the chapter</span>07 &#183; Money &amp; Robux economics</a>
+    <a href="loot-simulator.html"><span class="dir">Next tool</span>Loot table simulator</a>
+  </nav>
+</main>
+
+<script src="../assets/js/robux.js"></script>
+</body>
+</html>
