@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loot table simulator &#8212; BLOXFORGE</title>
+<meta name="description" content="Design a weighted drop table and see what it actually feels like: real probabilities, a Monte Carlo run, how long the unluckiest players wait for the rarest item, and a Luau config you can paste straight into your game.">
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
+</head>
+<body data-assets="../assets/">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">&#8592; Build log</a>
+  <div class="right">
+    <a class="ghlink" href="robux-calculator.html">Robux calculator</a>
+    <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
+  </div>
+</header>
+
+<main class="tool" id="main">
+  <div class="crumb">Tools</div>
+  <h1>Loot table simulator</h1>
+  <p class="standfirst">
+    Weights are easy to write and hard to feel. This shows what your table actually does: the real
+    odds, a simulated run, and how long the unluckiest tenth of your players wait for the thing you
+    built the game around.
+  </p>
+
+  <div class="rig">
+
+    <!-- ============ TABLE EDITOR ============ -->
+    <div>
+      <div class="panelbox">
+        <h3>Drop table</h3>
+        <table class="dt" id="tbl">
+          <thead>
+            <tr><th>Item</th><th class="num">Weight</th><th class="num">Chance</th><th></th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn ghost" type="button" id="add-row">+ Add item</button>
+          <button class="btn ghost" type="button" id="load-preset">Load preset</button>
+        </div>
+        <p class="tiny muted" style="margin:14px 0 0;font-size:var(--t-sm);line-height:1.5">
+          Weights are relative, not percentages &#8212; a weight of 1 against a total of 2,000 is a
+          1-in-2,000 chance. Use whatever scale you like.
+        </p>
+      </div>
+
+      <div class="panelbox">
+        <h3>Pull rate</h3>
+        <div class="field">
+          <label for="ppm">Pulls per minute <span class="hint" id="ppm-out">4</span></label>
+          <input type="range" id="ppm" min="0.25" max="30" step="0.25" value="4">
+          <p class="tiny muted" style="margin:8px 0 0;font-size:var(--t-sm);line-height:1.45">
+            How fast an average player opens crates, hatches eggs or completes the loop. This converts
+            odds into minutes, which is the only unit players actually experience.
+          </p>
+        </div>
+        <div class="field">
+          <label for="runs">Simulated pulls <span class="hint" id="runs-out">50,000</span></label>
+          <input type="range" id="runs" min="1000" max="200000" step="1000" value="50000">
+        </div>
+        <button class="btn" type="button" id="resim">Re-run simulation</button>
+      </div>
+    </div>
+
+    <!-- ============ RESULTS ============ -->
+    <div>
+      <div class="headline">
+        <span class="lbl">Time to the rarest item</span>
+        <span class="big" id="head-value">&#8212;</span>
+        <span class="sub" id="head-sub"></span>
+      </div>
+
+      <div class="kpis">
+        <div><span class="k">Total weight</span><span class="v" id="k-total">0</span><span class="n">sum of all rows</span></div>
+        <div><span class="k">Rarest</span><span class="v" id="k-rarest">&#8212;</span><span class="n" id="k-rarest-n"></span></div>
+        <div><span class="k">Median wait</span><span class="v" id="k-median">&#8212;</span><span class="n">half of players by here</span></div>
+        <div><span class="k">Unlucky 10%</span><span class="v warn" id="k-p90">&#8212;</span><span class="n">still waiting at this point</span></div>
+      </div>
+
+      <div class="panelbox">
+        <h3>Expected vs simulated</h3>
+        <p class="tiny muted" style="font-size:var(--t-sm);margin-bottom:0">
+          Grey is the mathematical expectation, blue is what actually came out of
+          <span id="run-count">50,000</span> simulated pulls. Large gaps on rare rows are the point:
+          that variance is what individual players experience.
+        </p>
+        <div class="hist" id="hist"></div>
+        <table class="dt" style="margin-top:20px">
+          <thead><tr><th>Item</th><th class="num">Expected</th><th class="num">Simulated</th><th class="num">Drift</th></tr></thead>
+          <tbody id="cmp-body"></tbody>
+        </table>
+      </div>
+
+      <div class="panelbox">
+        <h3>How long players wait</h3>
+        <p class="tiny muted" style="font-size:var(--t-sm)">
+          Pulls needed to see each item at least once, by percentile of the player base.
+        </p>
+        <table class="dt">
+          <thead><tr><th>Item</th><th class="num">Median</th><th class="num">75th</th><th class="num">90th</th><th class="num">99th</th></tr></thead>
+          <tbody id="wait-body"></tbody>
+        </table>
+        <div class="meter" style="margin-top:18px">
+          <div class="cap" style="margin-bottom:6px"><span id="churn-note"></span></div>
+        </div>
+      </div>
+
+      <div class="panelbox">
+        <h3>Export</h3>
+        <p class="tiny muted" style="font-size:var(--t-sm)">
+          A config module matching the house rules: no hardcoded values, every tunable in one place,
+          public API documented at the top.
+        </p>
+        <div class="out">
+          <div class="bar2">
+            <span class="lbl">src/shared/Config/LootConfig.luau</span>
+            <button class="btn ghost" type="button" id="copy-luau">Copy</button>
+          </div>
+          <pre id="luau-out"></pre>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn ghost" type="button" id="share">Copy shareable link</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sourced">
+    <span><b>A model, not your game.</b></span>
+    <span>It assumes independent pulls with no pity timer and no per-player luck modifiers. If you add
+      either, the tails get shorter than shown here.</span>
+  </div>
+
+  <nav class="toolnav">
+    <a href="../pages/05-games.html"><span class="dir">Read the chapter</span>05 &#183; Game concepts</a>
+    <a href="robux-calculator.html"><span class="dir">Other tool</span>Robux &#8594; dollars</a>
+  </nav>
+</main>
+
+<script src="../assets/js/loot.js"></script>
+</body>
+</html>
