@@ -177,3 +177,15 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 4px 0 0;
 .toolnav a { flex: 1 1 220px; border: 1px solid var(--line); border-radius: var(--radius); padding: var(--sp-3) var(--sp-4); text-decoration: none; color: var(--ink); }
 .toolnav a:hover { border-color: var(--accent); }
 .toolnav .dir { display: block; font-family: var(--mono); font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 2px; }
+
+/* Narrow screens: let a wide data table scroll inside its own panel rather
+   than pushing the page sideways. The tool panes were verified down to the
+   818px floor the preview allows; this is the guard below that. */
+.panelbox { overflow-x: auto; }
+@media (max-width: 560px) {
+  .dt { font-size: var(--t-sm); }
+  .dt th, .dt td { padding: 7px 8px; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+  .headline .big { font-size: clamp(1.7rem, 9vw, 2.4rem); }
+  .tool { padding: var(--sp-5) var(--sp-4) var(--sp-7); }
+}
