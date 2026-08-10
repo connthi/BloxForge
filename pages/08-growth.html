@@ -106,34 +106,74 @@
 <p>Bounce rate is measured in two windows — under 60 seconds and 61–180 seconds — and a high rate in either is treated as a strong negative signal. Practically, most of the players who ever see your game will decide inside a minute.</p>
 
 <figure>
-<svg class="fig" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline of the first 60 seconds of play">
-<defs><linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--surface)"/><stop offset="1" stop-color="var(--surface)"/></linearGradient>
-<linearGradient id="fl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--fail)"/><stop offset=".5" stop-color="var(--warn)"/><stop offset="1" stop-color="var(--ok)"/></linearGradient></defs>
-<rect width="900" height="300" rx="16" fill="url(#fb)"/>
-<rect x="60" y="130" width="790" height="10" rx="5" fill="url(#fl)"/>
+<svg class="fig" viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" role="img"
+     aria-label="The first sixty seconds of play. A retention curve falls steeply in the first five seconds, from 100 percent to about 82 percent, reaching roughly 52 percent by sixty seconds. Three phases: 0 to 5 seconds, they can see what the game is; 5 to 20 seconds, they have done the core action once; 20 to 60 seconds, they have been paid and can see the next goal.">
 
-<g font-family="var(--mono)" font-size="10.5" fill="var(--ink-3)" text-anchor="middle">
-<text x="60" y="166">0s</text><text x="192" y="166">5s</text><text x="390" y="166">20s</text><text x="588" y="166">40s</text><text x="850" y="166">60s</text>
-</g>
-<g stroke="var(--surface)" stroke-width="3">
-<line x1="192" y1="126" x2="192" y2="144"/><line x1="390" y1="126" x2="390" y2="144"/><line x1="588" y1="126" x2="588" y2="144"/>
-</g>
+  <text class="t-lbl" x="70" y="34">The first 60 seconds, drawn to scale</text>
+  <text class="t-note" x="70" y="54">Where players actually leave, and what has to be true by the time they do.</text>
 
-<g font-family="var(--sans)" font-size="12.5" font-weight="600" text-anchor="middle">
-<text x="126" y="106" fill="var(--fail)">SPAWN</text>
-<text x="291" y="106" fill="var(--warn)">FIRST REWARD</text>
-<text x="489" y="106" fill="#d6cd52">GOAL VISIBLE</text>
-<text x="719" y="106" fill="var(--ok)">FIRST UNLOCK</text>
-</g>
-<g font-family="var(--sans)" font-size="10.5" fill="var(--ink-3)" text-anchor="middle">
-<text x="126" y="196">no menus,</text><text x="126" y="211">no cutscene</text>
-<text x="291" y="196">something good</text><text x="291" y="211">before they read</text>
-<text x="489" y="196">they can see</text><text x="489" y="211">what's next</text>
-<text x="719" y="196">they've made</text><text x="719" y="211">real progress</text>
-</g>
-<text x="450" y="262" fill="var(--ink-2)" font-family="var(--sans)" font-size="13" text-anchor="middle">Zero purchase prompts anywhere in this window.</text>
+  <!-- gridlines -->
+  <path class="st-dash" d="M70 80 H860" stroke-width="1" opacity=".5"/>
+  <path class="st-dash" d="M70 165 H860" stroke-width="1" opacity=".5"/>
+  <text class="t-mono" x="62" y="84" font-size="10" text-anchor="end">100%</text>
+  <text class="t-mono" x="62" y="169" font-size="10" text-anchor="end">50%</text>
+
+  <!-- phase dividers -->
+  <path class="st-dash" d="M136 80 V250" stroke-width="1"/>
+  <path class="st-dash" d="M333 80 V250" stroke-width="1"/>
+
+  <!-- area under the retention curve -->
+  <path d="M70 80 C 100 88, 118 102, 136 111 C 200 128, 280 140, 333 145
+           C 470 155, 700 160, 860 162 L860 250 L70 250 Z"
+        fill="var(--accent)" opacity="0.10"/>
+  <path class="st-accent" stroke-width="2.5"
+        d="M70 80 C 100 88, 118 102, 136 111 C 200 128, 280 140, 333 145
+           C 470 155, 700 160, 860 162"/>
+
+  <!-- axis -->
+  <path class="s-line" d="M70 250 H860" stroke-width="1.5"/>
+  <text class="t-mono" x="70"  y="270" font-size="10" text-anchor="middle">0s</text>
+  <text class="t-mono" x="136" y="270" font-size="10" text-anchor="middle">5s</text>
+  <text class="t-mono" x="333" y="270" font-size="10" text-anchor="middle">20s</text>
+  <text class="t-mono" x="860" y="270" font-size="10" text-anchor="middle">60s</text>
+  <text class="t-note" x="70" y="290" font-size="11">players still in the game</text>
+
+  <!-- the point of the whole figure -->
+  <path class="s-line" d="M180 96 C 150 84, 128 88, 116 100" stroke-width="1.2"/>
+  <polygon class="s-arrow" points="112,104 122,96 124,106"/>
+  <text class="t-num" x="188" y="94" font-size="13">The steepest loss is here</text>
+  <text class="t-note" x="188" y="112" font-size="12">&#8212; before anyone has done anything.</text>
+
+  <!-- ============ PHASE 1 ============ -->
+  <rect class="f-accent" x="70" y="312" width="255" height="3"/>
+  <rect class="f-surface" x="70" y="315" width="255" height="125" stroke-width="1"/>
+  <text class="t-mono" x="86" y="338" font-size="11" style="fill:var(--accent)">0&#8211;5s</text>
+  <text class="t-num"  x="86" y="360" font-size="13">They can see what it is</text>
+  <text class="t-note" x="86" y="384" font-size="12">Spawn inside the activity, not a lobby</text>
+  <text class="t-note" x="86" y="402" font-size="12">One glance answers &#8220;what do I do&#8221;</text>
+  <text x="86" y="426" font-size="11" style="fill:var(--fail)">Dies on: loading screens, empty spawns</text>
+
+  <!-- ============ PHASE 2 ============ -->
+  <rect class="f-alt" x="337" y="312" width="255" height="3"/>
+  <rect class="f-surface" x="337" y="315" width="255" height="125" stroke-width="1"/>
+  <text class="t-mono" x="353" y="338" font-size="11" style="fill:var(--accent-2)">5&#8211;20s</text>
+  <text class="t-num"  x="353" y="360" font-size="13">They have done it once</text>
+  <text class="t-note" x="353" y="384" font-size="12">Core action reachable, no tutorial</text>
+  <text class="t-note" x="353" y="402" font-size="12">First feedback lands: sound, number</text>
+  <text x="353" y="426" font-size="11" style="fill:var(--fail)">Dies on: tutorial gates, long walks</text>
+
+  <!-- ============ PHASE 3 ============ -->
+  <rect class="f-ok" x="604" y="312" width="256" height="3"/>
+  <rect class="f-surface" x="604" y="315" width="256" height="125" stroke-width="1"/>
+  <text class="t-mono" x="620" y="338" font-size="11" style="fill:var(--ok)">20&#8211;60s</text>
+  <text class="t-num"  x="620" y="360" font-size="13">They have been paid</text>
+  <text class="t-note" x="620" y="384" font-size="12">First reward banked and visible</text>
+  <text class="t-note" x="620" y="402" font-size="12">Next goal close enough to chase</text>
+  <text x="620" y="426" font-size="11" style="fill:var(--fail)">Dies on: nothing to chase next</text>
+
+  <text class="t-num" x="70" y="462" font-size="12">No purchase prompt anywhere in this window. Ever.</text>
 </svg>
-<figcaption>Design this minute explicitly. It affects your ranking more than any other 60 seconds of your game.</figcaption>
+<figcaption>Design this minute explicitly. It moves your ranking more than any other 60 seconds of the game, and most of the loss happens before a player has taken a single action.</figcaption>
 </figure>
 
 <h3>The checklist</h3>
