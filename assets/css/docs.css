@@ -651,3 +651,17 @@ a.panel:hover .arrow { color: var(--accent); }
   .ck > li { grid-template-columns: 30px minmax(0,1fr); }
   .ck .meta { grid-column: 2; flex-direction: row; align-items: center; padding-left: 0; margin-top: 6px; }
 }
+
+/* Verified-complete items carry their evidence, so "done" is a claim with a
+   reason attached rather than a tick somebody made once. */
+.ck .ev {
+  display: block;
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 2px solid var(--ok);
+  font-size: var(--t-sm);
+  line-height: 1.45;
+  color: var(--ok);
+  max-width: 62ch;
+}
+.ck > li.done .ev { color: var(--ok); opacity: .85; }

@@ -252,7 +252,11 @@
 
       boxes.forEach((b) => {
         const li = b.closest('li');
-        const on = !!state[b.dataset.key];
+        // Items verified complete in the repo ship pre-checked. Anything the
+        // reader has explicitly ticked or unticked overrides that, so a
+        // default can be disagreed with rather than silently imposed.
+        const stored = state[b.dataset.key];
+        const on = stored === undefined ? b.dataset.default === '1' : stored === 1;
         b.checked = on;
         li.classList.toggle('done', on);
         if (on) done += 1;
@@ -275,7 +279,10 @@
       $$('.ck').forEach((list) => {
         const id = list.dataset.section;
         const items = $$('input[type="checkbox"]', list);
-        const n = items.filter((i) => state[i.dataset.key]).length;
+        const n = items.filter((i) => {
+          const st = state[i.dataset.key];
+          return st === undefined ? i.dataset.default === '1' : st === 1;
+        }).length;
         const label = document.querySelector('.done-of[data-for="' + id + '"]');
         if (label) label.textContent = n + ' / ' + items.length;
       });
@@ -283,8 +290,9 @@
 
     boxes.forEach((b) => {
       b.addEventListener('change', () => {
-        if (b.checked) state[b.dataset.key] = 1;
-        else delete state[b.dataset.key];
+        // Store 0 rather than deleting: an explicit untick of a pre-checked
+        // item has to survive a reload, or the default would spring back.
+        state[b.dataset.key] = b.checked ? 1 : 0;
         save();
         refresh();
       });
@@ -294,7 +302,7 @@
     if (reset) {
       reset.addEventListener('click', () => {
         if (!Object.keys(state).length) return;
-        if (!window.confirm('Clear all Phase 0 progress on this device?')) return;
+        if (!window.confirm('Clear your ticks on this device? Items verified in the repo stay checked.')) return;
         state = {};
         save();
         refresh();

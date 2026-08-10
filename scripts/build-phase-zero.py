@@ -84,12 +84,12 @@ SECTIONS: list[dict] = [
             ("mcp", "Verify the MCP bridge", "The gate. Studio is installed but the server is not registered with Claude Code yet. Nothing downstream is real until a red cube appears.", "block", "you + me"),
             ("api-services", "Enable API Services", "Without it every DataStore call fails silently in Studio. Costs an afternoon to discover.", "block", "you"),
             ("rojo", "Install Rojo, verify sync", "Without it your code is trapped in a binary .rbxl — unversionable, undiffable, unsellable.", "block", "me"),
-            ("repo", "Game repo + starter kit", "The CLAUDE.md, five subagents and four commands currently exist only as templates in the site repo. None are active in a project.", "block", "me"),
+            ("repo", "Game repo + starter kit", "The CLAUDE.md, five subagents and four commands currently exist only as templates in the site repo. None are active in a project.", "block", "me", 'prototype-01 pushed. Five subagents, four commands and the hooks are live in a real project instead of sitting as templates.'),
             ("cwd", "Resolve the working directory", "The folder this project runs from is empty and carries settings from an unrelated Lens Studio project.", "block", "me"),
-            ("arch", "Repo & package architecture", "Framework as its own package from day one; games consume it at a pinned version. Decide before the first module, not after.", "oneway", "you + me"),
+            ("arch", "Repo & package architecture", "Framework as its own package from day one; games consume it at a pinned version. Decide before the first module, not after.", "oneway", "you + me", 'bloxforge-kit is its own private repo; the game consumes it. One-way door, closed and recorded in docs/decisions.md.'),
             ("wally", "Dependency manager + ProfileStore", "Never write a custom DataStore layer. Wire the package manager before the first dependency, not around it.", "block", "me"),
-            ("ci", "Minimal CI: lint + type-check on push", "You do not read Luau. Automated checks are your proxy for code review — the thing that catches the agent quietly breaking something.", "block", "me"),
-            ("private-repo", "Private repo for subscribers", "The delivery mechanism for the paid framework. Should exist before the first sale, not after it.", "later", "me"),
+            ("ci", "Minimal CI: lint + type-check on push", "You do not read Luau. Automated checks are your proxy for code review — the thing that catches the agent quietly breaking something.", "block", "me", 'Workflows in both repos. selene, stylua and luau-lsp analyze all pass locally against both. Confirm the Actions tab is green.'),
+            ("private-repo", "Private repo for subscribers", "The delivery mechanism for the paid framework. Should exist before the first sale, not after it.", "later", "me", 'bloxforge-kit is private and is the subscriber repo. Access is a collaborator invite.'),
             ("backup", "Backup & recovery plan", ".rbxl is binary and Studio can corrupt it. Accounts also get actioned. Decide now what losing the place file costs.", "parallel", "me"),
         ],
     },
@@ -99,8 +99,8 @@ SECTIONS: list[dict] = [
         "intro": "You cannot retrofit a baseline. If the first game launches without instrumentation, its first "
                  "week — the only week that tells you whether the concept works — is unrecoverable.",
         "items": [
-            ("events", "Event schema", "Decide what you log before the first playtest: session start, first-60-second milestones, funnel steps, every purchase.", "block", "you + me"),
-            ("bounce", "60-second bounce instrumentation", "The strongest negative ranking signal there is. It needs a custom event; nothing gives it to you for free.", "block", "me"),
+            ("events", "Event schema", "Decide what you log before the first playtest: session start, first-60-second milestones, funnel steps, every purchase.", "block", "you + me", 'session_start, first_minute{mark}, session_end{seconds, bounced_60s, bounced_180s}, plus track/trackServer. Defined before any game code.'),
+            ("bounce", "60-second bounce instrumentation", "The strongest negative ranking signal there is. It needs a custom event; nothing gives it to you for free.", "block", "me", "Implemented in the kit's Analytics module and fired automatically, not left to the game."),
             ("sheet", "One tracking sheet", "D1, D7, play days per user, median session, revenue per DAU. One sheet updated weekly, or you will argue from vibes.", "parallel", "you"),
             ("kill", "Kill criteria, written as numbers", "Write them now, while you have no emotional investment in any concept. In month five you will rationalise, and past-you is the only honest negotiator.", "oneway", "you"),
         ],
@@ -114,7 +114,7 @@ SECTIONS: list[dict] = [
             ("agreement", "Written agreement: IP & revenue split", "Drafts now exist in bloxforge-ops: IP assignment, plus collaborator and contractor versions. Sign the IP assignment first — it is needed either way and covers work already done.", "oneway", "all three"),
             ("cadence", "Weekly cadence", "What each person delivers each week, and what happens when someone's week disappears. You have 15–25 hours; they have less.", "go", "all three"),
             ("assets", "Shared asset location + naming", "Where visual assets are delivered and what they are called. Trivial now, miserable to retrofit across three prototypes.", "parallel", "UNOWNED"),
-            ("decisions", "Decision log habit", "The template exists. Using it is what stops you re-litigating the same argument in month seven.", "parallel", "you"),
+            ("decisions", "Decision log habit", "The template exists. Using it is what stops you re-litigating the same argument in month seven.", "parallel", "you", 'docs/decisions.md in both code repos, carrying the reasoning rather than just the outcome.'),
         ],
     },
     {
@@ -137,7 +137,7 @@ SECTIONS: list[dict] = [
         "items": [
             ("moderation", "Test the moderation loop early", "Upload a throwaway asset and watch what happens. Uploads get moderated, moderation can fail, and you want to learn its timing on something that does not matter.", "queue", "you"),
             ("audio", "Audio policy", "Roblox's library and external audio have different licensing rules. Decide once rather than per game.", "parallel", "you"),
-            ("toolbox", "Toolbox model policy", "Never install a free model without reading its scripts — already a hard rule in your CLAUDE.md. Backdoored models are common and the damage lands on your account.", "go", "me"),
+            ("toolbox", "Toolbox model policy", "Never install a free model without reading its scripts — already a hard rule in your CLAUDE.md. Backdoored models are common and the damage lands on your account.", "go", "me", 'A hard rule in both CLAUDE.md files: never install a free model without reading its scripts.'),
             ("devlog", "Devlog capture habit", "Film from week one. You cannot go back and shoot the beginning later, and the beginning is the most interesting part of the story you will sell.", "queue", "CJ"),
         ],
     },
@@ -169,7 +169,8 @@ def main() -> None:
     total = sum(len(s["items"]) for s in SECTIONS)
     counts: dict[str, int] = {}
     for s in SECTIONS:
-        for _, _, _, when, _ in s["items"]:
+        for item in s["items"]:
+            when = item[3]
             counts[when] = counts.get(when, 0) + 1
     blocking = sum(counts.get(k, 0) for k in BLOCKING)
 
@@ -180,14 +181,20 @@ def main() -> None:
         if s["intro"]:
             body.append(f'    <p>{esc(s["intro"])}</p>')
         body.append(f'    <ul class="ck" data-section="{s["id"]}">')
-        for iid, title, why, when, who in s["items"]:
+        for item in s["items"]:
+            iid, title, why, when, who = item[:5]
+            done = item[5] if len(item) > 5 else None
             label, cls = TAGS[when]
             key = f'{s["id"]}-{iid}'
+            checked = ' checked data-default="1"' if done else ""
+            evidence = (
+                f'<span class="ev">{esc(done)}</span>' if done else ""
+            )
             body.append(
                 f'      <li data-when="{when}">'
-                f'<input type="checkbox" id="{key}" data-key="{key}">'
+                f'<input type="checkbox" id="{key}" data-key="{key}"{checked}>'
                 f'<span><label class="t" for="{key}">{esc(title)}</label>'
-                f'<span class="w">{esc(why)}</span></span>'
+                f'<span class="w">{esc(why)}</span>{evidence}</span>'
                 f'<span class="meta"><span class="tagx {cls}">{label}</span>'
                 f'<span class="who">{esc(who)}</span></span></li>'
             )
