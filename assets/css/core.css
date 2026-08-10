@@ -320,3 +320,97 @@ code {
   padding: var(--sp-2) var(--sp-4);
   border-radius: var(--radius);
 }
+
+/* =====================================================================
+   GLOBAL JUMP MENU
+   Every page reaches every other page. Lives in the header on both
+   surfaces (the dark build log and the light Workbench), so it is
+   styled entirely through tokens. Built on <details>, so it opens and
+   closes with no JavaScript; the script only adds outside-click and
+   Escape.
+   ===================================================================== */
+.jump { position: relative; margin-left: auto; flex: 0 0 auto; }
+.jump > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  padding: 6px 11px;
+  white-space: nowrap;
+  user-select: none;
+}
+.jump > summary::-webkit-details-marker { display: none; }
+.jump > summary::after {
+  content: '';
+  width: 6px; height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .18s;
+}
+.jump[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.jump > summary:hover { color: var(--ink); border-color: var(--accent); }
+.jump > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.jump-panel {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  z-index: 60;
+  width: min(88vw, 720px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(152px, 1fr));
+  gap: var(--sp-4) var(--sp-5);
+  padding: var(--sp-5);
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 44px -16px rgba(0, 0, 0, .55);
+}
+.jump-col { min-width: 0; }
+.jump-h {
+  display: block;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 7px;
+}
+.jump-panel a {
+  display: block;
+  padding: 4px 7px;
+  margin-left: -7px;
+  border-radius: var(--radius);
+  font-size: var(--t-ui);
+  line-height: 1.35;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.jump-panel a:hover { background: var(--surface-2); color: var(--ink); }
+.jump-panel a[aria-current="page"] { color: var(--accent); font-weight: 650; }
+.jump-panel a[aria-current="page"]::before { content: '· '; }
+
+@media (max-width: 620px) {
+  .jump-panel { width: min(94vw, 420px); padding: var(--sp-4); gap: var(--sp-3) var(--sp-4); }
+  .jump > summary { padding: 5px 9px; }
+}
+
+/* header link sitting beside the jump menu on both surfaces */
+.ghlink {
+  font-size: var(--t-ui);
+  color: var(--ink-3);
+  text-decoration: none;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.ghlink:hover { color: var(--ink); }
+.ghlink + .jump { margin-left: var(--sp-4); }
