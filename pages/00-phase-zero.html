@@ -109,7 +109,7 @@
     <div class="progress">
       <span class="lbl">Phase 0 complete</span>
       <div class="bar"><i data-rail-bar></i></div>
-      <span class="lbl" style="margin-top:8px;display:block" data-rail-count>0 of 46</span>
+      <span class="lbl" style="margin-top:8px;display:block" data-rail-count>0 of 49</span>
     </div>
   </nav>
 
@@ -117,12 +117,12 @@
     <div class="crumb">Phase 0 &#183; before the first game</div>
     <h1>Setup checklist</h1>
     <p class="standfirst">
-      Not documentation &#8212; accounts, channels, boundaries and decisions. 46 items, sorted by
+      Not documentation &#8212; accounts, channels, boundaries and decisions. 49 items, sorted by
       whether they block you, wait on someone else, or can happen while you build.
     </p>
 
     <div class="ck-progress">
-      <span class="count" data-count>0 / 46</span>
+      <span class="count" data-count>0 / 49</span>
       <div class="bar"><i data-bar></i></div>
       <span class="blockers" data-blockers></span>
       <button class="ck-reset" type="button" data-reset>Reset</button>
@@ -131,7 +131,7 @@
     <div class="note note--warn">
       <span class="lbl">Read this first</span>
       <p><strong>Setup is the most comfortable way to avoid shipping.</strong> This list is real, but only
-      <strong>20 of the 46</strong> genuinely cannot be deferred &#8212; the ones that block the
+      <strong>23 of the 49</strong> genuinely cannot be deferred &#8212; the ones that block the
       build, plus the ones sitting in someone else's queue. Everything else runs alongside building. If
       Phase 0 is still going in October, it stopped being setup.</p>
     </div>
@@ -144,6 +144,13 @@
       <span class="k"><span class="tagx parallel">parallel</span> alongside building</span>
     </div>
 
+    <h2 class="ck-sec" id="thegame">What you are actually building<span class="done-of" data-for="thegame"></span></h2>
+    <p>This was missing from earlier versions of this list, which was an omission: everything downstream waits on it.</p>
+    <ul class="ck" data-section="thegame">
+      <li data-when="oneway"><input type="checkbox" id="thegame-genre" data-key="thegame-genre" checked data-default="1"><span><label class="t" for="thegame-genre">Choose the genre</label><span class="w">Two different first games were written down and only one can be first. The concept scorer settles it with numbers rather than another round of discussion.</span><span class="ev">Decided 10 Aug 2026: a tycoon. Recorded in prototype-01/docs/decisions.md, with why it does not contradict the scorer.</span></span><span class="meta"><span class="tagx oneway">one-way</span><span class="who">you</span></span></li>
+      <li data-when="block"><input type="checkbox" id="thegame-spec" data-key="thegame-spec" checked data-default="1"><span><label class="t" for="thegame-spec">Fill in the spec</label><span class="w">A spec written after the code is a description, not a decision. Nothing beyond the bootstrap gets built until this exists.</span><span class="ev">Filled for everything above the theme layer: core loop, first-60-seconds table, build order and out-of-scope list.</span></span><span class="meta"><span class="tagx block">blocks</span><span class="who">you + me</span></span></li>
+      <li data-when="queue"><input type="checkbox" id="thegame-theme" data-key="thegame-theme"><span><label class="t" for="thegame-theme">Choose the theme</label><span class="w">Deferred on purpose — a tycoon's architecture is theme-independent. But it must be chosen before any art, icon or thumbnail work, because the icon is a ranking input and cannot be themed after the fact.</span></span><span class="meta"><span class="tagx queue">queues</span><span class="who">you</span></span></li>
+    </ul>
     <h2 class="ck-sec" id="accounts">Identity, accounts &amp; money<span class="done-of" data-for="accounts"></span></h2>
     <p>Boring, and some of it queues for days. That combination is why people skip it and discover in month four that they cannot get paid.</p>
     <ul class="ck" data-section="accounts">
@@ -258,6 +265,7 @@
 
   <aside class="onthis" aria-label="On this page">
     <span class="lbl">On this page</span>
+    <a href="#thegame">What you are actually building</a>
     <a href="#accounts">Identity, accounts &amp; money</a>
     <a href="#brand">Name and brand</a>
     <a href="#channels">Channels</a>

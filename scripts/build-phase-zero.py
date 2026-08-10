@@ -32,6 +32,19 @@ BLOCKING = {"block", "queue", "oneway"}
 
 SECTIONS: list[dict] = [
     {
+        "id": "thegame",
+        "title": "What you are actually building",
+        "intro": "This was missing from earlier versions of this list, which was an omission: "
+                 "everything downstream waits on it.",
+        "items": [
+            ("genre", "Choose the genre", "Two different first games were written down and only one can be first. The concept scorer settles it with numbers rather than another round of discussion.", "oneway", "you",
+             "Decided 10 Aug 2026: a tycoon. Recorded in prototype-01/docs/decisions.md, with why it does not contradict the scorer."),
+            ("spec", "Fill in the spec", "A spec written after the code is a description, not a decision. Nothing beyond the bootstrap gets built until this exists.", "block", "you + me",
+             "Filled for everything above the theme layer: core loop, first-60-seconds table, build order and out-of-scope list."),
+            ("theme", "Choose the theme", "Deferred on purpose \u2014 a tycoon's architecture is theme-independent. But it must be chosen before any art, icon or thumbnail work, because the icon is a ranking input and cannot be themed after the fact.", "queue", "you"),
+        ],
+    },
+    {
         "id": "accounts",
         "title": "Identity, accounts & money",
         "intro": "Boring, and some of it queues for days. That combination is why people skip it and "
