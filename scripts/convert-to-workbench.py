@@ -90,6 +90,9 @@ def build_rail(current: str) -> str:
         out.append(
             f'    <a href="{FILES[num]}"{cur}><span class="dot"></span>{num} · {esc(label)}</a>'
         )
+    out.append('\n    <div class="grp">Tools</div>')
+    out.append('    <a href="../tools/robux-calculator.html"><span class="dot"></span>Robux &#8594; dollars</a>')
+    out.append('    <a href="../tools/loot-simulator.html"><span class="dot"></span>Loot simulator</a>')
     out.append(
         '\n    <div class="progress">\n'
         '      <span class="lbl">Chapters on the new system</span>\n'
