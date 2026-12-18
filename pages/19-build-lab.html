@@ -47,6 +47,7 @@
         <a href="../pages/17-untapped-niches.html">17 &#183; Untapped niches</a>
         <a href="../pages/18-getting-players.html">18 &#183; Getting players</a>
         <a href="../pages/19-build-lab.html" aria-current="page">19 &#183; The build lab</a>
+        <a href="../pages/20-what-top-games-sell.html">20 &#183; What top games sell</a>
       </div>
       <div class="jump-col">
         <span class="jump-h">Get started</span>
@@ -94,6 +95,7 @@
     <a href="17-untapped-niches.html"><span class="dot"></span>17 &#183; Untapped niches</a>
     <a href="18-getting-players.html"><span class="dot"></span>18 &#183; Getting players</a>
     <a href="19-build-lab.html" aria-current="page"><span class="dot"></span>19 &#183; The build lab</a>
+    <a href="20-what-top-games-sell.html"><span class="dot"></span>20 &#183; What top games sell</a>
     <div class="grp">Get started</div>
     <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
     <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
@@ -126,7 +128,7 @@
     <div class="crumb">Chapter 19 · making it feel alive</div>
     <h1>The Build Lab</h1>
     <p class="standfirst">How to get from a scene that looks right to a game that feels alive, shown with a prototype an agent built and played overnight.</p>
-    <div class="verified"><span><b>Checked</b> 18 Dec 2026 by playing it in Studio</span><span class="unver">One player only. Never published</span></div>
+    <div class="verified"><span><b>Checked</b> 18 Dec 2026 by playing it in Studio</span><span class="unver">Tested by one player. Never published</span></div>
     <h2 id="what">1 · What was built</h2>
 <figure class="m">
 <video controls muted loop playsinline preload="metadata" poster="../assets/media/shots/lab-catch.jpg" style="height:auto" aria-label="Twenty seconds of play: exhibits shiver, the lights cut out, they grow legs and run, and the player catches six with a net."><source src="../assets/media/clips/museum-midnight.mp4" type="video/mp4"></video>
@@ -147,7 +149,22 @@
 <img src="../assets/media/shots/lab-catch.jpg" width="1200" height="820" style="height:auto" loading="lazy" alt="The player leaps while catching an exhibit at night, with a 4x catch banner and a burst of light.">
 <figcaption><span class="n">Fig 19.3</span> A 4x catch at midnight.</figcaption>
 </figure>
-    <h2 id="feel">2 · Why most first games feel like a picture</h2>
+    <h2 id="second">2 · Doing it again: Be a Tornado</h2>
+<p>One good result can be luck, so a second, unrelated game was built straight after with the same kits. You are a tornado. You start by eating flowers, and end the round eating towers.</p><figure class="m">
+<video controls muted loop playsinline preload="metadata" poster="../assets/media/shots/lab-tornado.jpg" style="height:auto" aria-label="A tornado with large eyes grows as it pulls cars, trees and houses apart."><source src="../assets/media/clips/tornado.mp4" type="video/mp4"></video>
+<figcaption><span class="n">Fig 19.4</span> Twenty-nine seconds from the middle of a round. No sound.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th></th><th>Cursed Museum</th><th>Be a Tornado</th></tr></thead>
+<tbody>
+<tr><td>Type</td><td>Tycoon with a live event</td><td>Grow-by-eating rounds</td></tr>
+<tr><td>First playable run</td><td>Several tries, with setup problems to solve</td><td>First try, no errors</td></tr>
+<tr><td>Time from empty folder</td><td>About half an hour</td><td>About ten minutes</td></tr>
+<tr><td>Code it reused</td><td>Style kit</td><td>Style kit, feel kit, build and test tools</td></tr>
+<tr><td>Frames per second</td><td>60</td><td>60</td></tr>
+</tbody>
+</table></div>
+<p><strong>The difference is the kits.</strong> The second game only needed its own rules and objects. Everything that makes it look and feel finished was already written. That is the real reason to keep building small games: each one makes the next cheaper.</p><p>It still had two mistakes to fix: two values shared the name "Size", so the screen showed 0.0, and houses blocked the camera. Both took one change each. Games with "tornado" in the name have about 2,600 players between them, mostly realistic storm simulators, so a funny one has room.</p>    <h2 id="feel">3 · Why most first games feel like a picture</h2>
 <p>The first tycoon in this guide worked, but nothing in it reacted. Numbers changed and blocks appeared. A game feels alive when <strong>every action gets an answer</strong>, quickly, in more than one way.</p><div class="tw"><table>
 <thead><tr><th>Moment</th><th>Flat version</th><th>Alive version</th></tr></thead>
 <tbody>
@@ -167,7 +184,7 @@
 <li><strong>Warn before big moments.</strong> Waiting for midnight is half the fun.</li>
 <li><strong>Keep something moving</strong> even when the player does nothing.</li>
 </ul>
-    <h2 id="kit">3 · The feel kit</h2>
+    <h2 id="kit">4 · The feel kit</h2>
 <p>One file of reusable effects is now in the starter at <code>starter/src/client/Feel.luau</code>. It uses only sounds and textures that ship with Roblox, so it works without downloads.</p>
 <pre class="code">local Feel = require(script.Feel)
 
@@ -192,7 +209,7 @@ Feel.sound("tick", 1.4)          -- built-in sound</pre>
 Playtest it, record a short video, and measure frames per second before and
 after. Tell me which moments still feel flat.</pre>
 </div>
-    <h2 id="how">4 · How it is put together</h2>
+    <h2 id="how">5 · How it is put together</h2>
 <div class="tw"><table>
 <thead><tr><th>Part</th><th>Runs on</th><th>Job</th></tr></thead>
 <tbody>
@@ -202,7 +219,7 @@ after. Tell me which moments still feel flat.</pre>
 <tr><td>Saving</td><td>Server</td><td>One server owns a save at a time, so rejoining quickly cannot copy or lose progress</td></tr>
 </tbody>
 </table></div>
-<p>Visitors are decoration, so they exist only on each player's screen and cost the server nothing. Runaways matter, so the server moves them and devices smooth the motion in between.</p>    <h2 id="bugs">5 · What only showed up when it was running</h2>
+<p>Visitors are decoration, so they exist only on each player's screen and cost the server nothing. Runaways matter, so the server moves them and devices smooth the motion in between.</p>    <h2 id="bugs">6 · What only showed up when it was running</h2>
 <p>The editor hid all of these. Two of them were in the style kit this guide had already published, and are now fixed.</p><div class="tw"><table>
 <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
 <tbody>
@@ -213,7 +230,7 @@ after. Tell me which moments still feel flat.</pre>
 <tr><td>Old code kept running</td><td>Studio had not closed the file</td><td>Save, close, build, then open</td></tr>
 </tbody>
 </table></div>
-    <h2 id="measured">6 · What was measured</h2>
+    <h2 id="measured">7 · What was measured</h2>
 <div class="tw"><table>
 <thead><tr><th>Check</th><th>Result</th></tr></thead>
 <tbody>
@@ -226,23 +243,42 @@ after. Tell me which moments still feel flat.</pre>
 </tbody>
 </table></div>
 <div class="note note--warn"><span class="lbl">Not tested yet</span><p>Two or more players, a real phone, saving on live servers, and whether people enjoy it. Frame rate was measured on one Mac, which is faster than most phones.</p></div>
-    <h2 id="next">7 · What would make it better</h2>
+    <h2 id="depth">8 · Adding depth without adding art</h2>
+<p>The first version had eight exhibits that all behaved the same. Giving each a trick made every night different, with no new models.</p><figure class="m">
+<img src="../assets/media/shots/lab-reveal.jpg" width="1200" height="819" style="height:auto" loading="lazy" alt="A new exhibit is revealed with its name and a hint about how it behaves.">
+<figcaption><span class="n">Fig 19.5</span> The hint appears when you unpack it, so midnight is a test of what you remember.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>Exhibit</th><th>Trick</th><th>What the player learns</th></tr></thead>
+<tbody>
+<tr><td>Whispering Urn</td><td>Slow and scared</td><td>How to swing the net</td></tr>
+<tr><td>Hex Crystal</td><td>Needs a second hit</td><td>Keep chasing</td></tr>
+<tr><td>Grinning Idol</td><td>Charges and knocks you back</td><td>Dodge, then strike</td></tr>
+<tr><td>Haunted Mirror</td><td>Blinks away when you get close</td><td>Approach from an angle</td></tr>
+<tr><td>Mumbling Mummy</td><td>Takes three hits</td><td>Choose your target</td></tr>
+<tr><td>Clockwork Raven</td><td>Flies, then lands</td><td>Timing</td></tr>
+<tr><td>Drowned Crown</td><td>Steals your donations</td><td>Collect before midnight</td></tr>
+<tr><td>The Thing in the Jar</td><td>Turns invisible except for its eyes</td><td>Look carefully</td></tr>
+</tbody>
+</table></div>
+<p>The first night is always one slow urn, so new players win before anything gets hard. In testing the first night ended with one catch, and on the second one exhibit got away.</p>    <h2 id="next">9 · What would make it better</h2>
 <ul>
-<li>Sounds chosen for this game. The built-in ones are placeholders.</li>
+<li>Sounds chosen for each game. The built-in ones are placeholders.</li>
 <li>Better models for exhibits, since they are the stars.</li>
-<li>A different behaviour for each exhibit: one hides, one splits in two, one steals coins.</li>
 <li>A reason to visit and help other players at midnight.</li>
-<li>A short first night with a single slow runaway, as a tutorial.</li>
+<li>Real players. Everything here was tested by the agent that made it.</li>
 </ul>
   </main>
   <aside class="onthis" aria-label="On this page">
     <span class="lbl">On this page</span>
     <a href="#what">What was built</a>
+    <a href="#second">Doing it again: Be a Tornado</a>
     <a href="#feel">Why most first games feel like a picture</a>
     <a href="#kit">The feel kit</a>
     <a href="#how">How it is put together</a>
     <a href="#bugs">What only showed up when it was running</a>
     <a href="#measured">What was measured</a>
+    <a href="#depth">Adding depth without adding art</a>
     <a href="#next">What would make it better</a>
   </aside>
 </div>

@@ -62,6 +62,27 @@ LOG = [
                ("missing", "one tester, not published")],
     ),
     dict(
+        id="2026-12-18-build-lab",
+        date="18 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game", "Research"],
+        title="A prototype that moves, and a map of where the gaps are",
+        body=[
+            "An overnight session produced the first two prototypes that feel like games. "
+            "In one, museum exhibits <strong>grow legs and run at midnight</strong>. In the other, "
+            "you are a tornado that eats a town, built in about ten minutes by reusing the kits.",
+            "Alongside them, live data on about 1,700 games shows which themes are crowded or "
+            "nearly empty, and what 428 of those games really charge.",
+            "Running the game also exposed two faults in the style kit published earlier the "
+            "same day. Both are fixed. Nobody else has played it yet.",
+        ],
+        proof=[("pages/19-build-lab.html", "Watch it &rarr;"),
+               ("pages/17-untapped-niches.html", "The gaps &rarr;"),
+               ("pages/18-getting-players.html", "Getting players &rarr;"),
+               ("pages/20-what-top-games-sell.html", "Real prices &rarr;"),
+               ("missing", "one tester, not published")],
+    ),
+    dict(
         id="2026-12-18-art-styles",
         date="18 Dec 2026",
         status="ok",

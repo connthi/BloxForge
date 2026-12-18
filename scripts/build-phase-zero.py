@@ -257,6 +257,7 @@ def main() -> None:
     <a href="17-untapped-niches.html"><span class="dot"></span>17 &#183; Untapped niches</a>
     <a href="18-getting-players.html"><span class="dot"></span>18 &#183; Getting players</a>
     <a href="19-build-lab.html"><span class="dot"></span>19 &#183; The build lab</a>
+    <a href="20-what-top-games-sell.html"><span class="dot"></span>20 &#183; What top games sell</a>
 
     <div class="grp">Get started</div>
     <a href="01-strategy.html"><span class="dot"></span>01 &#183; Strategy</a>

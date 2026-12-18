@@ -50,6 +50,10 @@ PAGES: list[dict] = [
          kicker="Chapter 19", title="The Build Lab",
          desc="How to make a Roblox game feel interactive: a playable prototype, a reusable game feel kit, and every bug that only showed up in a running game."),
 
+    dict(path="pages/20-what-top-games-sell.html", group="Start", label="20 &#183; What top games sell",
+         kicker="Chapter 20", title="What Top Games Sell",
+         desc="Real game pass prices from 428 live Roblox games: what the top earners sell, how much they charge, and a starting shop for a small tycoon."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),
