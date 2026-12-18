@@ -7,12 +7,10 @@ the full agent setup already in place.
 cp -r starter/ ~/projects/my-game
 cd ~/projects/my-game
 git init && git add . && git commit -m "chore: project skeleton"
-mkdir -p src/server/Services src/client/Controllers src/shared/Config src/shared/Modules src/shared/Remotes packages
 claude
 ```
 
-Then, in Claude Code, run prompt **P08** from Chapter 04 to bootstrap the source
-tree, and **P09** to build the data layer.
+Then, in Claude Code, run prompt **P09** from Chapter 04 to build the data layer.
 
 ## What's here
 
@@ -27,6 +25,20 @@ tree, and **P09** to build the data layer.
 - `docs/features/_TEMPLATE.md` — per-feature spec template
 - `docs/sessions/_TEMPLATE.md` — session report template
 - `default.project.json` — Rojo mapping
+
+## It already runs
+
+`src/` holds a small tycoon: claim a plot, collect, buy five machines, rebirth.
+
+```bash
+python3 tools/build_place.py
+```
+
+Open `build/game.rbxlx` in Roblox Studio and press Play. Nothing to install
+beyond Python and Studio. All the numbers are in `src/shared/Config`.
+
+**Progress is not saved yet.** Replace `src/server/Profiles.luau` with
+ProfileStore (prompt P09) before you publish.
 
 ## First things to edit
 

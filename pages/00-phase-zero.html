@@ -41,6 +41,7 @@
         <span class="jump-h">Start</span>
         <a href="../index.html">Build log</a>
         <a href="../pages/00-phase-zero.html" aria-current="page">Phase 0 setup</a>
+        <a href="../pages/14-fast-path.html">14 &#183; Fast path</a>
       </div>
       <div class="jump-col">
         <span class="jump-h">Get started</span>
@@ -82,6 +83,7 @@
   <nav class="rail" aria-label="Chapters">
     <div class="grp">Before you build</div>
     <a href="00-phase-zero.html" aria-current="page"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
 
     <div class="grp">Get started</div>
     <a href="01-strategy.html"><span class="dot"></span>01 &#183; Strategy</a>
@@ -110,7 +112,7 @@
     <div class="progress">
       <span class="lbl">Phase 0 complete</span>
       <div class="bar"><i data-rail-bar></i></div>
-      <span class="lbl" style="margin-top:8px;display:block" data-rail-count>0 of 49</span>
+      <span class="lbl" style="margin-top:8px;display:block" data-rail-count>0 of 50</span>
     </div>
   </nav>
 
@@ -118,12 +120,12 @@
     <div class="crumb">Phase 0 &#183; before the first game</div>
     <h1>Setup checklist</h1>
     <p class="standfirst">
-      Not documentation &#8212; accounts, channels, boundaries and decisions. 49 items, sorted by
+      Not documentation &#8212; accounts, channels, boundaries and decisions. 50 items, sorted by
       whether they block you, wait on someone else, or can happen while you build.
     </p>
 
     <div class="ck-progress">
-      <span class="count" data-count>0 / 49</span>
+      <span class="count" data-count>0 / 50</span>
       <div class="bar"><i data-bar></i></div>
       <span class="blockers" data-blockers></span>
       <button class="ck-reset" type="button" data-reset>Reset</button>
@@ -132,7 +134,7 @@
     <div class="note note--warn">
       <span class="lbl">Read this first</span>
       <p><strong>Setup is the most comfortable way to avoid shipping.</strong> This list is real, but only
-      <strong>23 of the 49</strong> genuinely cannot be deferred &#8212; the ones that block the
+      <strong>24 of the 50</strong> genuinely cannot be deferred &#8212; the ones that block the
       build, plus the ones sitting in someone else's queue. Everything else runs alongside building. If
       Phase 0 is still going in October, it stopped being setup.</p>
     </div>
@@ -157,6 +159,7 @@
     <ul class="ck" data-section="accounts">
       <li data-when="go"><input type="checkbox" id="accounts-2fa" data-key="accounts-2fa"><span><label class="t" for="accounts-2fa">2FA on the Roblox account</label><span class="w">Authenticator app, not SMS. This account will hold real money and SIM-swap is the common attack.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>
       <li data-when="queue"><input type="checkbox" id="accounts-agever" data-key="accounts-agever"><span><label class="t" for="accounts-agever">Age / ID verification</label><span class="w">Gates DevEx payouts and the higher verified-18+ earning rate. Can take days. Start it long before you need it.</span></span><span class="meta"><span class="tagx queue">queues</span><span class="who">you</span></span></li>
+      <li data-when="queue"><input type="checkbox" id="accounts-publish-gate" data-key="accounts-publish-gate"><span><label class="t" for="accounts-publish-gate">Qualify to reach under-16 players</label><span class="w">A new game starts with 16+ only. Younger players need 2FA, ID or age check, the full maturity questionnaire, a refundable 1,000 Robux (or two months of Plus or Premium) and an evaluation period. Checked 18 Dec 2026.</span></span><span class="meta"><span class="tagx queue">queues</span><span class="who">you</span></span></li>
       <li data-when="go"><input type="checkbox" id="accounts-devex-req" data-key="accounts-devex-req"><span><label class="t" for="accounts-devex-req">Re-check DevEx requirements</label><span class="w">Minimums, eligibility and rates change. Verify against Roblox's own page before planning around any number in this guide.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>
       <li data-when="oneway"><input type="checkbox" id="accounts-topology" data-key="accounts-topology"><span><label class="t" for="accounts-topology">Account topology decision</label><span class="w">Games publish under the group; the Creator Store sells from an individual account only. Pick the split before anything is published.</span></span><span class="meta"><span class="tagx oneway">one-way</span><span class="who">you</span></span></li>
       <li data-when="go"><input type="checkbox" id="accounts-group" data-key="accounts-group"><span><label class="t" for="accounts-group">Create the Roblox group</label><span class="w">100 Robux. Professional home for the games, scoped collaborator permissions, and a growth channel in its own right.</span></span><span class="meta"><span class="tagx go">do now</span><span class="who">you</span></span></li>

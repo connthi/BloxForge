@@ -41,6 +41,7 @@
         <span class="jump-h">Start</span>
         <a href="../index.html">Build log</a>
         <a href="../pages/00-phase-zero.html">Phase 0 setup</a>
+        <a href="../pages/14-fast-path.html">14 &#183; Fast path</a>
       </div>
       <div class="jump-col">
         <span class="jump-h">Get started</span>
@@ -83,6 +84,7 @@
   <nav class="rail" aria-label="Chapters">
     <div class="grp">Before you build</div>
     <a href="00-phase-zero.html"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
     <div class="grp">Get started</div>
     <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
     <a href="02-setup.html" aria-current="page"><span class="dot"></span>02 · Stack &amp; Setup</a>
@@ -122,7 +124,7 @@
     </p>
 
     <div class="verified">
-      <span><b>Sourced</b> 9 Aug 2026 against Roblox's official MCP documentation</span>
+      <span><b>Checked</b> 18 Dec 2026 against Roblox's official MCP and Script Sync pages</span>
       <span class="unver">Not yet run end to end on a real machine</span>
     </div>
 
@@ -137,6 +139,15 @@
         communicates over <strong>stdio</strong> — there is no TCP port to check. Section 5 below is
         the corrected procedure.
       </p>
+    </div>
+
+    <div class="note note--warn">
+      <span class="lbl">Updated 18 Dec 2026</span>
+      <p>Three things changed. <strong>There is now a shorter route</strong> that skips Rojo to begin with:
+      see <a href="14-fast-path.html">The Fast Path</a>. The built-in MCP server can now playtest by itself
+      (start and stop Play, read the console, take screenshots, walk the character, generate meshes); every
+      tool call needs a <code>studio_id</code>, which <code>list_roblox_studios</code> returns. And
+      Studio's own <strong>Script Sync</strong> left beta on 17 June 2026, which this chapter had missed.</p>
     </div>
 
     <!-- ---------- 1 ---------- -->
@@ -382,17 +393,23 @@ Tell me which tools you called. If the tools are not available, say so instead o
         <em>Rojo</em> and <em>Luau Language Server</em>. The Rojo extension can install the CLI and the
         Studio plugin for you, which is the least painful route.</li>
       <li><b>Or install the CLI manually</b>
-        <pre class="code"># macOS
-brew install rojo
-
-# Windows
-winget install Rojo.Rojo</pre>
+        <pre class="code"># Rokit pins tool versions per project: github.com/rojo-rbx/rokit
+rokit init
+rokit add rojo-rbx/rojo</pre>
         Verify with <code>rojo --version</code>.</li>
       <li><b>Install the Rojo Studio plugin</b>
         Via the VS Code extension, or in Studio: Toolbox → Plugins → search "Rojo" → Install.</li>
       <li><b>Start the server and connect</b>
         Run <code>rojo serve</code>, then open the Rojo panel in Studio and hit Connect.</li>
     </ol>
+
+    <div class="note">
+      <span class="lbl">Rojo or Script Sync?</span>
+      <p>Script Sync (right-click a folder in Explorer → <em>Sync to…</em>) mirrors scripts and folders to
+      <code>.luau</code> files with no install. It syncs only scripts, not parts or UI, and it is not a build
+      tool. Rojo is still the choice when the files should be the whole project, or you want Wally packages.
+      <a href="https://devforum.roblox.com/t/full-release-studio-script-sync/4688454">Announcement</a>.</p>
+    </div>
 
     <!-- ---------- 7 ---------- -->
     <h2 id="verify">7 · The verification gauntlet</h2>

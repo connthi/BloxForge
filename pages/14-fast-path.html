@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 · The Fast Path — BLOXFORGE</title>
+<meta name="description" content="The shortest route from nothing to a playable Roblox game built by an AI agent, plus what changed between August and December 2026.">
+<!-- share:start -->
+<link rel="canonical" href="https://connthi.github.io/BloxForge/pages/14-fast-path.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BLOXFORGE">
+<meta property="og:title" content="The Fast Path">
+<meta property="og:description" content="The shortest route from nothing to a playable Roblox game built by an AI agent, and what changed between August and December 2026.">
+<meta property="og:url" content="https://connthi.github.io/BloxForge/pages/14-fast-path.html">
+<meta property="og:image" content="https://connthi.github.io/BloxForge/assets/og/14-fast-path.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Fast Path">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Fast Path">
+<meta name="twitter:description" content="The shortest route from nothing to a playable Roblox game built by an AI agent, and what changed between August and December 2026.">
+<meta name="twitter:image" content="https://connthi.github.io/BloxForge/assets/og/14-fast-path.png">
+<meta name="theme-color" content="#1C1A17">
+<!-- share:end -->
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
+</head>
+<body data-assets="../assets/">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">&#8592; Build log</a>
+  <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
+  <details class="jump">
+    <summary aria-label="Jump to any page">All pages</summary>
+    <div class="jump-panel">
+      <div class="jump-col">
+        <span class="jump-h">Start</span>
+        <a href="../index.html">Build log</a>
+        <a href="../pages/00-phase-zero.html">Phase 0 setup</a>
+        <a href="../pages/14-fast-path.html" aria-current="page">14 &#183; Fast path</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Get started</span>
+        <a href="../pages/01-strategy.html">01 &#183; Strategy</a>
+        <a href="../pages/02-setup.html">02 &#183; Stack &amp; Setup</a>
+        <a href="../pages/03-vibecoding.html">03 &#183; Vibecoding</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Build</span>
+        <a href="../pages/05-games.html">05 &#183; Game concepts</a>
+        <a href="../pages/06-timeline.html">06 &#183; 52-week timeline</a>
+        <a href="../pages/13-idea-bank.html">13 &#183; Idea bank</a>
+        <a href="../pages/10-luau.html">10 &#183; Luau for reviewers</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Reference</span>
+        <a href="../pages/04-prompts.html">04 &#183; Prompt library</a>
+        <a href="../pages/12-resources.html">12 &#183; Resources</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Business</span>
+        <a href="../pages/07-monetization.html">07 &#183; Money</a>
+        <a href="../pages/08-growth.html">08 &#183; Growth</a>
+        <a href="../pages/09-backend.html">09 &#183; The product</a>
+        <a href="../pages/11-costs.html">11 &#183; Costs</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Tools</span>
+        <a href="../tools/concept-scorer.html">Concept scorer</a>
+        <a href="../tools/robux-calculator.html">Robux &#8594; dollars</a>
+        <a href="../tools/loot-simulator.html">Loot simulator</a>
+      </div>
+    </div>
+  </details>
+</header>
+
+<div class="shell">
+
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Before you build</div>
+    <a href="00-phase-zero.html"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html" aria-current="page"><span class="dot"></span>14 &#183; The fast path</a>
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="grp">Tools</div>
+    <a href="../tools/robux-calculator.html"><span class="dot"></span>Robux &#8594; dollars</a>
+    <a href="../tools/loot-simulator.html"><span class="dot"></span>Loot simulator</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 14 · start here</div>
+    <h1>The Fast Path</h1>
+    <p class="standfirst">The shortest route from nothing to a playable game that an agent can keep
+    building, and what changed between August and December 2026. If you only read one page, read this.</p>
+
+    <div class="verified">
+      <span><b>Checked</b> 18 Dec 2026 against the linked sources</span>
+      <span class="unver">Starter game tested on GitHub, not yet run in Studio</span>
+    </div>
+
+    <h2 id="route">1 · The easiest way to make a generic game</h2>
+    <p>Do not start from an empty baseplate and a prompt. Start from a small game that already works,
+    kept as text files, and have the agent change it. The <code>starter/</code> folder is that game: a
+    tycoon where you claim a plot, collect, buy five machines and rebirth.</p>
+<pre class="code">cp -r starter ~/my-game
+cd ~/my-game
+git init && git add . && git commit -m "start"
+python3 tools/build_place.py</pre>
+    <p>Open <code>build/game.rbxlx</code> in Studio and press Play. There is nothing to install beyond
+    Python and Studio: no Rojo, no package manager, no plugins.</p>
+    <p>Why a tycoon: the loop needs no custom art, every number sits in one config file, and every action
+    is a server-side touch on a pad, so there are no RemoteEvents for an exploiter to call.</p>
+
+<div class="tw"><table>
+<thead><tr><th>Route</th><th>Good for</th><th>Cost</th></tr></thead>
+<tbody>
+<tr><td>Files + build script (above)</td><td>First playable version. Diffable, testable without Studio.</td><td>Reopen the file after each build. Anything hand-built in Studio is lost.</td></tr>
+<tr><td>Studio MCP only</td><td>Trying ideas, building scenery, generating meshes.</td><td>Work lives in a binary place file: hard to review, undo or reuse.</td></tr>
+<tr><td>Files + Rojo or Script Sync</td><td>Daily work once the game has a saved place.</td><td>One more thing to set up. Script Sync carries scripts only.</td></tr>
+</tbody>
+</table></div>
+
+    <h2 id="agent">2 · Give the agent eyes</h2>
+    <ol class="steps">
+      <li><b>In Studio</b> Assistant → … → Manage MCP Servers → turn on <em>Enable Studio as MCP server</em>.</li>
+      <li><b>Connect Claude Code</b> Use Quick connect in the same panel, or:
+<pre class="code">claude mcp add Roblox_Studio -- /Applications/RobloxStudio.app/Contents/MacOS/StudioMCP</pre></li>
+      <li><b>Check</b> Run <code>/mcp</code> in a new session. Roblox_Studio should be listed with tools.</li>
+    </ol>
+    <p>The <a href="https://create.roblox.com/docs/studio/mcp">current tool list</a> covers more than it did:
+    <code>start_stop_play</code>, <code>get_console_output</code>, <code>screen_capture</code>,
+    <code>character_navigation</code>, keyboard and mouse input, <code>execute_luau</code>,
+    <code>generate_mesh</code>, <code>generate_material</code> and <code>insert_asset</code>. Call
+    <code>list_roblox_studios</code> first: every other call needs a <code>studio_id</code>.</p>
+    <p>Connect only clients you trust. The server can read and change any place you can open.</p>
+
+    <div class="prompt">
+      <div class="head"><span class="id">F01</span><span class="lbl">First change</span><button class="copy" type="button">Copy</button></div>
+      <pre>Read CLAUDE.md and src/shared/Config first.
+
+Re-theme this tycoon as [THEME]: machine names, colours, prices and the text
+players see. Do not add systems.
+
+Then:
+1. python3 tools/build_place.py
+2. python3 tools/test_game.py   (if luau is installed; say if it is not)
+3. If the Studio MCP tools are connected: list_roblox_studios, start_stop_play,
+   get_console_output, screen_capture. Walk onto the pads with
+   character_navigation.
+
+Report what you observed. Say plainly what you could not test.</pre>
+    </div>
+
+    <h2 id="publish">3 · Publishing: the part that changed most</h2>
+    <p>New games no longer reach everyone by default.</p>
+<div class="tw"><table>
+<thead><tr><th>To reach</th><th>You need</th></tr></thead>
+<tbody>
+<tr><td>Yourself and collaborators</td><td>Nothing. New games are private.</td></tr>
+<tr><td>Players 16+</td><td>An account at least 2 days old, an age check (facial estimate or government ID), and the first maturity question answered.</td></tr>
+<tr><td>Under-16s</td><td>All of the above, plus identity verification, 2-Step Verification, the full questionnaire with a Minimal, Mild or Moderate rating, a refundable 1,000 Robux per game <em>or</em> two months of Roblox Plus or Premium, and passing an evaluation: 100 unique plays by highly engaged age-checked users within 60 days.</td></tr>
+</tbody>
+</table></div>
+
+    <p>Roblox Kids (ages 5–8) shows Minimal and Mild games; Select (9–15) also shows Moderate. Sources:
+    <a href="https://create.roblox.com/docs/production/publishing/kids-and-select">Kids and Select</a>,
+    <a href="https://create.roblox.com/docs/production/publishing/publish-games-and-places">publishing</a>.
+    Roblox's two pages describe the fee refund differently, so read both before paying.</p>
+    <p><strong>Before you publish the starter:</strong> it does not save progress. Replace
+    <code>src/server/Profiles.luau</code> with ProfileStore (prompt P09).</p>
+
+    <h2 id="changed">4 · What changed since August</h2>
+<div class="tw"><table>
+<thead><tr><th>Change</th><th>What it means for you</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Publishing is gated by age and, for under-16s, a fee and an evaluation</td><td>Plan the launch audience as 16+ first</td><td><a href="https://create.roblox.com/docs/production/publishing/kids-and-select">docs</a></td></tr>
+<tr><td>Roblox Wallet; DevEx ends in the US mid-2027</td><td>Daily dollar payouts, 18+ US sole proprietors first</td><td><a href="https://create.roblox.com/docs/production/monetization/wallet">docs</a></td></tr>
+<tr><td>Paid random items need numeric odds and region checks</td><td>Skip eggs and crates in a first game</td><td><a href="https://devforum.roblox.com/t/clarifying-requirements-for-paid-random-items/4654622">May 2026</a></td></tr>
+<tr><td>Script Sync left beta</td><td>External editing without Rojo</td><td><a href="https://devforum.roblox.com/t/full-release-studio-script-sync/4688454">June 2026</a></td></tr>
+<tr><td>MCP server can playtest and generate assets</td><td>The agent can check its own work</td><td><a href="https://create.roblox.com/docs/studio/mcp">docs</a></td></tr>
+<tr><td>Roadmap: pre-publish testing with 10 friends, scene generation, NPC behaviour, push notifications, pre-roll ads</td><td>Do not plan around these until they ship</td><td><a href="https://devforum.roblox.com/t/rdc26-what-we-announced/4865880">RDC, Sept 2026</a></td></tr>
+<tr><td>Claude Code commands merged into skills</td><td>Old command files still work</td><td><a href="https://code.claude.com/docs/en/skills">docs</a></td></tr>
+</tbody>
+</table></div>
+
+    <h2 id="unchecked">5 · Not re-checked in December</h2>
+    <p>Treat these as August figures: ad costs and click-through benchmarks (Chapter 8), third-party
+    marketplace fees and prices (Chapter 9), genre demand scores (Chapters 5 and 13), and the learning and
+    community links (Chapter 12).</p>
+    <p>Also untested: the starter game in Studio itself, and the MCP connection on a real machine. The
+    automated test stands in a fake for Roblox, so it checks the game's rules, not how anything looks,
+    collides or feels. Press Play before trusting it.</p>
+  </main>
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#route">The easiest way</a>
+    <a href="#agent">Give the agent eyes</a>
+    <a href="#publish">Publishing</a>
+    <a href="#changed">What changed</a>
+    <a href="#unchecked">Not re-checked</a>
+  </aside>
+</div>
+
+<script src="../assets/js/media.js"></script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

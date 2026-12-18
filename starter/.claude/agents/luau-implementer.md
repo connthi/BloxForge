@@ -4,7 +4,7 @@ description: >
   Writes production Luau from an approved architectural plan. Use after
   roblox-architect has produced a plan and the user has approved it. Implements
   exactly the approved scope, nothing more.
-tools: Read, Write, Edit, Bash, Grep, Glob
+tools: Read, Write, Edit, Bash, Grep, Glob, mcp__Roblox_Studio__*
 model: sonnet
 ---
 

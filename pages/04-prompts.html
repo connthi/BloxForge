@@ -41,6 +41,7 @@
         <span class="jump-h">Start</span>
         <a href="../index.html">Build log</a>
         <a href="../pages/00-phase-zero.html">Phase 0 setup</a>
+        <a href="../pages/14-fast-path.html">14 &#183; Fast path</a>
       </div>
       <div class="jump-col">
         <span class="jump-h">Get started</span>
@@ -82,6 +83,7 @@
   <nav class="rail" aria-label="Chapters">
     <div class="grp">Before you build</div>
     <a href="00-phase-zero.html"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
     <div class="grp">Get started</div>
     <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
     <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
@@ -507,6 +509,9 @@ client view stays in sync, no way for the client to mutate it.</pre>
 - A reveal presentation: suspense build, rarity-appropriate effect,
   and a skip option for players who've done it a thousand times
 - Recent-drops feed showing rare pulls by other players in the server
+- If any pull can be paid for, even indirectly: show numeric odds totalling
+  100% before purchase, update them when luck applies, make every outcome
+  give something, and gate with PolicyService ArePaidRandomItemsRestricted
 
 Acceptance: distribution over 10,000 simulated rolls matches configured
 weights within tolerance — actually run this simulation and show me the

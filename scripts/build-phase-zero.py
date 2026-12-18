@@ -52,6 +52,7 @@ SECTIONS: list[dict] = [
         "items": [
             ("2fa", "2FA on the Roblox account", "Authenticator app, not SMS. This account will hold real money and SIM-swap is the common attack.", "go", "you"),
             ("agever", "Age / ID verification", "Gates DevEx payouts and the higher verified-18+ earning rate. Can take days. Start it long before you need it.", "queue", "you"),
+            ("publish-gate", "Qualify to reach under-16 players", "A new game starts with 16+ only. Younger players need 2FA, ID or age check, the full maturity questionnaire, a refundable 1,000 Robux (or two months of Plus or Premium) and an evaluation period. Checked 18 Dec 2026.", "queue", "you"),
             ("devex-req", "Re-check DevEx requirements", "Minimums, eligibility and rates change. Verify against Roblox's own page before planning around any number in this guide.", "go", "you"),
             ("topology", "Account topology decision", "Games publish under the group; the Creator Store sells from an individual account only. Pick the split before anything is published.", "oneway", "you"),
             ("group", "Create the Roblox group", "100 Robux. Professional home for the games, scoped collaborator permissions, and a growth channel in its own right.", "go", "you"),
@@ -250,6 +251,7 @@ def main() -> None:
   <nav class="rail" aria-label="Chapters">
     <div class="grp">Before you build</div>
     <a href="00-phase-zero.html" aria-current="page"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
 
     <div class="grp">Get started</div>
     <a href="01-strategy.html"><span class="dot"></span>01 &#183; Strategy</a>

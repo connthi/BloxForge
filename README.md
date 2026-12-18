@@ -10,7 +10,7 @@ other developers.
 
 ---
 
-## The twelve chapters
+## The chapters
 
 | # | Chapter | What it covers |
 |---|---------|----------------|
@@ -26,10 +26,17 @@ other developers.
 | 10 | [Luau for Reviewers](pages/10-luau.html) | 90-minute primer to review agent code competently |
 | 11 | [Costs & Budget](pages/11-costs.html) | Every line item, three tiers, ad break-even |
 | 12 | [Resource Library](pages/12-resources.html) | Every link and every source |
+| 13 | [The Idea Bank](pages/13-idea-bank.html) | Scored game concepts |
+| 14 | [The Fast Path](pages/14-fast-path.html) | Shortest route to a playable game, and what changed by December 2026 |
 
 ---
 
 ## Start here
+
+**Fastest:** [Chapter 14, The Fast Path](pages/14-fast-path.html). `starter/` is a
+working tycoon: `python3 tools/build_place.py`, open the file, press Play.
+
+The long way:
 
 1. Read **Chapter 01** end to end (~20 min). Decide if you're in.
 2. Work through **Chapter 02** (~3 hours). Don't skip the git section.
@@ -80,7 +87,7 @@ skeleton with the full agent setup in place.
 
 Rates, algorithms and platform rules change — the DevEx rate moved in 2025, an
 18+ rate arrived in June 2026, cross-game sales were disabled in May 2026.
-Everything in here was compiled **August 2026**.
+Compiled **August 2026**; platform rules re-checked **18 Dec 2026** (Chapter 14 lists what was not).
 
 When something changes, fix it and commit. Chapter 12 lists every source so you
 can verify figures against the primary reference.

@@ -38,6 +38,23 @@ This is a business requirement, not a style preference.
   seen it work.
 - Commit at every working checkpoint with a conventional commit message.
 
+## Working in this repo
+- Build the place file: `python3 tools/build_place.py` (writes build/game.rbxlx).
+- Test the rules without Studio: `python3 tools/test_game.py` (needs `luau`).
+- With Studio MCP connected: call `list_roblox_studios` first (every call needs
+  a `studio_id`), then `start_stop_play`, `get_console_output`,
+  `screen_capture` and `character_navigation` to playtest what you changed.
+- The place file is generated. Anything built by hand in Studio is lost on the
+  next build, so the map is made by code in src/.
+
+## Roblox rules that affect design
+- Paid random items (eggs, crates, spins): show numeric odds that total 100%
+  before purchase, and gate with PolicyService
+  `ArePaidRandomItemsRestricted`. Ask me before adding one.
+- No playable or simulated gambling.
+- Keep content at Minimal or Mild unless I say otherwise: higher ratings lose
+  the youngest players.
+
 ## Naming
 - Modules and files: PascalCase (EconomyService.luau)
 - Functions and locals: camelCase

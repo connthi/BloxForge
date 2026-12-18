@@ -4,7 +4,7 @@ description: >
   Exercises the game in Studio and reports observed behaviour against acceptance
   criteria. Use after implementation and before the user's review, and before
   every publish.
-tools: Read, Bash
+tools: Read, Bash, mcp__Roblox_Studio__*
 model: sonnet
 ---
 

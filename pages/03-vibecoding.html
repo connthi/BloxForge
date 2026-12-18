@@ -41,6 +41,7 @@
         <span class="jump-h">Start</span>
         <a href="../index.html">Build log</a>
         <a href="../pages/00-phase-zero.html">Phase 0 setup</a>
+        <a href="../pages/14-fast-path.html">14 &#183; Fast path</a>
       </div>
       <div class="jump-col">
         <span class="jump-h">Get started</span>
@@ -82,6 +83,7 @@
   <nav class="rail" aria-label="Chapters">
     <div class="grp">Before you build</div>
     <a href="00-phase-zero.html"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
     <div class="grp">Get started</div>
     <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
     <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
@@ -367,7 +369,7 @@ description: >
   Writes production Luau from an approved architectural plan. Use after
   roblox-architect has produced a plan and the user has approved it.
   Implements exactly the approved scope, nothing more.
-tools: Read, Write, Edit, Bash, Grep, Glob, mcp__roblox-studio__*
+tools: Read, Write, Edit, Bash, Grep, Glob, mcp__Roblox_Studio__*
 model: sonnet
 ---
 
@@ -445,7 +447,7 @@ description: >
   Exercises the game in Studio and reports observed behaviour against
   acceptance criteria. Use after implementation and before the user's
   review, and before every publish.
-tools: Read, Bash, mcp__roblox-studio__*
+tools: Read, Bash, mcp__Roblox_Studio__*
 model: sonnet
 ---
 
@@ -515,6 +517,7 @@ have with your answers to them.
 <!-- ================= -->
 <section id="commands">
 <h2>6 · Custom slash commands</h2>
+<div class="note note--warn"><span class="lbl">Updated 18 Dec 2026</span><p>Claude Code has since merged custom commands into <a href="https://code.claude.com/docs/en/skills">skills</a>. The files below still work. Two fixes to the earlier version of this chapter: the Studio tools are named <code>mcp__Roblox_Studio__*</code> (matching the server name in Roblox's config), and the guard hook now exits 2, because a hook that exits 0 never shows Claude its warning.</p></div>
 
 <p>Slash commands are just markdown files in <code>.claude/commands/</code>. They turn a five-paragraph instruction you'd otherwise retype into one word. These four cover most of the year.</p>
 
@@ -653,24 +656,26 @@ mkdir -p docs/sessions
 echo "Auto-capture written to $OUT"</code></pre>
 
 <pre class="code" data-label=".claude/scripts/guard.sh"><code>#!/usr/bin/env bash
-# Cheap tripwires. Warns loudly about the rules that matter most.
+# Cheap tripwires. Warns about the rules that matter most.
+# Exits 2 when it finds something: Claude Code only shows a PostToolUse hook's
+# stderr to Claude on exit 2. On exit 0 the warning is silently dropped.
 set -uo pipefail
+found=0
+warn() { echo "WARNING: $1" &gt;&amp;2; found=1; }
 
-# deprecated globals
-if grep -rEn "(^|[^.a-zA-Z])(wait|spawn|delay)\(" src --include=*.luau -q 2>/dev/null; then
-  echo "WARNING: deprecated wait/spawn/delay found — use task.* instead" >&2
+if grep -rEq "(^|[^.:_a-zA-Z0-9])(wait|spawn|delay)\(" src --include='*.luau' 2&gt;/dev/null; then
+  warn "deprecated wait/spawn/delay found: use task.* instead"
 fi
 
-# missing strict mode
-for f in $(find src -name "*.luau" 2>/dev/null); do
-  head -1 "$f" | grep -q '^--!strict' || echo "WARNING: $f missing --!strict" >&2
-done
+while IFS= read -r f; do
+  head -1 "$f" | grep -q '^--!strict' || warn "$f is missing --!strict"
+done &lt; &lt;(find src -name '*.luau' 2&gt;/dev/null)
 
-# raw datastore access outside the data layer
-if grep -rn "DataStoreService" src --include=*.luau 2>/dev/null | grep -v "Services/DataService" -q; then
-  echo "WARNING: raw DataStoreService outside the data layer" >&2
+if grep -rn "DataStoreService" src --include='*.luau' 2&gt;/dev/null | grep -qv "Services/DataService"; then
+  warn "raw DataStoreService outside the data layer"
 fi
 
+[ "$found" -eq 0 ] || exit 2
 exit 0</code></pre>
 
 <h3>The session report template</h3>
