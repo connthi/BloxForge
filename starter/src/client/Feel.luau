@@ -41,7 +41,8 @@ local SOUNDS = {
 local bits = Instance.new("Folder")
 bits.Name = "FeelBits"
 bits.Parent = workspace
-local flying: { { part: BasePart, velocity: Vector3, spin: Vector3, ends: number } } = {}
+type Bit = { part: Part, velocity: Vector3, spin: Vector3, ends: number }
+local flying: { Bit } = {}
 
 function Feel.spring(value: number, speed: number?, damping: number?): Spring
 	local spring = {
