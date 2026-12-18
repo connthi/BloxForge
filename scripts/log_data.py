@@ -79,7 +79,7 @@ LOG = [
             "This page is now generated from a data file for the same reason. The entry "
             "below saying the first game was undecided had already been false for a day.",
         ],
-        proof=[("../BloxForge-site/scripts/check-freshness.py", "check-freshness.py"),
+        proof=[("scripts/check-freshness.py", "check-freshness.py"),
                ("done", "3 dated claims tracked, 25 rate references indexed")],
     ),
     dict(
