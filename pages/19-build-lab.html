@@ -164,7 +164,33 @@
 <tr><td>Frames per second</td><td>60</td><td>60</td></tr>
 </tbody>
 </table></div>
-<p><strong>The difference is the kits.</strong> The second game only needed its own rules and objects. Everything that makes it look and feel finished was already written. That is the real reason to keep building small games: each one makes the next cheaper.</p><p>It still had two mistakes to fix: two values shared the name "Size", so the screen showed 0.0, and houses blocked the camera. Both took one change each. Games with "tornado" in the name have about 2,600 players between them, mostly realistic storm simulators, so a funny one has room.</p>    <h2 id="feel">3 · Why most first games feel like a picture</h2>
+<p><strong>The difference is the kits.</strong> The second game only needed its own rules and objects. Everything that makes it look and feel finished was already written. That is the real reason to keep building small games: each one makes the next cheaper.</p><p>It still had two mistakes to fix: two values shared the name "Size", so the screen showed 0.0, and houses blocked the camera. Both took one change each. Games with "tornado" in the name have about 2,600 players between them, mostly realistic storm simulators, so a funny one has room.</p>    <h2 id="third">3 · A third kind: Night Motel</h2>
+<p>The first two are bright and busy. The third is the opposite: first person, sitting still, and all about people. You run the night desk. Some guests are not human, and you have four ways to find out before handing over a key.</p><figure class="m">
+<video controls muted loop playsinline preload="metadata" poster="../assets/media/shots/lab-motel.jpg" style="height:auto" aria-label="A guest at a motel desk. A torch makes its eyes glow red, and when refused it stretches its neck and lunges."><source src="../assets/media/clips/night-motel.mp4" type="video/mp4"></video>
+<figcaption><span class="n">Fig 19.5</span> Twenty-one seconds, with one mild jump scare. No sound.</figcaption>
+</figure>
+<div class="tw"><table>
+<thead><tr><th>Tool</th><th>People</th><th>Not people</th></tr></thead>
+<tbody>
+<tr><td>Check the ID</td><td>The face matches</td><td>Someone else is in the photo</td></tr>
+<tr><td>Torch</td><td>Normal eyes</td><td>They glow red</td></tr>
+<tr><td>Look down</td><td>Shoes</td><td>Hooves</td></tr>
+<tr><td>Ring the bell</td><td>They glance at it</td><td>No reaction at all</td></tr>
+</tbody>
+</table></div>
+<p>Every guest is put together at random from skin, hair, clothes, hats, glasses and beards, so there is always a new face without anyone drawing one. It worked on the first run. The one fix needed was the lighting, which washed faces out so badly that real people failed their own ID check.</p>    <h2 id="choose">4 · Which one to make</h2>
+<div class="tw"><table>
+<thead><tr><th></th><th>Cursed Museum</th><th>Be a Tornado</th><th>Night Motel</th></tr></thead>
+<tbody>
+<tr><td>In one line</td><td>Your exhibits escape at midnight</td><td>Eat a town</td><td>Spot the guest who is not human</td></tr>
+<tr><td>Room in the market</td><td>Very open: 356 players in all museum games</td><td>Open: about 2,600, mostly realistic</td><td>Busy but growing: anomaly games have about 71,000</td></tr>
+<tr><td>Worth filming</td><td>Midnight, every two minutes</td><td>Houses being torn apart</td><td>The neck. The odd things they say</td></tr>
+<tr><td>Reasons to come back</td><td>Strongest: a place you own and improve</td><td>Weakest so far: rounds reset</td><td>Medium: new tells each night</td></tr>
+<tr><td>Ways to earn</td><td>Strongest: follows proven tycoon passes</td><td>Upgrades and storm looks</td><td>Weakest: few natural things to sell</td></tr>
+<tr><td>Work left</td><td>Medium</td><td>Least</td><td>Medium, needs a lot of writing</td></tr>
+</tbody>
+</table></div>
+<p><strong>Recommendation: the museum.</strong> It has the emptiest market, the best reason to return, and the clearest way to earn. The tornado is the best quick launch if the goal is to practise publishing first. This is a judgement, and ten strangers playing each one would be worth more than it.</p>    <h2 id="feel">5 · Why most first games feel like a picture</h2>
 <p>The first tycoon in this guide worked, but nothing in it reacted. Numbers changed and blocks appeared. A game feels alive when <strong>every action gets an answer</strong>, quickly, in more than one way.</p><div class="tw"><table>
 <thead><tr><th>Moment</th><th>Flat version</th><th>Alive version</th></tr></thead>
 <tbody>
@@ -184,7 +210,7 @@
 <li><strong>Warn before big moments.</strong> Waiting for midnight is half the fun.</li>
 <li><strong>Keep something moving</strong> even when the player does nothing.</li>
 </ul>
-    <h2 id="kit">4 · The feel kit</h2>
+    <h2 id="kit">6 · The feel kit</h2>
 <p>One file of reusable effects is now in the starter at <code>starter/src/client/Feel.luau</code>. It uses only sounds and textures that ship with Roblox, so it works without downloads.</p>
 <pre class="code">local Feel = require(script.Feel)
 
@@ -209,7 +235,7 @@ Feel.sound("tick", 1.4)          -- built-in sound</pre>
 Playtest it, record a short video, and measure frames per second before and
 after. Tell me which moments still feel flat.</pre>
 </div>
-    <h2 id="how">5 · How it is put together</h2>
+    <h2 id="how">7 · How it is put together</h2>
 <div class="tw"><table>
 <thead><tr><th>Part</th><th>Runs on</th><th>Job</th></tr></thead>
 <tbody>
@@ -219,7 +245,7 @@ after. Tell me which moments still feel flat.</pre>
 <tr><td>Saving</td><td>Server</td><td>One server owns a save at a time, so rejoining quickly cannot copy or lose progress</td></tr>
 </tbody>
 </table></div>
-<p>Visitors are decoration, so they exist only on each player's screen and cost the server nothing. Runaways matter, so the server moves them and devices smooth the motion in between.</p>    <h2 id="bugs">6 · What only showed up when it was running</h2>
+<p>Visitors are decoration, so they exist only on each player's screen and cost the server nothing. Runaways matter, so the server moves them and devices smooth the motion in between.</p>    <h2 id="bugs">8 · What only showed up when it was running</h2>
 <p>The editor hid all of these. Two of them were in the style kit this guide had already published, and are now fixed.</p><div class="tw"><table>
 <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
 <tbody>
@@ -230,7 +256,7 @@ after. Tell me which moments still feel flat.</pre>
 <tr><td>Old code kept running</td><td>Studio had not closed the file</td><td>Save, close, build, then open</td></tr>
 </tbody>
 </table></div>
-    <h2 id="measured">7 · What was measured</h2>
+    <h2 id="measured">9 · What was measured</h2>
 <div class="tw"><table>
 <thead><tr><th>Check</th><th>Result</th></tr></thead>
 <tbody>
@@ -243,10 +269,10 @@ after. Tell me which moments still feel flat.</pre>
 </tbody>
 </table></div>
 <div class="note note--warn"><span class="lbl">Not tested yet</span><p>Two or more players, a real phone, saving on live servers, and whether people enjoy it. Frame rate was measured on one Mac, which is faster than most phones.</p></div>
-    <h2 id="depth">8 · Adding depth without adding art</h2>
+    <h2 id="depth">10 · Adding depth without adding art</h2>
 <p>The first version had eight exhibits that all behaved the same. Giving each a trick made every night different, with no new models.</p><figure class="m">
 <img src="../assets/media/shots/lab-reveal.jpg" width="1200" height="819" style="height:auto" loading="lazy" alt="A new exhibit is revealed with its name and a hint about how it behaves.">
-<figcaption><span class="n">Fig 19.5</span> The hint appears when you unpack it, so midnight is a test of what you remember.</figcaption>
+<figcaption><span class="n">Fig 19.6</span> The hint appears when you unpack it, so midnight is a test of what you remember.</figcaption>
 </figure>
 <div class="tw"><table>
 <thead><tr><th>Exhibit</th><th>Trick</th><th>What the player learns</th></tr></thead>
@@ -261,18 +287,20 @@ after. Tell me which moments still feel flat.</pre>
 <tr><td>The Thing in the Jar</td><td>Turns invisible except for its eyes</td><td>Look carefully</td></tr>
 </tbody>
 </table></div>
-<p>The first night is always one slow urn, so new players win before anything gets hard. In testing the first night ended with one catch, and on the second one exhibit got away.</p>    <h2 id="next">9 · What would make it better</h2>
+<p>The first night is always one slow urn, so new players win before anything gets hard. In testing the first night ended with one catch, and on the second one exhibit got away.</p>    <h2 id="next">11 · What would make it better</h2>
 <ul>
 <li>Sounds chosen for each game. The built-in ones are placeholders.</li>
 <li>Better models for exhibits, since they are the stars.</li>
 <li>A reason to visit and help other players at midnight.</li>
-<li>Real players. Everything here was tested by the agent that made it.</li>
+<li>Real players. Everything here was tested by the agent that made it, so nobody yet knows if any of it is fun.</li>
 </ul>
   </main>
   <aside class="onthis" aria-label="On this page">
     <span class="lbl">On this page</span>
     <a href="#what">What was built</a>
     <a href="#second">Doing it again: Be a Tornado</a>
+    <a href="#third">A third kind: Night Motel</a>
+    <a href="#choose">Which one to make</a>
     <a href="#feel">Why most first games feel like a picture</a>
     <a href="#kit">The feel kit</a>
     <a href="#how">How it is put together</a>

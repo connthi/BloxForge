@@ -68,9 +68,9 @@ LOG = [
         tags=["Shipped", "Game", "Research"],
         title="A prototype that moves, and a map of where the gaps are",
         body=[
-            "An overnight session produced the first two prototypes that feel like games. "
-            "In one, museum exhibits <strong>grow legs and run at midnight</strong>. In the other, "
-            "you are a tornado that eats a town, built in about ten minutes by reusing the kits.",
+            "An overnight session produced the first three prototypes that feel like games. "
+            "Museum exhibits <strong>grow legs and run at midnight</strong>, a tornado eats a "
+            "town, and a motel clerk has to spot which guests are not human.",
             "Alongside them, live data on about 1,700 games shows which themes are crowded or "
             "nearly empty, and what 428 of those games really charge.",
             "Running the game also exposed two faults in the style kit published earlier the "
