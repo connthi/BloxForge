@@ -27,18 +27,19 @@ SESSION = str(uuid.uuid4())
 
 
 def get(url: str) -> dict:
-    for _ in range(8):
+    """Raises ConnectionError instead of returning nothing: a failed lookup must
+    never look like an empty niche."""
+    for _ in range(15):
         try:
             request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             return json.load(urllib.request.urlopen(request, timeout=15))
         except urllib.error.HTTPError as error:
             if error.code != 429:
-                return {}
+                raise ConnectionError(f"Roblox answered {error.code}") from error
             time.sleep(12)
         except (urllib.error.URLError, TimeoutError):
             time.sleep(5)
-    print(f"gave up on {url[:70]}", file=sys.stderr)
-    return {}
+    raise ConnectionError("no connection to Roblox")
 
 
 def clean(name: str) -> str:
@@ -49,7 +50,13 @@ def scan(themes: list) -> None:
     print(f"{'theme':18}{'players':>10}{'live':>6}{'second':>9}  biggest")
     for theme in themes:
         query = urllib.parse.quote(theme)
-        found = get(f"https://apis.roblox.com/search-api/omni-search?searchQuery={query}&sessionId={SESSION}&pageType=all")
+        try:
+            found = get(f"https://apis.roblox.com/search-api/omni-search?searchQuery={query}&sessionId={SESSION}&pageType=all")
+            if "searchResults" not in found:
+                raise ConnectionError("unexpected answer")
+        except ConnectionError as error:
+            print(f"{theme[:17]:18}{'?':>10}{'?':>6}{'?':>9}  could not check ({error})")
+            continue
         games = {}
         for group in found.get("searchResults", []):
             for game in group.get("contents", []) if group.get("contentGroupType") == "Game" else []:
