@@ -28,6 +28,7 @@ other developers.
 | 12 | [Resource Library](pages/12-resources.html) | Every link and every source |
 | 13 | [The Idea Bank](pages/13-idea-bank.html) | Scored game concepts |
 | 14 | [The Fast Path](pages/14-fast-path.html) | Shortest route to a playable game, and what changed by December 2026 |
+| 15 | [The First Build](pages/15-first-build.html) | Field notes: what building and playtesting the first game was actually like |
 
 ---
 

@@ -41,6 +41,27 @@ STATUS = [
 # Newest first.
 LOG = [
     dict(
+        id="2026-12-18-first-playtest",
+        date="18 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game"],
+        title="The starter game runs, and the first playtest found what the tests missed",
+        body=[
+            "The starter kit now ships a small tycoon. An agent opened it in Studio and "
+            "played it from claiming a plot to the first rebirth. The bridge that was "
+            "&ldquo;unverified&rdquo; since August works.",
+            "Every automated check had passed, and the real playtest <strong>still found two "
+            "bugs</strong>: waiting on the collect pad paid only once, and the machine names "
+            "overlapped. Both are fixed. It also showed that closing a place in Studio "
+            "overwrites a newer build without saying so.",
+            "It is not a finished game. There is no saving, no theme, about two minutes of "
+            "new content, and no person has played it yet.",
+        ],
+        proof=[("pages/15-first-build.html", "Field notes &rarr;"),
+               ("pages/14-fast-path.html", "Build it yourself &rarr;"),
+               ("missing", "not published, no human players")],
+    ),
+    dict(
         id="2026-08-10-selfcheck",
         date="10 Aug 2026",
         status="ok",

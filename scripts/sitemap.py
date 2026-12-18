@@ -30,6 +30,10 @@ PAGES: list[dict] = [
          kicker="Chapter 14", title="The Fast Path",
          desc="The shortest route from nothing to a playable Roblox game built by an AI agent, and what changed between August and December 2026."),
 
+    dict(path="pages/15-first-build.html", group="Start", label="15 &#183; First build",
+         kicker="Chapter 15", title="The First Build",
+         desc="What building a first Roblox game with an AI agent is actually like: what worked, every bug the first playtest found, how the pacing maths held up, and what is still unproven."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),
