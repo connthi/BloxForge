@@ -120,7 +120,7 @@
 
     <div class="verified">
       <span><b>Checked</b> 18 Dec 2026 against the linked sources</span>
-      <span class="unver">Starter game tested on GitHub, not yet run in Studio</span>
+      <span>Starter game played from claim to rebirth in Studio 0.751 by an agent, one player</span>
     </div>
 
     <h2 id="route">1 · The easiest way to make a generic game</h2>
@@ -139,7 +139,7 @@ python3 tools/build_place.py</pre>
 <div class="tw"><table>
 <thead><tr><th>Route</th><th>Good for</th><th>Cost</th></tr></thead>
 <tbody>
-<tr><td>Files + build script (above)</td><td>First playable version. Diffable, testable without Studio.</td><td>Reopen the file after each build. Anything hand-built in Studio is lost.</td></tr>
+<tr><td>Files + build script (above)</td><td>First playable version. Diffable, testable without Studio.</td><td>Close the place in Studio <em>before</em> each build, then reopen it. Anything hand-built in Studio is lost.</td></tr>
 <tr><td>Studio MCP only</td><td>Trying ideas, building scenery, generating meshes.</td><td>Work lives in a binary place file: hard to review, undo or reuse.</td></tr>
 <tr><td>Files + Rojo or Script Sync</td><td>Daily work once the game has a saved place.</td><td>One more thing to set up. Script Sync carries scripts only.</td></tr>
 </tbody>
@@ -152,6 +152,7 @@ python3 tools/build_place.py</pre>
 <pre class="code">claude mcp add Roblox_Studio -- /Applications/RobloxStudio.app/Contents/MacOS/StudioMCP</pre></li>
       <li><b>Check</b> Run <code>/mcp</code> in a new session. Roblox_Studio should be listed with tools.</li>
     </ol>
+    <div class="note note--warn"><span class="lbl">Found by playtesting, 18 Dec 2026</span><p>Closing a place saves Studio's copy over the file. Build while it is open and your new version is silently replaced by the old one, so always close, then build, then open. The build script now refuses to run while the file is open. The <code>studio_id</code> also changes when a place closes, so call <code>list_roblox_studios</code> again.</p></div>
     <p>The <a href="https://create.roblox.com/docs/studio/mcp">current tool list</a> covers more than it did:
     <code>start_stop_play</code>, <code>get_console_output</code>, <code>screen_capture</code>,
     <code>character_navigation</code>, keyboard and mouse input, <code>execute_luau</code>,
@@ -212,9 +213,9 @@ Report what you observed. Say plainly what you could not test.</pre>
     <p>Treat these as August figures: ad costs and click-through benchmarks (Chapter 8), third-party
     marketplace fees and prices (Chapter 9), genre demand scores (Chapters 5 and 13), and the learning and
     community links (Chapter 12).</p>
-    <p>Also untested: the starter game in Studio itself, and the MCP connection on a real machine. The
-    automated test stands in a fake for Roblox, so it checks the game's rules, not how anything looks,
-    collides or feels. Press Play before trusting it.</p>
+    <p>The starter was played by one player on one Mac. Not tested: several players at once, phones, and a
+    published server. The automated test stands in a fake for Roblox, so it checks the rules only. The first
+    real playtest still found a bug it had missed: standing on the collect pad paid only once.</p>
   </main>
   <aside class="onthis" aria-label="On this page">
     <span class="lbl">On this page</span>

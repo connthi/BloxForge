@@ -11,6 +11,7 @@ tree works with Rojo later without changes:
 """
 
 import json
+import os
 import pathlib
 import sys
 from xml.sax.saxutils import escape
@@ -86,7 +87,23 @@ def to_xml(item, out, counter):
     out.append("</Item>")
 
 
+def open_in_studio(target):
+    """Studio keeps <file>.lock, whose first line is its process id."""
+    lock = target.with_name(target.name + ".lock")
+    try:
+        os.kill(int(lock.read_text().split()[0]), 0)
+    except PermissionError:
+        return True
+    except (OSError, ValueError, IndexError):
+        return False  # no lock, or one left behind by a Studio that has gone
+    return True
+
+
 def main():
+    # Closing a place saves Studio's copy over this file, which silently undoes
+    # a build made while it was open.
+    if open_in_studio(ROOT / "build" / "game.rbxlx"):
+        sys.exit("build/game.rbxlx is open in Studio. Close it there first, then build.")
     project = json.loads((ROOT / "default.project.json").read_text(encoding="utf-8"))
     out = ['<roblox version="4">']
     counter = [0]

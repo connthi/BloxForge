@@ -32,8 +32,8 @@ STATUS = [
      "Nothing published yet. Phase 0 is stack verification."),
     ("Revenue", "$0", "pending",
      "No place, no passes, no Creator Store listing."),
-    ("Studio MCP bridge", "Unverified", "pending",
-     "Studio is installed; the bridge has never been connected. Blocks everything downstream."),
+    ("Studio MCP bridge", "Working", "ok",
+     "Connected 18 Dec 2026. An agent opened the starter game and played it through to a rebirth."),
     ("Products for sale", "0", "pending",
      "The kit exists as code with two modules implemented, not as a product."),
 ]

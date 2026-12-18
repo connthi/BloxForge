@@ -119,7 +119,10 @@ local function join(name: string)
 	humanoid.Health = 100
 	humanoid.Parent = character
 	local root = new("Part")
+	root.Name = "HumanoidRootPart"
+	root.Position = Vector3.new(0, 500, 0)
 	root.Parent = character
+	player._data.Character = character
 	character._data._player = player
 	player._data._root = root
 	player._data._humanoid = humanoid
@@ -131,6 +134,11 @@ end
 local function leave(player)
 	table.remove(Players._list, table.find(Players._list, player))
 	Players.PlayerRemoving:Fire(player)
+end
+
+-- Put the player on a pad without firing Touched, as if they stayed there.
+local function stand(player, pad)
+	player._data._root.Position = if pad then pad.Position + Vector3.new(0, 4, 0) else Vector3.new(0, 500, 0)
 end
 
 local function touch(player, pad)

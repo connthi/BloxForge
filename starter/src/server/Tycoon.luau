@@ -19,6 +19,7 @@ type Plot = {
 	parts: World.PlotParts,
 	owner: Player?,
 	bank: number,
+	unreported: number, -- collected since the last analytics event
 	owned: number,
 	machines: { Part },
 }
@@ -27,9 +28,14 @@ local Tycoon = {}
 local plots: { Plot } = {}
 local plotOf: { [Player]: Plot } = {}
 local lastTouch: { [Player]: { [Part]: number } } = {}
+local funnelStep: { [Player]: number } = {}
 
 -- Analytics must never break the game, so every call is wrapped.
 local function funnel(player: Player, step: number, name: string)
+	if step <= (funnelStep[player] or 0) then
+		return
+	end
+	funnelStep[player] = step
 	pcall(function()
 		AnalyticsService:LogOnboardingFunnelStepEvent(player, step, name)
 	end)
@@ -39,6 +45,15 @@ local function economy(player: Player, flow: Enum.AnalyticsEconomyFlowType, amou
 	pcall(function()
 		AnalyticsService:LogEconomyEvent(player, flow, "Cash", amount, balance, kind.Name, sku)
 	end)
+end
+
+-- Collecting can happen every second, which would hit the analytics rate limit.
+-- Earnings are added up and reported when the player spends.
+local function reportEarnings(plot: Plot, player: Player, balance: number)
+	if plot.unreported > 0 then
+		economy(player, Enum.AnalyticsEconomyFlowType.Source, plot.unreported, balance, Enum.AnalyticsEconomyTransactionType.Gameplay, "collect")
+		plot.unreported = 0
+	end
 end
 
 local function incomeOf(plot: Plot, rebirths: number): number
@@ -131,7 +146,7 @@ local function collect(plot: Plot, player: Player)
 	plot.bank -= amount
 	profile.cash += amount
 	funnel(player, 3, "First collect")
-	economy(player, Enum.AnalyticsEconomyFlowType.Source, amount, profile.cash, Enum.AnalyticsEconomyTransactionType.Gameplay, "collect")
+	plot.unreported += amount
 	refresh(plot)
 end
 
@@ -141,6 +156,7 @@ local function buy(plot: Plot, player: Player)
 	if plot.owner ~= player or not machine or profile.cash < machine.cost then
 		return
 	end
+	reportEarnings(plot, player, profile.cash)
 	profile.cash -= machine.cost
 	addNext(plot)
 	funnel(player, 4, "First purchase")
@@ -153,11 +169,26 @@ local function rebirth(plot: Plot, player: Player)
 	if plot.owner ~= player or plot.owned < #Config.MACHINES or profile.cash < rebirthCost(profile.rebirths) then
 		return
 	end
+	reportEarnings(plot, player, profile.cash)
 	profile.rebirths += 1
 	profile.cash = 0
 	clearMachines(plot)
 	addNext(plot)
 	refresh(plot)
+end
+
+-- Touched fires once when a player steps on, so someone who waits on the pad
+-- would never be paid. The income loop uses this to keep collecting.
+local function isStandingOn(player: Player, pad: Part): boolean
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid or humanoid.Health <= 0 then
+		return false
+	end
+	local dx, dz = root.Position.X - pad.Position.X, root.Position.Z - pad.Position.Z
+	local height = root.Position.Y - pad.Position.Y
+	return math.abs(dx) <= pad.Size.X / 2 and math.abs(dz) <= pad.Size.Z / 2 and height > 0 and height < 8
 end
 
 local function onPad(plot: Plot, pad: Part, action: (Plot, Player) -> ())
@@ -201,16 +232,18 @@ local function onLeave(player: Player)
 		plot.owner = nil
 		plotOf[player] = nil
 		clearMachines(plot)
+		plot.unreported = 0
 		refresh(plot)
 	end
 	lastTouch[player] = nil
+	funnelStep[player] = nil
 	Profiles.release(player)
 end
 
 function Tycoon.start()
 	World.buildGround()
 	for index = 1, Config.PLOT_COUNT do
-		local plot: Plot = { parts = World.buildPlot(index), owner = nil, bank = 0, owned = 0, machines = {} }
+		local plot: Plot = { parts = World.buildPlot(index), owner = nil, bank = 0, unreported = 0, owned = 0, machines = {} }
 		table.insert(plots, plot)
 		onPad(plot, plot.parts.claim, claim)
 		onPad(plot, plot.parts.collect, collect)
@@ -233,6 +266,9 @@ function Tycoon.start()
 				if player then
 					plot.bank += incomeOf(plot, Profiles.load(player).rebirths)
 					World.setLabel(plot.parts.collect, `Collect ${math.floor(plot.bank)}`)
+					if isStandingOn(player, plot.parts.collect) then
+						collect(plot, player)
+					end
 				end
 			end
 		end

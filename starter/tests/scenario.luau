@@ -67,10 +67,22 @@ for _ = 1, 10 do tick() end
 touch(alice, one.Collect)
 expect(wallet.cash, 15, "rebirth bonus applies")
 
+stand(alice, one.Collect)
+for _ = 1, 10 do tick() end
+expect(wallet.cash, 30, "waiting on the pad keeps paying")
+stand(bob, one.Collect)
+stand(alice, nil)
+tick()
+expect(wallet.cash, 30, "stepping off stops it")
+expect(Profiles.load(bob).cash, 0, "waiting on someone else's pad pays nothing")
+touch(alice, one.Collect)
+expect(wallet.cash, 31, "the rest is still collectable")
+
+stand(alice, one.Collect)
 alice._data._humanoid.Health = 0
 for _ = 1, 4 do tick() end
 touch(alice, one.Collect)
-expect(wallet.cash, 15, "a dead character cannot use pads")
+expect(wallet.cash, 31, "a dead character cannot use pads")
 
 leave(alice)
 expect(machines(one), 0, "leaving clears the plot")

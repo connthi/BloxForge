@@ -103,6 +103,10 @@ function World.addMachine(plot: PlotParts, slot: number, machine: Config.Machine
 	local dx = (slot - (count + 1) / 2) * width
 	local block = part(machine.name, Vector3.new(width - 1, 3 + slot, 6), plot.origin + Vector3.new(dx, (3 + slot) / 2 + 0.4, 0), machine.color, plot.folder)
 	World.setLabel(block, machine.name)
+	-- Sized in studs, so neighbouring names shrink with distance and never overlap.
+	local label = block:FindFirstChild("Label") :: BillboardGui
+	label.Size = UDim2.fromScale(width - 1, 1.6)
+	label.StudsOffset = Vector3.new(0, (3 + slot) / 2 + 1.2, 0)
 	return block
 end
 

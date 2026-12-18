@@ -44,6 +44,8 @@ This is a business requirement, not a style preference.
 - With Studio MCP connected: call `list_roblox_studios` first (every call needs
   a `studio_id`), then `start_stop_play`, `get_console_output`,
   `screen_capture` and `character_navigation` to playtest what you changed.
+- Order matters: close the place in Studio, build, then open it. Closing saves
+  Studio's old copy over the file. `studio_id` changes when a place closes.
 - The place file is generated. Anything built by hand in Studio is lost on the
   next build, so the map is made by code in src/.
 

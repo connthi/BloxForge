@@ -34,7 +34,8 @@ Then, in Claude Code, run prompt **P09** from Chapter 04 to build the data layer
 python3 tools/build_place.py
 ```
 
-Open `build/game.rbxlx` in Roblox Studio and press Play. Nothing to install
+Open `build/game.rbxlx` in Roblox Studio and press Play. Close it in Studio before
+you build again, or Studio saves the old version over the new one. Nothing to install
 beyond Python and Studio. All the numbers are in `src/shared/Config`.
 
 **Progress is not saved yet.** Replace `src/server/Profiles.luau` with
