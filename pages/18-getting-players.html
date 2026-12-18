@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 · Getting Players — BLOXFORGE</title>
+<meta name="description" content="How Roblox decides which games to recommend, what ads cost, how to use short video, and a launch plan for a solo developer on a small budget.">
+<!-- share:start -->
+<link rel="canonical" href="https://connthi.github.io/BloxForge/pages/18-getting-players.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BLOXFORGE">
+<meta property="og:title" content="Getting Players">
+<meta property="og:description" content="How Roblox decides which games to recommend, what ads cost, how to use short video, and a launch plan for a solo developer on a small budget.">
+<meta property="og:url" content="https://connthi.github.io/BloxForge/pages/18-getting-players.html">
+<meta property="og:image" content="https://connthi.github.io/BloxForge/assets/og/18-getting-players.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Getting Players">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Getting Players">
+<meta name="twitter:description" content="How Roblox decides which games to recommend, what ads cost, how to use short video, and a launch plan for a solo developer on a small budget.">
+<meta name="twitter:image" content="https://connthi.github.io/BloxForge/assets/og/18-getting-players.png">
+<meta name="theme-color" content="#1C1A17">
+<!-- share:end -->
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
+</head>
+<body data-assets="../assets/">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">&#8592; Build log</a>
+  <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
+  <details class="jump">
+    <summary aria-label="Jump to any page">All pages</summary>
+    <div class="jump-panel">
+      <div class="jump-col">
+        <span class="jump-h">Start</span>
+        <a href="../index.html">Build log</a>
+        <a href="../pages/00-phase-zero.html">Phase 0 setup</a>
+        <a href="../pages/14-fast-path.html">14 &#183; Fast path</a>
+        <a href="../pages/15-first-build.html">15 &#183; First build</a>
+        <a href="../pages/16-art-styles.html">16 &#183; Art styles</a>
+        <a href="../pages/17-untapped-niches.html">17 &#183; Untapped niches</a>
+        <a href="../pages/18-getting-players.html" aria-current="page">18 &#183; Getting players</a>
+        <a href="../pages/19-build-lab.html">19 &#183; The build lab</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Get started</span>
+        <a href="../pages/01-strategy.html">01 &#183; Strategy</a>
+        <a href="../pages/02-setup.html">02 &#183; Stack &amp; Setup</a>
+        <a href="../pages/03-vibecoding.html">03 &#183; Vibecoding</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Build</span>
+        <a href="../pages/05-games.html">05 &#183; Game concepts</a>
+        <a href="../pages/06-timeline.html">06 &#183; 52-week timeline</a>
+        <a href="../pages/13-idea-bank.html">13 &#183; Idea bank</a>
+        <a href="../pages/10-luau.html">10 &#183; Luau for reviewers</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Reference</span>
+        <a href="../pages/04-prompts.html">04 &#183; Prompt library</a>
+        <a href="../pages/12-resources.html">12 &#183; Resources</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Business</span>
+        <a href="../pages/07-monetization.html">07 &#183; Money</a>
+        <a href="../pages/08-growth.html">08 &#183; Growth</a>
+        <a href="../pages/09-backend.html">09 &#183; The product</a>
+        <a href="../pages/11-costs.html">11 &#183; Costs</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Tools</span>
+        <a href="../tools/concept-scorer.html">Concept scorer</a>
+        <a href="../tools/robux-calculator.html">Robux &#8594; dollars</a>
+        <a href="../tools/loot-simulator.html">Loot simulator</a>
+      </div>
+    </div>
+  </details>
+</header>
+
+<div class="shell">
+
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Before you build</div>
+    <a href="00-phase-zero.html"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
+    <a href="15-first-build.html"><span class="dot"></span>15 &#183; The first build</a>
+    <a href="16-art-styles.html"><span class="dot"></span>16 &#183; Art styles</a>
+    <a href="17-untapped-niches.html"><span class="dot"></span>17 &#183; Untapped niches</a>
+    <a href="18-getting-players.html" aria-current="page"><span class="dot"></span>18 &#183; Getting players</a>
+    <a href="19-build-lab.html"><span class="dot"></span>19 &#183; The build lab</a>
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="grp">Tools</div>
+    <a href="../tools/robux-calculator.html"><span class="dot"></span>Robux &#8594; dollars</a>
+    <a href="../tools/loot-simulator.html"><span class="dot"></span>Loot simulator</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 18 · growth</div>
+    <h1>Getting Players</h1>
+    <p class="standfirst">How a solo developer gets a new game seen: what Roblox's recommendations reward, what ads really cost, and a launch plan that does not waste money.</p>
+    <div class="verified"><span><b>Checked</b> 18 Dec 2026 against Roblox's documentation</span><span class="unver">Creator prices come from companies selling the service</span></div>
+    <h2 id="short">1 · The short version</h2>
+<ul>
+<li><strong>Fix the first minute before buying players.</strong> Leaving within 60 seconds counts directly against you.</li>
+<li><strong>Ads are cheap, at about $0.007 a play,</strong> but ad players do not count towards your ranking. They only get you noticed.</li>
+<li><strong>Keeping players matters most.</strong> Roblox now looks at whether people return for up to 28 days.</li>
+<li><strong>Plan a moment worth filming.</strong> Short video is the cheapest outside traffic, and it needs something to show.</li>
+</ul>
+    <h2 id="rank">2 · What Roblox's recommendations reward</h2>
+<p>This is Roblox's own list, <a href="https://create.roblox.com/docs/discovery">from its documentation</a>. It only counts players who found you through the Home page recommendations.</p><div class="tw"><table>
+<thead><tr><th>Importance</th><th>What is measured</th><th>What to do about it</th></tr></thead>
+<tbody>
+<tr><td>Most</td><td><strong>Play-through rate:</strong> how many people who see your tile press play</td><td>Icon and thumbnails. Test several</td></tr>
+<tr><td>Most</td><td><strong>First-play bounce:</strong> leaving within 60 seconds, or within 3 minutes</td><td>Something fun in the first 10 seconds. No menus or long intro</td></tr>
+<tr><td>Most</td><td><strong>Days played:</strong> on day 1, days 2–7 and days 8–28</td><td>Daily rewards, offline earnings, weekly updates</td></tr>
+<tr><td>Most</td><td><strong>Time played,</strong> up to 60 minutes a day</td><td>A clear next goal. No benefit to stretching past an hour</td></tr>
+<tr><td>Important</td><td><strong>Playing with friends on purpose</strong></td><td>Reasons to invite someone, and shared events</td></tr>
+<tr><td>Important</td><td><strong>Real sessions,</strong> not accidental clicks</td><td>A tile that honestly matches the game</td></tr>
+<tr><td>Important</td><td><strong>Days with spending, and Robux spent</strong></td><td>Small useful things worth buying more than once</td></tr>
+</tbody>
+</table></div>
+<div class="note note--warn"><span class="lbl">The part most people miss</span><p>Players from ads, search, friends and social media do <strong>not</strong> count when Roblox ranks you. They only help it notice you. After that, the people it sends decide everything.</p></div>
+    <h2 id="numbers">3 · What normal looks like</h2>
+<p>From <a href="https://gamedevreports.substack.com/p/gameanalytics-key-roblox-and-roblox">GameAnalytics' 2026 report</a> on more than 500 games that each had over a million monthly players. Smaller games will usually be lower.</p><div class="tw"><table>
+<thead><tr><th></th><th>Typical game</th><th>Top 1%</th></tr></thead>
+<tbody>
+<tr><td>Come back the next day</td><td>10.3%</td><td>22.2%</td></tr>
+<tr><td>Come back after a week</td><td>1.6%</td><td>9.1%</td></tr>
+<tr><td>Come back after a month</td><td>0.5%</td><td>4.7%</td></tr>
+<tr><td>Average session</td><td>9.8 minutes</td><td>21.1 minutes</td></tr>
+</tbody>
+</table></div>
+<p>The report calls the popular advice that 20% is good and 40% is excellent inflated. It also found 3.8% of players spent anything in a year. <strong>So 10% next-day return is average, not a failure.</strong> This replaces the higher targets in older chapters.</p>    <h2 id="ads">4 · What ads cost</h2>
+<div class="tw"><table>
+<thead><tr><th>Goal</th><th>Average cost per play</th><th>1,000 players</th></tr></thead>
+<tbody>
+<tr><td>Most players</td><td>about $0.007</td><td>about $7</td></tr>
+<tr><td>Players who lapsed or played recently</td><td>about $0.011</td><td>about $11</td></tr>
+<tr><td>People new to your game</td><td>about $0.019</td><td>about $19</td></tr>
+</tbody>
+</table></div>
+<p>Averages Roblox published in November 2025, as quoted by <a href="https://bloxg.com/guides/roblox-ads-guide">an agency guide</a>. Yours will differ.</p><h3>Does it pay for itself?</h3>
+<p>At $0.007 a play and $0.0038 per earned Robux, after Roblox's 30% share, <strong>each new player must spend about 2.6 Robux on average</strong> for ads to break even. Measure your own number first. Until you beat it, ads are a cost for learning, not a way to grow.</p><ul>
+<li><strong>Use "Only longer plays" to test a new game.</strong> It finds people likely to stay, so the feedback is better. It mainly reaches players 18 and over.</li>
+<li><strong>Give a campaign a full day</strong> before judging it. Stopping early restarts its learning.</li>
+<li><strong>Add several thumbnails,</strong> up to 10, and keep the winner for your store page.</li>
+<li><strong>Robux turned into ad credit cannot be turned back.</strong></li>
+</ul>
+    <h2 id="preroll">5 · New: ads before your game loads</h2>
+<p><a href="https://devforum.roblox.com/t/pre-roll-ads-a-new-way-to-earn-on-roblox/5032249">Announced 14 December 2026</a>. Short video ads now play for some mobile players while a free game loads.</p><ul>
+<li>You receive <strong>70% of the revenue</strong> as earned Robux, with nothing to set up.</li>
+<li>Players can skip after 5 seconds. Roblox Plus members do not see them.</li>
+<li>You cannot opt out.</li>
+<li>From <strong>15 February 2027</strong> they also reach games that need changes to how players join.</li>
+<li><strong>What to change:</strong> do not start timers, tutorials or rounds when a player connects. Wait until <code>player.Presence</code> is <code>Connected</code>, or they can miss the start while watching an ad.</li>
+</ul>
+    <h2 id="video">6 · Short video</h2>
+<p>TikTok, YouTube Shorts and Reels reach the most people for the least money. These habits come up again and again in guides from companies that sell promotion, so treat them as sensible starting points, not proof.</p><ul>
+<li><strong>Open on the best second.</strong> Not your logo, not a menu.</li>
+<li><strong>Make many clips from one moment:</strong> a fail, a close escape, a huge number, a friend screaming.</li>
+<li><strong>Show the building too.</strong> "Day 12 of making a Roblox game" gives people someone to follow.</li>
+<li><strong>Judge creators by recent views,</strong> not subscribers.</li>
+<li><strong>Typical prices seen:</strong> about $0.83 to $1.50 per 1,000 views for paid clips, and $50 to $450 for a single made-to-order video.</li>
+</ul>
+<h3>Build the clip into the game</h3>
+<p>The most useful question while designing is: what will someone film? In the museum prototype it is midnight, when the lights cut out and everything you collected runs away. It happens every two minutes, nobody has to explain it, and it looks different each time.</p>    <h2 id="plan">7 · A launch plan for one person</h2>
+<div class="tw"><table>
+<thead><tr><th>When</th><th>Do</th><th>Move on when</th></tr></thead>
+<tbody>
+<tr><td>Week 1</td><td>Ten people you know play while you watch in silence</td><td>Nobody asks what to do</td></tr>
+<tr><td>Week 2</td><td>Release to 16+. Spend about $10 on "Only longer plays"</td><td>Most people stay past three minutes</td></tr>
+<tr><td>Week 3</td><td>Test three icons and five thumbnails. Fix where people leave</td><td>Play-through rate stops improving</td></tr>
+<tr><td>Week 4</td><td>Post a clip every day. Reply to comments with new clips</td><td>One clip clearly beats the rest</td></tr>
+<tr><td>Week 5</td><td>Update on a Friday, then run a larger campaign over the weekend</td><td>Next-day return is near 10% or better</td></tr>
+<tr><td>Week 6</td><td>Qualify for under-16 players if the game suits them</td><td>See Chapter 14 for the steps</td></tr>
+</tbody>
+</table></div>
+<p>Stop if two of your kill criteria fail. Cheap tests are only cheap if you act on them.</p>    <h2 id="return">8 · Reasons to come back</h2>
+<div class="tw"><table>
+<thead><tr><th>Hook</th><th>How hard</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Offline earnings</td><td>Easy</td><td>Something is waiting for them</td></tr>
+<tr><td>Daily reward that grows</td><td>Easy</td><td>Counts towards days played</td></tr>
+<tr><td>An event at a fixed time</td><td>Easy</td><td>People arrive together, so servers feel full</td></tr>
+<tr><td>Roblox notifications</td><td>Medium</td><td>For players 13+ who opt in. <a href="https://create.roblox.com/docs/production/promotion/experience-notifications">How they work</a></td></tr>
+<tr><td>Helping a friend's base</td><td>Medium</td><td>Friends playing together is a ranking signal</td></tr>
+<tr><td>Weekly content</td><td>Ongoing</td><td>Roblox re-tests games after updates</td></tr>
+</tbody>
+</table></div>
+    <h2 id="sources">9 · Sources</h2>
+<ul>
+<li><a href="https://create.roblox.com/docs/discovery">Roblox: Discovery</a> and <a href="https://create.roblox.com/docs/discovery-faq">its FAQ</a></li>
+<li><a href="https://create.roblox.com/docs/production/promotion/ads-manager">Roblox: Ads Manager</a></li>
+<li><a href="https://devforum.roblox.com/t/pre-roll-ads-a-new-way-to-earn-on-roblox/5032249">Roblox: pre-roll ads</a></li>
+<li><a href="https://gamedevreports.substack.com/p/gameanalytics-key-roblox-and-roblox">GameAnalytics 2026 benchmarks</a></li>
+<li>Creator prices: <a href="https://contentrewards.com/articles/how-to-promote-a-roblox-game">Content Rewards</a> and <a href="https://metaclip.app/guides/roblox-influencer-marketing">MetaClip</a>, both sellers</li>
+</ul>
+  </main>
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#short">The short version</a>
+    <a href="#rank">What Roblox's recommendations reward</a>
+    <a href="#numbers">What normal looks like</a>
+    <a href="#ads">What ads cost</a>
+    <a href="#preroll">New: ads before your game loads</a>
+    <a href="#video">Short video</a>
+    <a href="#plan">A launch plan for one person</a>
+    <a href="#return">Reasons to come back</a>
+    <a href="#sources">Sources</a>
+  </aside>
+</div>
+
+<script src="../assets/js/media.js"></script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

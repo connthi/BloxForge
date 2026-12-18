@@ -254,6 +254,9 @@ def main() -> None:
     <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
     <a href="15-first-build.html"><span class="dot"></span>15 &#183; The first build</a>
     <a href="16-art-styles.html"><span class="dot"></span>16 &#183; Art styles</a>
+    <a href="17-untapped-niches.html"><span class="dot"></span>17 &#183; Untapped niches</a>
+    <a href="18-getting-players.html"><span class="dot"></span>18 &#183; Getting players</a>
+    <a href="19-build-lab.html"><span class="dot"></span>19 &#183; The build lab</a>
 
     <div class="grp">Get started</div>
     <a href="01-strategy.html"><span class="dot"></span>01 &#183; Strategy</a>

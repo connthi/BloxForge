@@ -38,6 +38,18 @@ PAGES: list[dict] = [
          kicker="Chapter 16", title="Art Styles",
          desc="Which art styles the most-played Roblox games use, measured from their store art, and five of them rebuilt in Studio with full recipes for colour, lighting and UI."),
 
+    dict(path="pages/17-untapped-niches.html", group="Start", label="17 &#183; Untapped niches",
+         kicker="Chapter 17", title="Untapped Niches",
+         desc="Which Roblox niches are crowded, which are nearly empty, which new games are breaking out and which types earn the most, from live data on 1,700 games."),
+
+    dict(path="pages/18-getting-players.html", group="Start", label="18 &#183; Getting players",
+         kicker="Chapter 18", title="Getting Players",
+         desc="How Roblox decides which games to recommend, what ads cost, how to use short video, and a launch plan for a solo developer on a small budget."),
+
+    dict(path="pages/19-build-lab.html", group="Start", label="19 &#183; The build lab",
+         kicker="Chapter 19", title="The Build Lab",
+         desc="How to make a Roblox game feel interactive: a playable prototype, a reusable game feel kit, and every bug that only showed up in a running game."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),

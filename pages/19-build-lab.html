@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 · The Build Lab — BLOXFORGE</title>
+<meta name="description" content="How to make a Roblox game feel interactive: a playable prototype, a reusable game feel kit, and every bug that only showed up in a running game.">
+<!-- share:start -->
+<link rel="canonical" href="https://connthi.github.io/BloxForge/pages/19-build-lab.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BLOXFORGE">
+<meta property="og:title" content="The Build Lab">
+<meta property="og:description" content="How to make a Roblox game feel interactive: a playable prototype, a reusable game feel kit, and every bug that only showed up in a running game.">
+<meta property="og:url" content="https://connthi.github.io/BloxForge/pages/19-build-lab.html">
+<meta property="og:image" content="https://connthi.github.io/BloxForge/assets/og/19-build-lab.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Build Lab">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Build Lab">
+<meta name="twitter:description" content="How to make a Roblox game feel interactive: a playable prototype, a reusable game feel kit, and every bug that only showed up in a running game.">
+<meta name="twitter:image" content="https://connthi.github.io/BloxForge/assets/og/19-build-lab.png">
+<meta name="theme-color" content="#1C1A17">
+<!-- share:end -->
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
+</head>
+<body data-assets="../assets/">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">&#8592; Build log</a>
+  <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
+  <details class="jump">
+    <summary aria-label="Jump to any page">All pages</summary>
+    <div class="jump-panel">
+      <div class="jump-col">
+        <span class="jump-h">Start</span>
+        <a href="../index.html">Build log</a>
+        <a href="../pages/00-phase-zero.html">Phase 0 setup</a>
+        <a href="../pages/14-fast-path.html">14 &#183; Fast path</a>
+        <a href="../pages/15-first-build.html">15 &#183; First build</a>
+        <a href="../pages/16-art-styles.html">16 &#183; Art styles</a>
+        <a href="../pages/17-untapped-niches.html">17 &#183; Untapped niches</a>
+        <a href="../pages/18-getting-players.html">18 &#183; Getting players</a>
+        <a href="../pages/19-build-lab.html" aria-current="page">19 &#183; The build lab</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Get started</span>
+        <a href="../pages/01-strategy.html">01 &#183; Strategy</a>
+        <a href="../pages/02-setup.html">02 &#183; Stack &amp; Setup</a>
+        <a href="../pages/03-vibecoding.html">03 &#183; Vibecoding</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Build</span>
+        <a href="../pages/05-games.html">05 &#183; Game concepts</a>
+        <a href="../pages/06-timeline.html">06 &#183; 52-week timeline</a>
+        <a href="../pages/13-idea-bank.html">13 &#183; Idea bank</a>
+        <a href="../pages/10-luau.html">10 &#183; Luau for reviewers</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Reference</span>
+        <a href="../pages/04-prompts.html">04 &#183; Prompt library</a>
+        <a href="../pages/12-resources.html">12 &#183; Resources</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Business</span>
+        <a href="../pages/07-monetization.html">07 &#183; Money</a>
+        <a href="../pages/08-growth.html">08 &#183; Growth</a>
+        <a href="../pages/09-backend.html">09 &#183; The product</a>
+        <a href="../pages/11-costs.html">11 &#183; Costs</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Tools</span>
+        <a href="../tools/concept-scorer.html">Concept scorer</a>
+        <a href="../tools/robux-calculator.html">Robux &#8594; dollars</a>
+        <a href="../tools/loot-simulator.html">Loot simulator</a>
+      </div>
+    </div>
+  </details>
+</header>
+
+<div class="shell">
+
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Before you build</div>
+    <a href="00-phase-zero.html"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
+    <a href="15-first-build.html"><span class="dot"></span>15 &#183; The first build</a>
+    <a href="16-art-styles.html"><span class="dot"></span>16 &#183; Art styles</a>
+    <a href="17-untapped-niches.html"><span class="dot"></span>17 &#183; Untapped niches</a>
+    <a href="18-getting-players.html"><span class="dot"></span>18 &#183; Getting players</a>
+    <a href="19-build-lab.html" aria-current="page"><span class="dot"></span>19 &#183; The build lab</a>
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="grp">Tools</div>
+    <a href="../tools/robux-calculator.html"><span class="dot"></span>Robux &#8594; dollars</a>
+    <a href="../tools/loot-simulator.html"><span class="dot"></span>Loot simulator</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 19 · making it feel alive</div>
+    <h1>The Build Lab</h1>
+    <p class="standfirst">How to get from a scene that looks right to a game that feels alive, shown with a prototype an agent built and played overnight.</p>
+    <div class="verified"><span><b>Checked</b> 18 Dec 2026 by playing it in Studio</span><span class="unver">One player only. Never published</span></div>
+    <h2 id="what">1 · What was built</h2>
+<figure class="m">
+<video controls muted loop playsinline preload="metadata" poster="../assets/media/shots/lab-catch.jpg" style="height:auto" aria-label="Twenty seconds of play: exhibits shiver, the lights cut out, they grow legs and run, and the player catches six with a net."><source src="../assets/media/clips/museum-midnight.mp4" type="video/mp4"></video>
+<figcaption><span class="n">Fig 19.1</span> Twenty-one seconds of real play, including midnight. No sound.</figcaption>
+</figure>
+<p><strong>Cursed Museum</strong> is a tycoon with a twist. By day, visitors walk in, stare at your exhibits and leave money. At midnight the lights cut out, the exhibits grow legs and run for the door, and you chase them with a net.</p><ul>
+<li>Buy a crate, <strong>carry it in your arms</strong>, and set it on a stand. It bursts open.</li>
+<li>Visitors wander, jump, comment and run screaming before midnight.</li>
+<li>Coins pile up in the donation box, then fly to you when you collect them.</li>
+<li>Catch exhibits for a growing combo. Any that escape are broken until you mend them.</li>
+<li>A rebirth rebuilds the whole museum in a new art style.</li>
+</ul>
+<figure class="m">
+<img src="../assets/media/shots/lab-day.jpg" width="1200" height="820" style="height:auto" loading="lazy" alt="The museum by day with all eight exhibits on stands and visitors walking between them.">
+<figcaption><span class="n">Fig 19.2</span> By day, with all eight exhibits.</figcaption>
+</figure>
+<figure class="m">
+<img src="../assets/media/shots/lab-catch.jpg" width="1200" height="820" style="height:auto" loading="lazy" alt="The player leaps while catching an exhibit at night, with a 4x catch banner and a burst of light.">
+<figcaption><span class="n">Fig 19.3</span> A 4x catch at midnight.</figcaption>
+</figure>
+    <h2 id="feel">2 · Why most first games feel like a picture</h2>
+<p>The first tycoon in this guide worked, but nothing in it reacted. Numbers changed and blocks appeared. A game feels alive when <strong>every action gets an answer</strong>, quickly, in more than one way.</p><div class="tw"><table>
+<thead><tr><th>Moment</th><th>Flat version</th><th>Alive version</th></tr></thead>
+<tbody>
+<tr><td>Buying</td><td>The number goes down</td><td>A crate lands in your arms and you carry it</td></tr>
+<tr><td>Receiving</td><td>A block appears</td><td>The crate bursts, the item springs up too high, then settles. Shake, ring, sparkle, name</td></tr>
+<tr><td>Earning</td><td>The number goes up</td><td>Coins fly out, curve towards you and tick one by one as the total climbs</td></tr>
+<tr><td>Waiting</td><td>Nothing</td><td>Exhibits bob and turn, visitors react</td></tr>
+<tr><td>Something is coming</td><td>It just happens</td><td>Exhibits shiver and the ground thumps faster for eight seconds</td></tr>
+<tr><td>Failing</td><td>A message</td><td>The broken exhibit slumps over until you fix it</td></tr>
+</tbody>
+</table></div>
+<h3>Five rules that did most of the work</h3>
+<ul>
+<li><strong>Answer within a tenth of a second.</strong> Play the effect on the player's own device at once, then let the server confirm.</li>
+<li><strong>Use springs, not straight lines.</strong> Going slightly too far and settling back is what makes something feel physical.</li>
+<li><strong>Layer three small things:</strong> movement, particles and sound. Each is weak alone.</li>
+<li><strong>Warn before big moments.</strong> Waiting for midnight is half the fun.</li>
+<li><strong>Keep something moving</strong> even when the player does nothing.</li>
+</ul>
+    <h2 id="kit">3 · The feel kit</h2>
+<p>One file of reusable effects is now in the starter at <code>starter/src/client/Feel.luau</code>. It uses only sounds and textures that ship with Roblox, so it works without downloads.</p>
+<pre class="code">local Feel = require(script.Feel)
+
+Feel.shake(0.7)                  -- camera shake
+Feel.punch(9)                    -- quick zoom kick
+Feel.burst(spot, color, 16)      -- bouncing bits
+Feel.ring(spot, color, 22)       -- shockwave
+Feel.popText(spot, "+$250", color, font)
+Feel.sound("tick", 1.4)          -- built-in sound</pre>
+<div class="prompt">
+<div class="head"><span class="id">F04</span><span class="lbl">Make it feel alive</span><button class="copy" type="button">Copy</button></div>
+<pre>This game works but feels flat. Make every action get an answer.
+
+1. List every moment where the player does something or something happens to
+   them. Show me the list first.
+2. For each, add movement, particles and sound using src/client/Feel.luau.
+   Effects run on the client. Rules stay on the server.
+3. Add a warning before any big event.
+4. Give idle objects a small constant movement.
+5. Do not change any price, reward or rule.
+
+Playtest it, record a short video, and measure frames per second before and
+after. Tell me which moments still feel flat.</pre>
+</div>
+    <h2 id="how">4 · How it is put together</h2>
+<div class="tw"><table>
+<thead><tr><th>Part</th><th>Runs on</th><th>Job</th></tr></thead>
+<tbody>
+<tr><td>Rules</td><td>Server</td><td>Money, ownership, the clock, where runaways are, whether a catch counts</td></tr>
+<tr><td>Looks</td><td>Each player's device</td><td>Hopping, visitors, coins, net, lights, camera</td></tr>
+<tr><td>Messages</td><td>Both</td><td>The player sends one thing only: "I swung my net". The server checks distance and direction</td></tr>
+<tr><td>Saving</td><td>Server</td><td>One server owns a save at a time, so rejoining quickly cannot copy or lose progress</td></tr>
+</tbody>
+</table></div>
+<p>Visitors are decoration, so they exist only on each player's screen and cost the server nothing. Runaways matter, so the server moves them and devices smooth the motion in between.</p>    <h2 id="bugs">5 · What only showed up when it was running</h2>
+<p>The editor hid all of these. Two of them were in the style kit this guide had already published, and are now fixed.</p><div class="tw"><table>
+<thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>All client effects died at start</td><td>Running games may not change <code>LightingStyle</code>. Only Studio can</td><td>Set it in Studio or the project file, and never from a script</td></tr>
+<tr><td>The soft toy style failed mid-game</td><td>The same rule covers <code>SmoothingAngle</code></td><td>Wrapped so a refusal cannot stop the game</td></tr>
+<tr><td>Crossing the rebirth pad wiped all progress</td><td>It triggered on touch</td><td>Now a two-second hold. Never reset on touch</td></tr>
+<tr><td>Money hidden under the thumbstick on phones</td><td>Both sat bottom left</td><td>Money moves to the top on touch screens</td></tr>
+<tr><td>Old code kept running</td><td>Studio had not closed the file</td><td>Save, close, build, then open</td></tr>
+</tbody>
+</table></div>
+    <h2 id="measured">6 · What was measured</h2>
+<div class="tw"><table>
+<thead><tr><th>Check</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Frames per second, day</td><td>60, with eight exhibits and visitors</td></tr>
+<tr><td>Frames per second, night</td><td>60</td></tr>
+<tr><td>Parts in the world</td><td>about 450</td></tr>
+<tr><td>Full loop</td><td>Buy, carry, place, collect, catch, escape, mend and rebirth all worked</td></tr>
+<tr><td>Best combo</td><td>6 catches in one night</td></tr>
+<tr><td>Script errors after the fixes</td><td>None</td></tr>
+</tbody>
+</table></div>
+<div class="note note--warn"><span class="lbl">Not tested yet</span><p>Two or more players, a real phone, saving on live servers, and whether people enjoy it. Frame rate was measured on one Mac, which is faster than most phones.</p></div>
+    <h2 id="next">7 · What would make it better</h2>
+<ul>
+<li>Sounds chosen for this game. The built-in ones are placeholders.</li>
+<li>Better models for exhibits, since they are the stars.</li>
+<li>A different behaviour for each exhibit: one hides, one splits in two, one steals coins.</li>
+<li>A reason to visit and help other players at midnight.</li>
+<li>A short first night with a single slow runaway, as a tutorial.</li>
+</ul>
+  </main>
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#what">What was built</a>
+    <a href="#feel">Why most first games feel like a picture</a>
+    <a href="#kit">The feel kit</a>
+    <a href="#how">How it is put together</a>
+    <a href="#bugs">What only showed up when it was running</a>
+    <a href="#measured">What was measured</a>
+    <a href="#next">What would make it better</a>
+  </aside>
+</div>
+
+<script src="../assets/js/media.js"></script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

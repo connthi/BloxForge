@@ -30,6 +30,9 @@ other developers.
 | 14 | [The Fast Path](pages/14-fast-path.html) | Shortest route to a playable game, and what changed by December 2026 |
 | 15 | [The First Build](pages/15-first-build.html) | Field notes: what building and playtesting the first game was actually like |
 | 16 | [Art Styles](pages/16-art-styles.html) | What top games look like, and five styles rebuilt with full recipes |
+| 17 | [Untapped Niches](pages/17-untapped-niches.html) | Which Roblox niches are crowded, which are nearly empty, which new games are breaking out and which types earn the most, from live data on 1,700 games. |
+| 18 | [Getting Players](pages/18-getting-players.html) | How Roblox decides which games to recommend, what ads cost, how to use short video, and a launch plan for a solo developer on a small budget. |
+| 19 | [The Build Lab](pages/19-build-lab.html) | How to make a Roblox game feel interactive: a playable prototype, a reusable game feel kit, and every bug that only showed up in a running game. |
 
 ---
 
