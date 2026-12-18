@@ -1,32 +1,41 @@
 {
-  "name": "MyRobloxStudio",
+  "name": "my-game",
   "tree": {
     "$className": "DataModel",
-
     "ServerScriptService": {
       "$className": "ServerScriptService",
-      "Server": { "$path": "src/server" }
+      "Server": {
+        "$path": "src/server"
+      }
     },
-
     "ReplicatedStorage": {
       "$className": "ReplicatedStorage",
-      "Shared":   { "$path": "src/shared" },
-      "Packages": { "$path": "packages" }
+      "Shared": {
+        "$path": "src/shared"
+      },
+      "Packages": {
+        "$path": {
+          "optional": "Packages"
+        }
+      }
     },
-
     "StarterPlayer": {
       "$className": "StarterPlayer",
       "StarterPlayerScripts": {
         "$className": "StarterPlayerScripts",
-        "Client": { "$path": "src/client" }
+        "Client": {
+          "$path": "src/client"
+        }
       }
     },
-
     "Workspace": {
-      "$className": "Workspace",
-      "$properties": { "FilteringEnabled": true }
+      "$className": "Workspace"
     },
-    "Lighting":     { "$className": "Lighting" },
-    "SoundService": { "$className": "SoundService" }
+    "Lighting": {
+      "$className": "Lighting"
+    },
+    "SoundService": {
+      "$className": "SoundService"
+    }
   }
 }

@@ -5,3 +5,7 @@
 /build
 .DS_Store
 node_modules/
+
+# generated
+sourcemap.json
+roblox.yml

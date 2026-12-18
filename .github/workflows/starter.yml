@@ -1,0 +1,77 @@
+name: Starter game
+
+# The starter kit ships a playable game. These checks are what stop it rotting.
+
+on:
+  push:
+    paths: ["starter/**", ".github/workflows/starter.yml"]
+  pull_request:
+    paths: ["starter/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LUAU_VERSION: "0.750"
+  SELENE_VERSION: "0.27.1"
+  LUAU_LSP_VERSION: "1.69.0"
+  ROJO_VERSION: "7.7.0"
+
+defaults:
+  run:
+    working-directory: starter
+    shell: bash
+
+jobs:
+  play:
+    name: Build and play the loop
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the place file
+        run: python3 tools/build_place.py
+      - name: Install luau
+        run: |
+          curl -fsSL -o /tmp/luau.zip \
+            "https://github.com/luau-lang/luau/releases/download/${LUAU_VERSION}/luau-ubuntu.zip"
+          unzip -q /tmp/luau.zip -d /tmp/luau && chmod +x /tmp/luau/luau
+          echo /tmp/luau >> "$GITHUB_PATH"
+      - name: Smoke test
+        run: |
+          python3 tools/test_game.py 2>&1 | tee /tmp/out.txt || {
+            echo "::error::$(tr '\n' ' ' < /tmp/out.txt | head -c 900)"; exit 1; }
+
+  typecheck:
+    name: Type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install rojo and luau-lsp
+        run: |
+          curl -fsSL -o /tmp/rojo.zip \
+            "https://github.com/rojo-rbx/rojo/releases/download/v${ROJO_VERSION}/rojo-${ROJO_VERSION}-linux-x86_64.zip"
+          curl -fsSL -o /tmp/lsp.zip \
+            "https://github.com/JohnnyMorganz/luau-lsp/releases/download/${LUAU_LSP_VERSION}/luau-lsp-linux-x86_64.zip"
+          unzip -q /tmp/rojo.zip -d /tmp/tools && unzip -q /tmp/lsp.zip -d /tmp/tools && chmod +x /tmp/tools/*
+          curl -fsSL -o /tmp/globalTypes.d.luau \
+            "https://raw.githubusercontent.com/JohnnyMorganz/luau-lsp/main/scripts/globalTypes.d.luau"
+      - name: Analyze
+        run: |
+          /tmp/tools/rojo sourcemap default.project.json --output sourcemap.json
+          /tmp/tools/luau-lsp analyze --definitions=/tmp/globalTypes.d.luau --base-luaurc=.luaurc \
+            --platform=roblox --sourcemap=sourcemap.json src 2>&1 | tee /tmp/out.txt || {
+            grep -v '^$' /tmp/out.txt | head -9 | while read -r line; do echo "::error::$line"; done; exit 1; }
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run selene
+        run: |
+          curl -fsSL -o /tmp/selene.zip \
+            "https://github.com/Kampfkarren/selene/releases/download/${SELENE_VERSION}/selene-${SELENE_VERSION}-linux.zip"
+          unzip -q /tmp/selene.zip -d /tmp/tools && chmod +x /tmp/tools/selene
+          /tmp/tools/selene --display-style=quiet src 2>&1 | tee /tmp/out.txt || {
+            head -9 /tmp/out.txt | while read -r line; do echo "::error::$line"; done; exit 1; }

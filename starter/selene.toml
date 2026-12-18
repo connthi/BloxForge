@@ -1,0 +1,9 @@
+std = "roblox"
+
+[rules]
+# Shadowing a variable is almost always a mistake in a codebase someone else
+# will read, and this one is meant to be read by strangers.
+shadowing = "warn"
+unused_variable = "warn"
+undefined_variable = "deny"
+incorrect_standard_library_use = "deny"
