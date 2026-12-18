@@ -128,7 +128,7 @@
     <div class="crumb">Chapter 19 · making it feel alive</div>
     <h1>The Build Lab</h1>
     <p class="standfirst">How to get from a scene that looks right to a game that feels alive, shown with a prototype an agent built and played overnight.</p>
-    <div class="verified"><span><b>Checked</b> 18 Dec 2026 by playing it in Studio</span><span class="unver">Tested by one player. Never published</span></div>
+    <div class="verified"><span><b>Checked</b> 18 Dec 2026 by playing it in Studio</span><span class="unver">Tested only by the agent. Never published</span></div>
     <h2 id="what">1 · What was built</h2>
 <figure class="m">
 <video controls muted loop playsinline preload="metadata" poster="../assets/media/shots/lab-catch.jpg" style="height:auto" aria-label="Twenty seconds of play: exhibits shiver, the lights cut out, they grow legs and run, and the player catches six with a net."><source src="../assets/media/clips/museum-midnight.mp4" type="video/mp4"></video>
@@ -265,10 +265,12 @@ after. Tell me which moments still feel flat.</pre>
 <tr><td>Parts in the world</td><td>about 450</td></tr>
 <tr><td>Full loop</td><td>Buy, carry, place, collect, catch, escape, mend and rebirth all worked</td></tr>
 <tr><td>Best combo</td><td>6 catches in one night</td></tr>
+<tr><td>Two players at once</td><td>Passed in a simulated test: both caught the other's exhibits and were paid</td></tr>
+<tr><td>Phone layout</td><td>All three games fit a simulated phone held sideways</td></tr>
 <tr><td>Script errors after the fixes</td><td>None</td></tr>
 </tbody>
 </table></div>
-<div class="note note--warn"><span class="lbl">Not tested yet</span><p>Two or more players, a real phone, saving on live servers, and whether people enjoy it. Frame rate was measured on one Mac, which is faster than most phones.</p></div>
+<div class="note note--warn"><span class="lbl">Not tested yet</span><p>A real phone, saving on live servers, crowds of players, and whether people enjoy it. Frame rate was measured on one Mac, which is faster than most phones.</p></div>
     <h2 id="depth">10 · Adding depth without adding art</h2>
 <p>The first version had eight exhibits that all behaved the same. Giving each a trick made every night different, with no new models.</p><figure class="m">
 <img src="../assets/media/shots/lab-reveal.jpg" width="1200" height="819" style="height:auto" loading="lazy" alt="A new exhibit is revealed with its name and a hint about how it behaves.">
@@ -287,7 +289,33 @@ after. Tell me which moments still feel flat.</pre>
 <tr><td>The Thing in the Jar</td><td>Turns invisible except for its eyes</td><td>Look carefully</td></tr>
 </tbody>
 </table></div>
-<p>The first night is always one slow urn, so new players win before anything gets hard. In testing the first night ended with one catch, and on the second one exhibit got away.</p>    <h2 id="icons">11 · Icons from the game's own models</h2>
+<p>The first night is always one slow urn, so new players win before anything gets hard. In testing the first night ended with one catch, and on the second one exhibit got away.</p>    <h2 id="multi">11 · Testing multiplayer without a second person</h2>
+<p>Studio can start a real server with up to eight simulated players. It is how the museum's two-player night was checked, and it takes about a minute.</p>
+<ol>
+<li>Write a server script that waits for the players, sets up the situation, and records what happens.</li>
+<li>Write a client script that plays: walk somewhere, press something.</li>
+<li>From Studio, not from the game, call the test and read back the result.</li>
+</ol>
+<pre class="code">local Test = game:GetService("StudioTestService")
+-- two players, with a label your scripts can check
+local result = Test:ExecuteMultiplayerTestAsync(2, "two")
+print(result)</pre>
+<div class="prompt">
+<div class="head"><span class="id">F05</span><span class="lbl">Two-player test</span><button class="copy" type="button">Copy</button></div>
+<pre>Write an automated two-player test for this game using StudioTestService.
+
+1. Server script: wait until both players are ready, set up the situation,
+   record what each one has before and after, then call EndTest with the
+   results as JSON.
+2. Client script: play through the real controls and remotes. Do not call
+   server code directly.
+3. Cover: both players get their own space, both can act on the shared thing,
+   rewards go to the right person, and one leaving does not break the other.
+4. Both scripts must do nothing unless GetTestArgs matches this test.
+
+Run it and show me the raw result.</pre>
+</div>
+<p><a href="https://create.roblox.com/docs/reference/engine/classes/StudioTestService">Roblox's reference</a> lists the limits. Simulated players are not people: they prove the rules work, not that playing together is fun.</p>    <h2 id="icons">12 · Icons from the game's own models</h2>
 <p>There is no designer on this project, so the icons were shot in Studio like a photo: place the models, light them, pick an angle, then add two or three words.</p><figure class="m">
 <img src="../assets/media/shots/lab-icons.jpg" width="1154" height="362" style="height:auto" loading="lazy" alt="Three icon options showing cursed exhibits running, at full size and at the small size used on phones.">
 <figcaption><span class="n">Fig 19.7</span> Three options, with the size a phone shows on the right. Judge them at that size.</figcaption>
@@ -298,7 +326,7 @@ after. Tell me which moments still feel flat.</pre>
 <li><strong>Thick dark outline</strong> on any words, and three words at most.</li>
 <li><strong>Show the moment,</strong> not the building. Something is running at you.</li>
 </ul>
-<p>Which one works best is unknown until real people see them. Roblox lets you test several thumbnails against each other.</p>    <h2 id="next">12 · What would make it better</h2>
+<p>Which one works best is unknown until real people see them. Roblox lets you test several thumbnails against each other.</p>    <h2 id="next">13 · What would make it better</h2>
 <ul>
 <li>Sounds chosen for each game. The built-in ones are placeholders.</li>
 <li>Better models for exhibits, since they are the stars.</li>
@@ -318,6 +346,7 @@ after. Tell me which moments still feel flat.</pre>
     <a href="#bugs">What only showed up when it was running</a>
     <a href="#measured">What was measured</a>
     <a href="#depth">Adding depth without adding art</a>
+    <a href="#multi">Testing multiplayer without a second person</a>
     <a href="#icons">Icons from the game's own models</a>
     <a href="#next">What would make it better</a>
   </aside>
