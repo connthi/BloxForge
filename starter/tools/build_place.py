@@ -78,6 +78,10 @@ def to_xml(item, out, counter):
             out.append(f'<bool name="{key}">{str(value).lower()}</bool>')
         elif isinstance(value, str):
             out.append(f'<string name="{key}">{escape(value)}</string>')
+        elif isinstance(value, dict) and "Enum" in value:  # Rojo's {"Enum": number}
+            out.append(f'<token name="{key}">{value["Enum"]}</token>')
+        elif isinstance(value, (int, float)):
+            out.append(f'<float name="{key}">{value}</float>')
     if item["source"] is not None:
         source = item["source"].replace("]]>", "]]]]><![CDATA[>")
         out.append(f'<ProtectedString name="Source"><![CDATA[{source}]]></ProtectedString>')

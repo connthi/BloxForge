@@ -27,7 +27,11 @@ function World.applyLighting(style: Style)
 		end
 	end
 	for property, value in style.lighting do
-		(Lighting :: any)[property] = value
+		-- LightingStyle can only be set in Studio or the project file. A running
+		-- game is not allowed to change it, so it must not stop the rest.
+		pcall(function()
+			(Lighting :: any)[property] = value
+		end)
 	end
 	for class, properties in style.effects do
 		local effect = Instance.new(class :: any) :: any
@@ -86,7 +90,9 @@ local function roundedBox(size: Vector3): BasePart
 	end
 	local union = result[1] :: PartOperation
 	union.UsePartColor = true
-	union.SmoothingAngle = 40
+	pcall(function()
+		union.SmoothingAngle = 40 -- Studio only: running games may not set it
+	end)
 	roundCache[key] = union
 	return union:Clone()
 end
