@@ -41,6 +41,25 @@ STATUS = [
 # Newest first.
 LOG = [
     dict(
+        id="2026-12-18-art-styles",
+        date="18 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Art"],
+        title="Five Roblox art styles, measured and rebuilt",
+        body=[
+            "The 45 most-played games were sorted by how they look, and the colours in their "
+            "store art were measured. <strong>Most of the tycoons on the list use bright "
+            "studs</strong>, which is also the cheapest style to build.",
+            "Five styles were then rebuilt in Studio from one set of code, using the same "
+            "small museum each time. Comparing them with the real games in numbers showed "
+            "that two were clearly off, so those were fixed.",
+            "The menus do not work yet, nothing has been tried on a phone, and the tycoon "
+            "itself has not been re-skinned.",
+        ],
+        proof=[("pages/16-art-styles.html", "All five, with recipes &rarr;"),
+               ("missing", "not used in a game yet")],
+    ),
+    dict(
         id="2026-12-18-first-playtest",
         date="18 Dec 2026",
         status="ok",

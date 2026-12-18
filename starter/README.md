@@ -41,6 +41,13 @@ beyond Python and Studio. All the numbers are in `src/shared/Config`.
 **Progress is not saved yet.** Replace `src/server/Profiles.luau` with
 ProfileStore (prompt P09) before you publish.
 
+## Change how it looks
+
+`src/shared/Styles` holds five art styles as settings: Studs, Toy, Cinematic,
+Horror and LowPoly. The tycoon does not use them yet. Chapter 16 of the guide
+explains each one, and prompt F03 applies one to a game. `Showcase.luau` is a
+demo scene, so delete it before you publish.
+
 ## First things to edit
 
 1. `CLAUDE.md` — replace `[Game Name]` and `[genre]`, and the core loop line.

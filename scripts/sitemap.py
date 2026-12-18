@@ -34,6 +34,10 @@ PAGES: list[dict] = [
          kicker="Chapter 15", title="The First Build",
          desc="What building a first Roblox game with an AI agent is actually like: what worked, every bug the first playtest found, how the pacing maths held up, and what is still unproven."),
 
+    dict(path="pages/16-art-styles.html", group="Start", label="16 &#183; Art styles",
+         kicker="Chapter 16", title="Art Styles",
+         desc="Which art styles the most-played Roblox games use, measured from their store art, and five of them rebuilt in Studio with full recipes for colour, lighting and UI."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),

@@ -253,6 +253,7 @@ def main() -> None:
     <a href="00-phase-zero.html" aria-current="page"><span class="dot"></span>00 &#183; Phase 0 setup</a>
     <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
     <a href="15-first-build.html"><span class="dot"></span>15 &#183; The first build</a>
+    <a href="16-art-styles.html"><span class="dot"></span>16 &#183; Art styles</a>
 
     <div class="grp">Get started</div>
     <a href="01-strategy.html"><span class="dot"></span>01 &#183; Strategy</a>

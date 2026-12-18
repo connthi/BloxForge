@@ -49,6 +49,11 @@ This is a business requirement, not a style preference.
 - The place file is generated. Anything built by hand in Studio is lost on the
   next build, so the map is made by code in src/.
 
+## Art style
+- Looks live in `src/shared/Styles/init.luau`. Build the world with `World` and
+  menus with `Interface`. Never hard-code a colour, material or font elsewhere.
+- Match a style, never copy another game's characters, logo or assets.
+
 ## Roblox rules that affect design
 - Paid random items (eggs, crates, spins): show numeric odds that total 100%
   before purchase, and gate with PolicyService

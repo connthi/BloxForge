@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 · Art Styles — BLOXFORGE</title>
+<meta name="description" content="Which art styles the most-played Roblox games use, measured from their store art, and five of them rebuilt in Studio with full recipes for colour, lighting and UI.">
+<!-- share:start -->
+<link rel="canonical" href="https://connthi.github.io/BloxForge/pages/16-art-styles.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BLOXFORGE">
+<meta property="og:title" content="Art Styles">
+<meta property="og:description" content="Which art styles the most-played Roblox games use, measured from their store art, and five of them rebuilt in Studio with full recipes for colour, lighting and UI.">
+<meta property="og:url" content="https://connthi.github.io/BloxForge/pages/16-art-styles.html">
+<meta property="og:image" content="https://connthi.github.io/BloxForge/assets/og/16-art-styles.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Art Styles">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Art Styles">
+<meta name="twitter:description" content="Which art styles the most-played Roblox games use, measured from their store art, and five of them rebuilt in Studio with full recipes for colour, lighting and UI.">
+<meta name="twitter:image" content="https://connthi.github.io/BloxForge/assets/og/16-art-styles.png">
+<meta name="theme-color" content="#1C1A17">
+<!-- share:end -->
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
+</head>
+<body data-assets="../assets/">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">&#8592; Build log</a>
+  <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
+  <details class="jump">
+    <summary aria-label="Jump to any page">All pages</summary>
+    <div class="jump-panel">
+      <div class="jump-col">
+        <span class="jump-h">Start</span>
+        <a href="../index.html">Build log</a>
+        <a href="../pages/00-phase-zero.html">Phase 0 setup</a>
+        <a href="../pages/14-fast-path.html">14 &#183; Fast path</a>
+        <a href="../pages/15-first-build.html">15 &#183; First build</a>
+        <a href="../pages/16-art-styles.html" aria-current="page">16 &#183; Art styles</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Get started</span>
+        <a href="../pages/01-strategy.html">01 &#183; Strategy</a>
+        <a href="../pages/02-setup.html">02 &#183; Stack &amp; Setup</a>
+        <a href="../pages/03-vibecoding.html">03 &#183; Vibecoding</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Build</span>
+        <a href="../pages/05-games.html">05 &#183; Game concepts</a>
+        <a href="../pages/06-timeline.html">06 &#183; 52-week timeline</a>
+        <a href="../pages/13-idea-bank.html">13 &#183; Idea bank</a>
+        <a href="../pages/10-luau.html">10 &#183; Luau for reviewers</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Reference</span>
+        <a href="../pages/04-prompts.html">04 &#183; Prompt library</a>
+        <a href="../pages/12-resources.html">12 &#183; Resources</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Business</span>
+        <a href="../pages/07-monetization.html">07 &#183; Money</a>
+        <a href="../pages/08-growth.html">08 &#183; Growth</a>
+        <a href="../pages/09-backend.html">09 &#183; The product</a>
+        <a href="../pages/11-costs.html">11 &#183; Costs</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Tools</span>
+        <a href="../tools/concept-scorer.html">Concept scorer</a>
+        <a href="../tools/robux-calculator.html">Robux &#8594; dollars</a>
+        <a href="../tools/loot-simulator.html">Loot simulator</a>
+      </div>
+    </div>
+  </details>
+</header>
+
+<div class="shell">
+
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Before you build</div>
+    <a href="00-phase-zero.html"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
+    <a href="15-first-build.html" aria-current="page"><span class="dot"></span>15 &#183; The first build</a>
+    <a href="16-art-styles.html"><span class="dot"></span>16 &#183; Art styles</a>
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="grp">Tools</div>
+    <a href="../tools/robux-calculator.html"><span class="dot"></span>Robux &#8594; dollars</a>
+    <a href="../tools/loot-simulator.html"><span class="dot"></span>Loot simulator</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 16 · research and build</div>
+    <h1>Art Styles</h1>
+    <p class="standfirst">What the most-played Roblox games look like right now, what makes each style work,
+    and five of them rebuilt in Studio with every colour, light and menu setting written down.</p>
+
+    <div class="verified">
+      <span><b>Checked</b> 18 Dec 2026 against Roblox's live charts</span>
+      <span class="unver">Styles sorted by eye from store art</span>
+    </div>
+
+    <h2 id="short">1 · The short version</h2>
+    <ul>
+      <li><strong>For a tycoon, use bright studs.</strong> 5 of the 8 tycoons in the top 45 do, and it is the cheapest style to build.</li>
+      <li><strong>Anime is the biggest style (32% of players) and the hardest to make.</strong> It needs skilled character art, and many of those games lean on characters other people own.</li>
+      <li><strong>A style is mostly settings.</strong> Colour strength, light, edge shape and menu outlines do the work. Once those are written down, one builder can make any of them.</li>
+      <li><strong>Measure it.</strong> Two of the five rebuilds looked fine by eye and were clearly off when compared with the real games in numbers.</li>
+    </ul>
+<figure class="m">
+<img src="../assets/media/shots/style-ui-panels.jpg" width="2100" height="451" style="height:auto" loading="lazy" alt="The same shop panel in five styles side by side: bright studs, soft toy, warm cinematic, dark survival and low poly.">
+<figcaption><span class="n">Fig 16.1</span> One shop panel, five styles. The layout code is identical. Only the settings change.</figcaption>
+</figure>
+
+    <h2 id="method">2 · How this was done</h2>
+    <ol>
+      <li>Took the 45 most-played games from Roblox's own chart, with live player counts.</li>
+      <li>Looked at every icon and store picture for each one, and sorted them into style families.</li>
+      <li>Measured the colours in 164 of those pictures.</li>
+      <li>Studied three popular UI packs to see what simulator menus have in common.</li>
+      <li>Rebuilt five styles in Studio, using the same small museum each time so only the style differs.</li>
+      <li>Measured the results against the real games and fixed the ones that were off.</li>
+    </ol>
+    <p><strong>Keep in mind:</strong> this is one moment in December, so some games have holiday art. Store
+    pictures are adverts and can look better than the game. Another person might sort a few games differently,
+    which is why the full list is below. Their pictures are linked, not copied here, because they belong to
+    their creators.</p>
+
+    <h2 id="charts">3 · What the top games use</h2>
+<div class="tw"><table>
+<thead><tr><th>Style</th><th>Games</th><th>Players</th><th>Share</th><th>Built here</th></tr></thead>
+<tbody>
+<tr><td><strong>Anime</strong></td><td>10</td><td>1,591,780</td><td>32%</td><td>No</td></tr>
+<tr><td><strong>Bright studs</strong></td><td>6</td><td>1,079,199</td><td>22%</td><td>Yes</td></tr>
+<tr><td><strong>Other</strong></td><td>9</td><td>808,922</td><td>16%</td><td>No</td></tr>
+<tr><td><strong>Soft toy</strong></td><td>7</td><td>753,834</td><td>15%</td><td>Yes</td></tr>
+<tr><td><strong>Dark survival</strong></td><td>7</td><td>415,792</td><td>8%</td><td>Yes</td></tr>
+<tr><td><strong>Warm cinematic</strong></td><td>5</td><td>198,612</td><td>4%</td><td>Yes</td></tr>
+<tr><td><strong>Low poly</strong></td><td>1</td><td>98,385</td><td>2%</td><td>Yes</td></tr>
+</tbody>
+</table></div>
+
+    <p>"Other" holds games with a look of their own, such as Brookhaven's classic town and RIVALS' clean grey
+    arenas. Single games move these numbers a lot: Anime Pixel Legends is more than half of the anime total, and
+    Steal An Egg is two thirds of bright studs.</p>
+    <h3>Tycoons, since that is what the starter is</h3>
+<div class="tw"><table>
+<thead><tr><th>Tycoon</th><th>Playing</th><th>Created</th><th>Style</th></tr></thead>
+<tbody>
+<tr><td>Steal An Egg</td><td>714,775</td><td>25 Jul 2026</td><td>Bright studs</td></tr>
+<tr><td>Snipe For Animals</td><td>161,914</td><td>14 Nov 2026</td><td>Bright studs</td></tr>
+<tr><td>Chop a Tree and Grow an Egg</td><td>101,198</td><td>4 Nov 2026</td><td>Bright studs</td></tr>
+<tr><td>Throw An Egg Into Space</td><td>76,050</td><td>10 Nov 2026</td><td>Soft toy</td></tr>
+<tr><td>Steal a Brainrot</td><td>51,476</td><td>16 May 2025</td><td>Bright studs</td></tr>
+<tr><td>Steal an Anime Pack</td><td>44,548</td><td>14 Aug 2026</td><td>Anime</td></tr>
+<tr><td>Build a Bakery</td><td>36,042</td><td>30 Dec 2025</td><td>Soft toy</td></tr>
+<tr><td>Throw Food For Animals</td><td>23,770</td><td>18 Sep 2026</td><td>Bright studs</td></tr>
+</tbody>
+</table></div>
+
+    <p>6 of these 8 were created since July 2026, so new tycoons can still reach the top. That does not
+    mean the style caused it. These games also share simple one-line ideas and a lot of copying, which makes it
+    harder to stand out.</p>
+<details>
+<summary><strong>All 45 games and how they were sorted</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>#</th><th>Game</th><th>Playing</th><th>Type on Roblox</th><th>Style</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><a href="https://www.roblox.com/games/127888232241302">Anime Pixel Legends</a></td><td>930,377</td><td>Turn-based RPG</td><td>Anime</td></tr>
+<tr><td>2</td><td><a href="https://www.roblox.com/games/107778070777162">Steal An Egg</a></td><td>714,775</td><td>Tycoon</td><td>Bright studs</td></tr>
+<tr><td>3</td><td><a href="https://www.roblox.com/games/920587237">Adopt Me</a></td><td>347,659</td><td>Pet Care</td><td>Soft toy</td></tr>
+<tr><td>4</td><td><a href="https://www.roblox.com/games/2753915549">Blox Fruits</a></td><td>310,496</td><td>Action RPG</td><td>Anime</td></tr>
+<tr><td>5</td><td><a href="https://www.roblox.com/games/4924922222">Brookhaven RP</a></td><td>251,850</td><td>Life</td><td>Other</td></tr>
+<tr><td>6</td><td><a href="https://www.roblox.com/games/17625359962">RIVALS</a></td><td>178,897</td><td>Deathmatch Shooter</td><td>Other</td></tr>
+<tr><td>7</td><td><a href="https://www.roblox.com/games/134649509355224">Snipe For Animals</a></td><td>161,914</td><td>Tycoon</td><td>Bright studs</td></tr>
+<tr><td>8</td><td><a href="https://www.roblox.com/games/79546208627805">99 Nights in the Forest</a></td><td>140,261</td><td>Survival</td><td>Dark survival</td></tr>
+<tr><td>9</td><td><a href="https://www.roblox.com/games/142823291">Murder Mystery 2</a></td><td>109,834</td><td>1 vs All</td><td>Dark survival</td></tr>
+<tr><td>10</td><td><a href="https://www.roblox.com/games/86473586185495">Chop a Tree and Grow an Egg</a></td><td>101,198</td><td>Tycoon</td><td>Bright studs</td></tr>
+<tr><td>11</td><td><a href="https://www.roblox.com/games/16732694052">Fisch</a></td><td>98,385</td><td>Simulation</td><td>Low poly</td></tr>
+<tr><td>12</td><td><a href="https://www.roblox.com/games/1537690962">Bee Swarm Simulator</a></td><td>93,510</td><td>Incremental Simulator</td><td>Other</td></tr>
+<tr><td>13</td><td><a href="https://www.roblox.com/games/121864768012064">Fish It</a></td><td>86,157</td><td>Incremental Simulator</td><td>Soft toy</td></tr>
+<tr><td>14</td><td><a href="https://www.roblox.com/games/16116270224">Dandy's World</a></td><td>82,775</td><td>Escape</td><td>Soft toy</td></tr>
+<tr><td>15</td><td><a href="https://www.roblox.com/games/128516664027669">Throw An Egg Into Space</a></td><td>76,050</td><td>Tycoon</td><td>Soft toy</td></tr>
+<tr><td>16</td><td><a href="https://www.roblox.com/games/8304191830">Anime Adventures</a></td><td>72,379</td><td>Tower Defense</td><td>Anime</td></tr>
+<tr><td>17</td><td><a href="https://www.roblox.com/games/13775256536">Toilet Tower Defense</a></td><td>70,746</td><td>Tower Defense</td><td>Other</td></tr>
+<tr><td>18</td><td><a href="https://www.roblox.com/games/88188124447968">Roburbia</a></td><td>66,713</td><td>Life</td><td>Soft toy</td></tr>
+<tr><td>19</td><td><a href="https://www.roblox.com/games/115862955981341">Road to Area 51</a></td><td>63,873</td><td>Adventure</td><td>Warm cinematic</td></tr>
+<tr><td>20</td><td><a href="https://www.roblox.com/games/101277003916102">Hyper Realistic Ragdoll</a></td><td>62,343</td><td>Physics Sim</td><td>Other</td></tr>
+<tr><td>21</td><td><a href="https://www.roblox.com/games/9391468976">Jujutsu Shenanigans</a></td><td>59,720</td><td>Battlegrounds &amp; Fighting</td><td>Anime</td></tr>
+<tr><td>22</td><td><a href="https://www.roblox.com/games/8737899170">Pet Simulator 99</a></td><td>58,438</td><td>Incremental Simulator</td><td>Soft toy</td></tr>
+<tr><td>23</td><td><a href="https://www.roblox.com/games/109983668079237">Steal a Brainrot</a></td><td>51,476</td><td>Tycoon</td><td>Bright studs</td></tr>
+<tr><td>24</td><td><a href="https://www.roblox.com/games/10449761463">The Strongest Battlegrounds</a></td><td>50,537</td><td>Battlegrounds &amp; Fighting</td><td>Anime</td></tr>
+<tr><td>25</td><td><a href="https://www.roblox.com/games/125668991074299">Build an AI</a></td><td>47,860</td><td>Simulation</td><td>Warm cinematic</td></tr>
+<tr><td>26</td><td><a href="https://www.roblox.com/games/15101393044">Dress To Impress</a></td><td>47,474</td><td>Dress Up</td><td>Other</td></tr>
+<tr><td>27</td><td><a href="https://www.roblox.com/games/133151378618377">Steal an Anime Pack</a></td><td>44,548</td><td>Tycoon</td><td>Anime</td></tr>
+<tr><td>28</td><td><a href="https://www.roblox.com/games/9872472334">Evade</a></td><td>44,480</td><td>Survival</td><td>Dark survival</td></tr>
+<tr><td>29</td><td><a href="https://www.roblox.com/games/15532962292">Sol's RNG x Ado</a></td><td>38,516</td><td>Incremental Simulator</td><td>Anime</td></tr>
+<tr><td>30</td><td><a href="https://www.roblox.com/games/129481103505596">คนใต้เนทีฟ - Native Southerner</a></td><td>36,632</td><td>Simulation</td><td>Warm cinematic</td></tr>
+<tr><td>31</td><td><a href="https://www.roblox.com/games/6961824067">Fling Things and People</a></td><td>36,315</td><td>Physics Sim</td><td>Other</td></tr>
+<tr><td>32</td><td><a href="https://www.roblox.com/games/113450637321433">Build a Bakery</a></td><td>36,042</td><td>Tycoon</td><td>Soft toy</td></tr>
+<tr><td>33</td><td><a href="https://www.roblox.com/games/7041939546">Catalog Avatar Creator</a></td><td>35,567</td><td>Avatar Shopping</td><td>Other</td></tr>
+<tr><td>34</td><td><a href="https://www.roblox.com/games/93978595733734">Violence District</a></td><td>34,682</td><td>1 vs All</td><td>Dark survival</td></tr>
+<tr><td>35</td><td><a href="https://www.roblox.com/games/18687417158">Forsaken</a></td><td>33,864</td><td>1 vs All</td><td>Dark survival</td></tr>
+<tr><td>36</td><td><a href="https://www.roblox.com/games/132335197074703">Giftsplosion</a></td><td>32,220</td><td>Showcase &amp; Hub</td><td>Other</td></tr>
+<tr><td>37</td><td><a href="https://www.roblox.com/games/107573139811370">Anime Crusaders X</a></td><td>31,210</td><td>Tower Defense</td><td>Anime</td></tr>
+<tr><td>38</td><td><a href="https://www.roblox.com/games/73956553001240">Volleyball Legends</a></td><td>30,158</td><td>Sports</td><td>Anime</td></tr>
+<tr><td>39</td><td><a href="https://www.roblox.com/games/100439867534934">Siren Head: INVASION</a></td><td>27,697</td><td>Open World Action</td><td>Dark survival</td></tr>
+<tr><td>40</td><td><a href="https://www.roblox.com/games/78884249003161">Voxel Wars</a></td><td>26,118</td><td>Deathmatch Shooter</td><td>Warm cinematic</td></tr>
+<tr><td>41</td><td><a href="https://www.roblox.com/games/107535308163741">Huss Valley</a></td><td>26,066</td><td>Battlegrounds &amp; Fighting</td><td>Bright studs</td></tr>
+<tr><td>42</td><td><a href="https://www.roblox.com/games/78203199643918">untitled monkey game</a></td><td>24,974</td><td>Survival</td><td>Dark survival</td></tr>
+<tr><td>43</td><td><a href="https://www.roblox.com/games/91523653293303">Real Plane Damage</a></td><td>24,129</td><td>Simulation</td><td>Warm cinematic</td></tr>
+<tr><td>44</td><td><a href="https://www.roblox.com/games/13379208636">Attack on Titan Revolution</a></td><td>23,839</td><td>Action RPG</td><td>Anime</td></tr>
+<tr><td>45</td><td><a href="https://www.roblox.com/games/120219252362013">Throw Food For Animals</a></td><td>23,770</td><td>Tycoon</td><td>Bright studs</td></tr>
+</tbody>
+</table></div>
+</details>
+
+    <h3>The colours, measured</h3>
+    <p>Colour strength is how far a colour is from grey. Vivid means both strong and bright.</p>
+<div class="tw"><table>
+<thead><tr><th>Style</th><th>Images</th><th>Colour strength</th><th>Brightness</th><th>Nearly black</th><th>Vivid</th></tr></thead>
+<tbody>
+<tr><td>Bright studs</td><td>28</td><td>64%</td><td>79%</td><td>4%</td><td>55%</td></tr>
+<tr><td>Soft toy</td><td>32</td><td>54%</td><td>72%</td><td>7%</td><td>30%</td></tr>
+<tr><td>Anime</td><td>44</td><td>49%</td><td>57%</td><td>18%</td><td>19%</td></tr>
+<tr><td>Low poly</td><td>5</td><td>39%</td><td>70%</td><td>4%</td><td>12%</td></tr>
+<tr><td>Warm cinematic</td><td>25</td><td>43%</td><td>51%</td><td>21%</td><td>8%</td></tr>
+<tr><td>Dark survival</td><td>30</td><td>52%</td><td>39%</td><td>39%</td><td>12%</td></tr>
+</tbody>
+</table></div>
+
+    <p>The families really are different. More than half of a typical bright studs picture is vivid colour, against
+    12% for dark survival. Low poly is based on a single game, so treat that row as a rough guide.</p>
+
+    <h2 id="styles">4 · The five styles</h2>
+    <p>Each one has its own recipe. Open the colour and lighting tables to copy the exact values, which come
+    straight from the kit's code.</p>
+    <h3 id="studs">Bright studs</h3>
+    <p>Looks like a plastic building set. Every surface has studs and every colour is at full strength.</p>
+<figure class="m">
+<img src="../assets/media/shots/style-studs.jpg" width="1200" height="820" style="height:auto" loading="lazy" alt="A small museum in the bright studs style with a menu on the left, cash in the corner and a shop panel on the right.">
+<figcaption><span class="n">Fig 16.2</span> Bright studs: the full scene with its menus.</figcaption>
+</figure>
+<p><strong>What makes it recognisable</strong></p>
+<ul>
+<li>Studs on walls, floors and trees, not just the ground</li>
+<li>Pure red, yellow, green and blue, with no greys in the middle</li>
+<li>Midday light with weak shadows, so nothing is ever dark</li>
+<li>Names, rarity and money per second floating over everything you can own</li>
+<li>Rainbow text for the rarest items</li>
+</ul>
+<figure class="m">
+<img src="../assets/media/shots/style-studs-close.jpg" width="1040" height="710" style="height:auto" loading="lazy" alt="Close view of a grinning stone idol on a pedestal in the bright studs style.">
+<figcaption><span class="n">Fig 16.3</span> Bright studs up close.</figcaption>
+</figure>
+<div class="tw"><table>
+<tbody>
+<tr><td>See it in</td><td><a href="https://www.roblox.com/games/107778070777162">Steal An Egg</a>, <a href="https://www.roblox.com/games/134649509355224">Snipe For Animals</a>, <a href="https://www.roblox.com/games/86473586185495">Chop a Tree and Grow an Egg</a>, <a href="https://www.roblox.com/games/109983668079237">Steal a Brainrot</a></td></tr>
+<tr><td>Good for</td><td>Tycoons, steal games, collecting games</td></tr>
+<tr><td>Cost to build</td><td>Lowest. Plain blocks are the look, so there is nothing to model.</td></tr>
+<tr><td>Easy mistake</td><td>Using soft or muted colours. At half strength it looks unfinished instead of bold.</td></tr>
+<tr><td>Useful trick</td><td>Studio still has a built-in stud surface. Setting a part's surfaces to <code>Studs</code> needs no texture at all.</td></tr>
+<tr><td>Add to AI model prompts</td><td><code>blocky chunky toy brick style, flat bright saturated colors, no texture detail</code></td></tr>
+</tbody>
+</table></div>
+<details>
+<summary><strong>Bright studs: colours and materials</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>Part of the world</th><th>Colour</th><th>Material</th></tr></thead>
+<tbody>
+<tr><td>ground</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(70,200,75)"></span> <code>70, 200, 75</code></td><td>Plastic</td></tr>
+<tr><td>floor</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(235,235,240)"></span> <code>235, 235, 240</code></td><td>Plastic</td></tr>
+<tr><td>floorAlt</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(190,195,205)"></span> <code>190, 195, 205</code></td><td>Plastic</td></tr>
+<tr><td>path</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(215,50,50)"></span> <code>215, 50, 50</code></td><td>Plastic</td></tr>
+<tr><td>wall</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(150,95,60)"></span> <code>150, 95, 60</code></td><td>Plastic</td></tr>
+<tr><td>trim</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,200,40)"></span> <code>255, 200, 40</code></td><td>Plastic</td></tr>
+<tr><td>pedestal</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(60,130,245)"></span> <code>60, 130, 245</code></td><td>Plastic</td></tr>
+<tr><td>leaf</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(50,170,60)"></span> <code>50, 170, 60</code></td><td>Plastic</td></tr>
+<tr><td>trunk</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(125,75,45)"></span> <code>125, 75, 45</code></td><td>Plastic</td></tr>
+<tr><td>glow</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(190,70,255)"></span> <code>190, 70, 255</code></td><td>Neon</td></tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><strong>Bright studs: lighting</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>Setting</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>LightingStyle</td><td><code>Soft</code></td></tr>
+<tr><td>ClockTime</td><td><code>13.5</code></td></tr>
+<tr><td>Brightness</td><td><code>2.4</code></td></tr>
+<tr><td>Ambient</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(140,140,150)"></span> <code>140, 140, 150</code></td></tr>
+<tr><td>OutdoorAmbient</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(150,150,160)"></span> <code>150, 150, 160</code></td></tr>
+<tr><td>EnvironmentDiffuseScale</td><td><code>0.3</code></td></tr>
+<tr><td>EnvironmentSpecularScale</td><td><code>0</code></td></tr>
+<tr><td>ShadowSoftness</td><td><code>0.1</code></td></tr>
+<tr><td>Atmosphere</td><td><code>Density = 0.18, Offset = 0.2, Color = (190, 225, 255), Decay = (120, 180, 255), Haze = 0, Glare = 0</code></td></tr>
+<tr><td>ColorCorrectionEffect</td><td><code>Saturation = 0.2, Contrast = 0.06, Brightness = 0.02</code></td></tr>
+</tbody>
+</table></div>
+</details>
+    <h3 id="toy">Soft toy</h3>
+    <p>Vinyl toys and sweets. Edges are rounded, surfaces are smooth, and everything looks squeezable.</p>
+<figure class="m">
+<img src="../assets/media/shots/style-toy.jpg" width="1200" height="820" style="height:auto" loading="lazy" alt="A small museum in the soft toy style with a menu on the left, cash in the corner and a shop panel on the right.">
+<figcaption><span class="n">Fig 16.4</span> Soft toy: the full scene with its menus.</figcaption>
+</figure>
+<p><strong>What makes it recognisable</strong></p>
+<ul>
+<li>No sharp edges anywhere, including floors and people</li>
+<li>Candy colours that are lighter than studs but still strong</li>
+<li>Coloured outlines (dark purple) instead of black</li>
+<li>Large corner rounding in the menus</li>
+<li>Big simple eyes on creatures</li>
+</ul>
+<figure class="m">
+<img src="../assets/media/shots/style-toy-close.jpg" width="1040" height="710" style="height:auto" loading="lazy" alt="Close view of a grinning stone idol on a pedestal in the soft toy style.">
+<figcaption><span class="n">Fig 16.5</span> Soft toy up close.</figcaption>
+</figure>
+<div class="tw"><table>
+<tbody>
+<tr><td>See it in</td><td><a href="https://www.roblox.com/games/920587237">Adopt Me</a>, <a href="https://www.roblox.com/games/121864768012064">Fish It</a>, <a href="https://www.roblox.com/games/16116270224">Dandy's World</a>, <a href="https://www.roblox.com/games/128516664027669">Throw An Egg Into Space</a></td></tr>
+<tr><td>Good for</td><td>Pets, cooking, cosy games, younger players</td></tr>
+<tr><td>Cost to build</td><td>Low to medium. Blocks must be rounded, and creatures need real models.</td></tr>
+<tr><td>Easy mistake</td><td>Going too pale. The first attempt here did: 10% vivid colour against 30% in the real games.</td></tr>
+<tr><td>Useful trick</td><td>The kit rounds a box by joining cylinders and balls to it once, then copying the result.</td></tr>
+<tr><td>Add to AI model prompts</td><td><code>cute soft rounded vinyl toy style, smooth plastic, candy colors, big eyes, simple shapes</code></td></tr>
+</tbody>
+</table></div>
+<details>
+<summary><strong>Soft toy: colours and materials</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>Part of the world</th><th>Colour</th><th>Material</th></tr></thead>
+<tbody>
+<tr><td>ground</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(105,215,85)"></span> <code>105, 215, 85</code></td><td>SmoothPlastic</td></tr>
+<tr><td>floor</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,226,168)"></span> <code>255, 226, 168</code></td><td>SmoothPlastic</td></tr>
+<tr><td>floorAlt</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,205,140)"></span> <code>255, 205, 140</code></td><td>SmoothPlastic</td></tr>
+<tr><td>path</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,200,90)"></span> <code>255, 200, 90</code></td><td>SmoothPlastic</td></tr>
+<tr><td>wall</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(140,105,255)"></span> <code>140, 105, 255</code></td><td>SmoothPlastic</td></tr>
+<tr><td>trim</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,255,255)"></span> <code>255, 255, 255</code></td><td>SmoothPlastic</td></tr>
+<tr><td>pedestal</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,95,160)"></span> <code>255, 95, 160</code></td><td>SmoothPlastic</td></tr>
+<tr><td>leaf</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(40,200,120)"></span> <code>40, 200, 120</code></td><td>SmoothPlastic</td></tr>
+<tr><td>trunk</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(185,110,70)"></span> <code>185, 110, 70</code></td><td>SmoothPlastic</td></tr>
+<tr><td>glow</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(70,225,255)"></span> <code>70, 225, 255</code></td><td>Neon</td></tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><strong>Soft toy: lighting</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>Setting</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>LightingStyle</td><td><code>Soft</code></td></tr>
+<tr><td>ClockTime</td><td><code>14.5</code></td></tr>
+<tr><td>Brightness</td><td><code>2</code></td></tr>
+<tr><td>Ambient</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(140,130,155)"></span> <code>140, 130, 155</code></td></tr>
+<tr><td>OutdoorAmbient</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(150,142,168)"></span> <code>150, 142, 168</code></td></tr>
+<tr><td>EnvironmentDiffuseScale</td><td><code>0.6</code></td></tr>
+<tr><td>EnvironmentSpecularScale</td><td><code>0.25</code></td></tr>
+<tr><td>ShadowSoftness</td><td><code>0.6</code></td></tr>
+<tr><td>Atmosphere</td><td><code>Density = 0.2, Offset = 0.1, Color = (215, 232, 255), Decay = (130, 190, 255), Haze = 0.2, Glare = 0</code></td></tr>
+<tr><td>ColorCorrectionEffect</td><td><code>Saturation = 0.22, Contrast = 0.05, TintColor = (255, 250, 252)</code></td></tr>
+<tr><td>BloomEffect</td><td><code>Intensity = 0.35, Size = 24, Threshold = 1.6</code></td></tr>
+</tbody>
+</table></div>
+</details>
+    <h3 id="cinematic">Warm cinematic</h3>
+    <p>Blocky people in a believable place. The lighting does most of the work.</p>
+<figure class="m">
+<img src="../assets/media/shots/style-cinematic.jpg" width="1200" height="820" style="height:auto" loading="lazy" alt="A small museum in the warm cinematic style with a menu on the left, cash in the corner and a shop panel on the right.">
+<figcaption><span class="n">Fig 16.6</span> Warm cinematic: the full scene with its menus.</figcaption>
+</figure>
+<p><strong>What makes it recognisable</strong></p>
+<ul>
+<li>Late-afternoon sun and warm lamps against cool shadows</li>
+<li>Real materials: wood, brick, marble, cobblestone</li>
+<li>Muted colours, so the lamps stand out</li>
+<li>Thin, dark, see-through menus with one accent colour</li>
+<li>Plain modern lettering with almost no outline</li>
+</ul>
+<figure class="m">
+<img src="../assets/media/shots/style-cinematic-close.jpg" width="1040" height="710" style="height:auto" loading="lazy" alt="Close view of a grinning stone idol on a pedestal in the warm cinematic style.">
+<figcaption><span class="n">Fig 16.7</span> Warm cinematic up close.</figcaption>
+</figure>
+<div class="tw"><table>
+<tbody>
+<tr><td>See it in</td><td><a href="https://www.roblox.com/games/115862955981341">Road to Area 51</a>, <a href="https://www.roblox.com/games/125668991074299">Build an AI</a>, <a href="https://www.roblox.com/games/129481103505596">คนใต้เนทีฟ - Native Southerner</a>, <a href="https://www.roblox.com/games/78884249003161">Voxel Wars</a></td></tr>
+<tr><td>Good for</td><td>Shops, jobs, story and building games, older players</td></tr>
+<tr><td>Cost to build</td><td>Medium. The building is simple, but props need detail up close.</td></tr>
+<tr><td>Easy mistake</td><td>Lamps that are too strong. They turn everything orange, as the first attempt here did.</td></tr>
+<tr><td>Useful trick</td><td>Turn on the 2022 materials in the project file. Scripts are not allowed to change that setting.</td></tr>
+<tr><td>Add to AI model prompts</td><td><code>realistic weathered material, detailed PBR textures, subtle wear, museum quality</code></td></tr>
+</tbody>
+</table></div>
+<details>
+<summary><strong>Warm cinematic: colours and materials</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>Part of the world</th><th>Colour</th><th>Material</th></tr></thead>
+<tbody>
+<tr><td>ground</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(92,104,72)"></span> <code>92, 104, 72</code></td><td>Grass</td></tr>
+<tr><td>floor</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(140,104,76)"></span> <code>140, 104, 76</code></td><td>WoodPlanks</td></tr>
+<tr><td>floorAlt</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(122,90,66)"></span> <code>122, 90, 66</code></td><td>WoodPlanks</td></tr>
+<tr><td>path</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(115,105,95)"></span> <code>115, 105, 95</code></td><td>Cobblestone</td></tr>
+<tr><td>wall</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(142,92,78)"></span> <code>142, 92, 78</code></td><td>Brick</td></tr>
+<tr><td>trim</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(92,66,48)"></span> <code>92, 66, 48</code></td><td>Wood</td></tr>
+<tr><td>pedestal</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(165,160,150)"></span> <code>165, 160, 150</code></td><td>Marble</td></tr>
+<tr><td>leaf</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(50,75,40)"></span> <code>50, 75, 40</code></td><td>Grass</td></tr>
+<tr><td>trunk</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(80,55,40)"></span> <code>80, 55, 40</code></td><td>Wood</td></tr>
+<tr><td>glow</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,185,95)"></span> <code>255, 185, 95</code></td><td>Neon</td></tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><strong>Warm cinematic: lighting</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>Setting</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>LightingStyle</td><td><code>Realistic</code></td></tr>
+<tr><td>ClockTime</td><td><code>17.35</code></td></tr>
+<tr><td>Brightness</td><td><code>2</code></td></tr>
+<tr><td>Ambient</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(78,72,84)"></span> <code>78, 72, 84</code></td></tr>
+<tr><td>OutdoorAmbient</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(104,100,122)"></span> <code>104, 100, 122</code></td></tr>
+<tr><td>EnvironmentDiffuseScale</td><td><code>1</code></td></tr>
+<tr><td>EnvironmentSpecularScale</td><td><code>1</code></td></tr>
+<tr><td>ShadowSoftness</td><td><code>0.3</code></td></tr>
+<tr><td>Atmosphere</td><td><code>Density = 0.3, Offset = 0.15, Color = (226, 196, 168), Decay = (128, 108, 128), Haze = 1.4, Glare = 0.3</code></td></tr>
+<tr><td>ColorCorrectionEffect</td><td><code>Saturation = -0.12, Contrast = 0.08, TintColor = (255, 240, 222)</code></td></tr>
+<tr><td>BloomEffect</td><td><code>Intensity = 0.4, Size = 28, Threshold = 1.6</code></td></tr>
+<tr><td>SunRaysEffect</td><td><code>Intensity = 0.08, Spread = 0.6</code></td></tr>
+<tr><td>Lamps</td><td><code>color = (255, 205, 150), brightness = 1.1, range = 22</code></td></tr>
+</tbody>
+</table></div>
+</details>
+    <h3 id="dark">Dark survival</h3>
+    <p>Night, one light source, and not much else. What you cannot see is the point.</p>
+<figure class="m">
+<img src="../assets/media/shots/style-dark.jpg" width="1200" height="820" style="height:auto" loading="lazy" alt="A small museum in the dark survival style with a menu on the left, cash in the corner and a shop panel on the right.">
+<figcaption><span class="n">Fig 16.8</span> Dark survival: the full scene with its menus.</figcaption>
+</figure>
+<p><strong>What makes it recognisable</strong></p>
+<ul>
+<li>Black sky with a few pools of warm light</li>
+<li>One glowing accent colour, usually red, kept for danger</li>
+<li>Bare trees, concrete and rough wood</li>
+<li>Typewriter lettering and plain flat menus</li>
+<li>Long hard shadows</li>
+</ul>
+<figure class="m">
+<img src="../assets/media/shots/style-dark-close.jpg" width="1040" height="710" style="height:auto" loading="lazy" alt="Close view of a grinning stone idol on a pedestal in the dark survival style.">
+<figcaption><span class="n">Fig 16.9</span> Dark survival up close.</figcaption>
+</figure>
+<div class="tw"><table>
+<tbody>
+<tr><td>See it in</td><td><a href="https://www.roblox.com/games/79546208627805">99 Nights in the Forest</a>, <a href="https://www.roblox.com/games/142823291">Murder Mystery 2</a>, <a href="https://www.roblox.com/games/9872472334">Evade</a>, <a href="https://www.roblox.com/games/93978595733734">Violence District</a></td></tr>
+<tr><td>Good for</td><td>Survival, horror, chase games, co-op</td></tr>
+<tr><td>Cost to build</td><td>Low for the world. Higher for a monster that has to be frightening.</td></tr>
+<tr><td>Easy mistake</td><td>Making it too dark to play. Keep the floor and the exits readable.</td></tr>
+<tr><td>Useful trick</td><td>Light exhibits and faces from the front. Lamps placed behind them leave a black outline.</td></tr>
+<tr><td>Add to AI model prompts</td><td><code>creepy dark cracked stone, hollow staring eyes, unsettling proportions, desaturated</code></td></tr>
+</tbody>
+</table></div>
+<details>
+<summary><strong>Dark survival: colours and materials</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>Part of the world</th><th>Colour</th><th>Material</th></tr></thead>
+<tbody>
+<tr><td>ground</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(56,78,50)"></span> <code>56, 78, 50</code></td><td>Grass</td></tr>
+<tr><td>floor</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(92,90,90)"></span> <code>92, 90, 90</code></td><td>Concrete</td></tr>
+<tr><td>floorAlt</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(76,74,76)"></span> <code>76, 74, 76</code></td><td>Concrete</td></tr>
+<tr><td>path</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(78,70,64)"></span> <code>78, 70, 64</code></td><td>Ground</td></tr>
+<tr><td>wall</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(88,84,84)"></span> <code>88, 84, 84</code></td><td>Concrete</td></tr>
+<tr><td>trim</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(66,52,46)"></span> <code>66, 52, 46</code></td><td>Wood</td></tr>
+<tr><td>pedestal</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(70,70,78)"></span> <code>70, 70, 78</code></td><td>Slate</td></tr>
+<tr><td>leaf</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(30,28,26)"></span> <code>30, 28, 26</code></td><td>Wood</td></tr>
+<tr><td>trunk</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(60,54,50)"></span> <code>60, 54, 50</code></td><td>Wood</td></tr>
+<tr><td>glow</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,45,35)"></span> <code>255, 45, 35</code></td><td>Neon</td></tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><strong>Dark survival: lighting</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>Setting</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>LightingStyle</td><td><code>Realistic</code></td></tr>
+<tr><td>ClockTime</td><td><code>1.5</code></td></tr>
+<tr><td>Brightness</td><td><code>1.8</code></td></tr>
+<tr><td>Ambient</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(52,58,82)"></span> <code>52, 58, 82</code></td></tr>
+<tr><td>OutdoorAmbient</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(80,94,138)"></span> <code>80, 94, 138</code></td></tr>
+<tr><td>EnvironmentDiffuseScale</td><td><code>0.4</code></td></tr>
+<tr><td>EnvironmentSpecularScale</td><td><code>0.3</code></td></tr>
+<tr><td>ShadowSoftness</td><td><code>0.2</code></td></tr>
+<tr><td>Atmosphere</td><td><code>Density = 0.42, Offset = 0.25, Color = (62, 74, 98), Decay = (28, 34, 48), Haze = 2.2, Glare = 0</code></td></tr>
+<tr><td>ColorCorrectionEffect</td><td><code>Saturation = 0.05, Contrast = 0.1, TintColor = (235, 240, 255)</code></td></tr>
+<tr><td>BloomEffect</td><td><code>Intensity = 0.8, Size = 30, Threshold = 1</code></td></tr>
+<tr><td>Lamps</td><td><code>color = (255, 188, 128), brightness = 1.7, range = 28</code></td></tr>
+</tbody>
+</table></div>
+</details>
+    <h3 id="lowpoly">Low poly</h3>
+    <p>Flat-sided shapes, like folded paper. Calm and tidy.</p>
+<figure class="m">
+<img src="../assets/media/shots/style-lowpoly.jpg" width="1200" height="820" style="height:auto" loading="lazy" alt="A small museum in the low poly style with a menu on the left, cash in the corner and a shop panel on the right.">
+<figcaption><span class="n">Fig 16.10</span> Low poly: the full scene with its menus.</figcaption>
+</figure>
+<p><strong>What makes it recognisable</strong></p>
+<ul>
+<li>Visible flat faces on trees and rocks</li>
+<li>Natural colours: sage, sand, slate, wood</li>
+<li>Clear afternoon light with crisp shadows</li>
+<li>Paper-coloured menus with brown outlines</li>
+<li>Haze in the distance for depth</li>
+</ul>
+<figure class="m">
+<img src="../assets/media/shots/style-lowpoly-close.jpg" width="1040" height="710" style="height:auto" loading="lazy" alt="Close view of a grinning stone idol on a pedestal in the low poly style.">
+<figcaption><span class="n">Fig 16.11</span> Low poly up close.</figcaption>
+</figure>
+<div class="tw"><table>
+<tbody>
+<tr><td>See it in</td><td><a href="https://www.roblox.com/games/16732694052">Fisch</a></td></tr>
+<tr><td>Good for</td><td>Fishing, exploring, adventure</td></tr>
+<tr><td>Cost to build</td><td>Medium. Trees are easy, animals and boats need modelling.</td></tr>
+<tr><td>Easy mistake</td><td>Smooth round shapes. One rounded object breaks the look.</td></tr>
+<tr><td>Useful trick</td><td>The pine trees are built from four corner wedges per layer, with no imported models.</td></tr>
+<tr><td>Add to AI model prompts</td><td><code>low poly faceted flat shaded style, few triangles, muted solid colors</code></td></tr>
+</tbody>
+</table></div>
+<details>
+<summary><strong>Low poly: colours and materials</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>Part of the world</th><th>Colour</th><th>Material</th></tr></thead>
+<tbody>
+<tr><td>ground</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(128,168,98)"></span> <code>128, 168, 98</code></td><td>SmoothPlastic</td></tr>
+<tr><td>floor</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(214,200,172)"></span> <code>214, 200, 172</code></td><td>SmoothPlastic</td></tr>
+<tr><td>floorAlt</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(198,182,152)"></span> <code>198, 182, 152</code></td><td>SmoothPlastic</td></tr>
+<tr><td>path</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(206,180,136)"></span> <code>206, 180, 136</code></td><td>SmoothPlastic</td></tr>
+<tr><td>wall</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(160,148,138)"></span> <code>160, 148, 138</code></td><td>SmoothPlastic</td></tr>
+<tr><td>trim</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(118,84,62)"></span> <code>118, 84, 62</code></td><td>SmoothPlastic</td></tr>
+<tr><td>pedestal</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(146,152,160)"></span> <code>146, 152, 160</code></td><td>SmoothPlastic</td></tr>
+<tr><td>leaf</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(72,122,88)"></span> <code>72, 122, 88</code></td><td>SmoothPlastic</td></tr>
+<tr><td>trunk</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(112,80,60)"></span> <code>112, 80, 60</code></td><td>SmoothPlastic</td></tr>
+<tr><td>glow</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(120,225,205)"></span> <code>120, 225, 205</code></td><td>Neon</td></tr>
+</tbody>
+</table></div>
+</details>
+<details>
+<summary><strong>Low poly: lighting</strong></summary>
+<div class="tw"><table>
+<thead><tr><th>Setting</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>LightingStyle</td><td><code>Realistic</code></td></tr>
+<tr><td>ClockTime</td><td><code>16.2</code></td></tr>
+<tr><td>Brightness</td><td><code>2.6</code></td></tr>
+<tr><td>Ambient</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(95,100,125)"></span> <code>95, 100, 125</code></td></tr>
+<tr><td>OutdoorAmbient</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(118,125,150)"></span> <code>118, 125, 150</code></td></tr>
+<tr><td>EnvironmentDiffuseScale</td><td><code>0.5</code></td></tr>
+<tr><td>EnvironmentSpecularScale</td><td><code>0</code></td></tr>
+<tr><td>ShadowSoftness</td><td><code>0.15</code></td></tr>
+<tr><td>Atmosphere</td><td><code>Density = 0.33, Offset = 0.15, Color = (215, 222, 225), Decay = (140, 165, 190), Haze = 1.4, Glare = 0.1</code></td></tr>
+<tr><td>ColorCorrectionEffect</td><td><code>Saturation = -0.02, Contrast = 0.06, TintColor = (255, 248, 236)</code></td></tr>
+</tbody>
+</table></div>
+</details>
+
+    <h2 id="ui">5 · Menus and buttons</h2>
+    <p>The packs studied were
+    <a href="https://devforum.roblox.com/t/updated-plugin-epic-ui-pack-user-interface-assets/2206337">Epic UI Pack</a> (a Studio plugin, over 82,000 views on its forum post),
+    <a href="https://zxgly.itch.io/free-roblox-ui-pack">Zxgly's free Cartoony pack</a> (13 menus) and
+    <a href="https://altraeon.itch.io/simulator-ui-pack">Altraeon's simulator pack</a>. Only their previews were studied. None of their files were used. Read the licence before using any pack: Altraeon's, for example, bans reselling menus made from it.</p>
+    <h3>What nearly all of them share</h3>
+<div class="tw"><table>
+<thead><tr><th>Detail</th><th>Why it works</th><th>How to make it</th></tr></thead>
+<tbody>
+<tr><td>Thick dark outline on everything</td><td>Keeps menus readable over a busy, bright world</td><td><code>UIStroke</code>, 3–4 px</td></tr>
+<tr><td>Outline on the lettering too</td><td>White text stays readable on any colour</td><td><code>UIStroke</code> inside the label, 2–3 px</td></tr>
+<tr><td>Button that is lighter on top</td><td>Looks like a shiny physical button</td><td><code>UIGradient</code> with a hard step in the middle</td></tr>
+<tr><td>Darker edge along the bottom</td><td>Makes it look raised and pressable</td><td>A darker frame behind, showing 6 px</td></tr>
+<tr><td>Rounded corners</td><td>Friendlier, and matches the lettering</td><td><code>UICorner</code>, 12–22 px</td></tr>
+<tr><td>One colour per menu</td><td>Players learn the colour before the word</td><td>Red shop, orange bag, purple pets, and so on</td></tr>
+<tr><td>3D pictures of items</td><td>Shows exactly what you are buying, with no icon to draw</td><td><code>ViewportFrame</code> holding the real model</td></tr>
+</tbody>
+</table></div>
+
+    <h3>Where things go</h3>
+    <ul>
+      <li><strong>Left edge, middle:</strong> big square buttons for Shop, Index and Rebirth.</li>
+      <li><strong>Bottom left:</strong> cash in the largest lettering on screen, with income per second under it.</li>
+      <li><strong>Top centre:</strong> one line saying what to do next.</li>
+      <li><strong>Panels:</strong> coloured title bar, close button top right, one item per row, price on the button.</li>
+      <li><strong>In the world:</strong> name, rarity and income floating over each item.</li>
+    </ul>
+    <h3>Menu settings for each style</h3>
+<div class="tw"><table>
+<thead><tr><th>Style</th><th>Font</th><th>Corners</th><th>Outline</th><th>Text outline</th><th>See-through</th></tr></thead>
+<tbody>
+<tr><td>Bright studs</td><td><code>FredokaOne</code></td><td><code>12px</code></td><td><code>4</code></td><td><code>3</code></td><td><code>0</code></td></tr>
+<tr><td>Soft toy</td><td><code>FredokaOne</code></td><td><code>22px</code></td><td><code>3</code></td><td><code>2.5</code></td><td><code>0</code></td></tr>
+<tr><td>Warm cinematic</td><td><code>BuilderSansBold</code></td><td><code>8px</code></td><td><code>1</code></td><td><code>1</code></td><td><code>0.12</code></td></tr>
+<tr><td>Dark survival</td><td><code>SpecialElite</code></td><td><code>2px</code></td><td><code>1.5</code></td><td><code>1</code></td><td><code>0.15</code></td></tr>
+<tr><td>Low poly</td><td><code>BuilderSansExtraBold</code></td><td><code>6px</code></td><td><code>2</code></td><td><code>1.5</code></td><td><code>0</code></td></tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead><tr><th>Style</th><th>Outline</th><th>Text outline</th><th>Money</th></tr></thead>
+<tbody>
+<tr><td>Bright studs</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(0,0,0)"></span> <code>0, 0, 0</code></td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(0,0,0)"></span> <code>0, 0, 0</code></td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(95,255,95)"></span> <code>95, 255, 95</code></td></tr>
+<tr><td>Soft toy</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(80,60,125)"></span> <code>80, 60, 125</code></td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(80,60,125)"></span> <code>80, 60, 125</code></td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,225,110)"></span> <code>255, 225, 110</code></td></tr>
+<tr><td>Warm cinematic</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,225,185)"></span> <code>255, 225, 185</code></td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(20,14,10)"></span> <code>20, 14, 10</code></td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,205,125)"></span> <code>255, 205, 125</code></td></tr>
+<tr><td>Dark survival</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(150,145,138)"></span> <code>150, 145, 138</code></td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(0,0,0)"></span> <code>0, 0, 0</code></td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(228,222,210)"></span> <code>228, 222, 210</code></td></tr>
+<tr><td>Low poly</td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(74,58,48)"></span> <code>74, 58, 48</code></td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(74,58,48)"></span> <code>74, 58, 48</code></td><td><span style="display:inline-block;width:1.1em;height:1.1em;border-radius:3px;border:1px solid var(--line-2);vertical-align:-.2em;background:rgb(255,224,130)"></span> <code>255, 224, 130</code></td></tr>
+</tbody>
+</table></div>
+
+    <p>"Secret" and "Epic" here are labels on things with a fixed price. If players ever pay for a random result,
+    Roblox requires exact odds and regional checks. See <a href="07-monetization.html">Chapter 7</a>.</p>
+
+    <h2 id="icons">6 · What their store pictures do</h2>
+    <p>Looking at hundreds of icons and thumbnails together, the same tricks keep coming back, mostly on tycoons
+    and simulators:</p>
+    <ul>
+      <li><strong>One character and one huge object.</strong> An egg, a tree, a fish. You know the game before reading anything.</li>
+      <li><strong>A default-looking avatar as "you".</strong> Often with a red arrow and the word "YOU!".</li>
+      <li><strong>A very large number.</strong> Income per second, distance, or "1 in" odds.</li>
+      <li><strong>Before and after,</strong> or level 1 beside level 99.</li>
+      <li><strong>First-person hands</strong> doing the main action: chopping, scrubbing, throwing.</li>
+      <li><strong>Horror does the opposite:</strong> one face, black background, two or three words.</li>
+      <li><strong>Seasonal versions.</strong> Many had a holiday icon on the day this was checked.</li>
+    </ul>
+
+    <h2 id="kit">7 · The style kit</h2>
+    <p>It lives in <code>starter/src/shared/Styles</code> and needs no downloads or plugins.</p>
+<div class="tw"><table>
+<thead><tr><th>File</th><th>Job</th></tr></thead>
+<tbody>
+<tr><td><code>init.luau</code></td><td>The five styles as plain settings. This is the only file you edit to change a look.</td></tr>
+<tr><td><code>World.luau</code></td><td>Builds blocks, plants, lamps, people and floating labels in any style, and sets the lighting.</td></tr>
+<tr><td><code>Interface.luau</code></td><td>Builds the menus once. Every colour, font and outline comes from the style.</td></tr>
+<tr><td><code>Showcase.luau</code></td><td>The museum on this page. A demo only, so delete it from a real game.</td></tr>
+</tbody>
+</table></div>
+
+<pre class="code">local Shared = game:GetService("ReplicatedStorage").Shared
+local Styles = require(Shared.Styles)
+local World = require(Shared.Styles.World)
+
+-- Change this one line to change the look.
+local style = Styles.Studs
+
+World.applyLighting(style)
+local size, place = Vector3.new(40, 1, 40), CFrame.new(0, 0.5, 0)
+World.block(style, "floor", size, place, workspace)
+World.plant(style, Vector3.new(30, 0, 0), 1, workspace)</pre>
+    <p>The menus use Roblox's own <a href="https://create.roblox.com/docs/ui/styling">UI Styling</a>, which works like CSS: rules say what a button looks like, and
+    the style supplies the values. Building the whole scene took about 0.1 seconds for four styles and 1.4 seconds for
+    soft toy the first time, because it has to round its blocks.</p>
+    <h3>Adding a sixth style</h3>
+    <ol>
+      <li>Copy one block in <code>init.luau</code> and rename it.</li>
+      <li>Pick the shape: studs, round, plain or flat-sided.</li>
+      <li>Set the world colours, then the lighting, then the menus, in that order.</li>
+      <li>Run the showcase and compare it with three real games that use the look.</li>
+    </ol>
+    <div class="prompt">
+      <div class="head"><span class="id">F03</span><span class="lbl">Re-skin a game</span><button class="copy" type="button">Copy</button></div>
+      <pre>Re-skin this game in the [STYLE] style using src/shared/Styles.
+
+1. Read src/shared/Styles/init.luau first. Use World.block, World.plant and
+   Interface. Do not hard-code a colour, material or font anywhere else.
+2. Keep every game rule and number exactly as it is.
+3. Use original models, names and icons. Match the style, never copy
+   another game's characters, logo or assets.
+4. Build, open in Studio, and take three screenshots: the first thing a
+   player sees, a close-up of something they can buy, and an open menu.
+5. Check each one: can I read every label? Is anything overlapping? Is any
+   important object too dark or too pale?
+
+Show me the screenshots and list what still looks wrong.</pre>
+    </div>
+
+    <h2 id="close">8 · How close are they?</h2>
+    <p>The first number is the average for the real games' store art. The bold number is the rebuild.</p>
+<div class="tw"><table>
+<thead><tr><th>Style</th><th>Colour strength</th><th>Brightness</th><th>Nearly black</th><th>Vivid</th></tr></thead>
+<tbody>
+<tr><td>Bright studs</td><td>64% → <strong>62%</strong></td><td>79% → <strong>83%</strong></td><td>4% → <strong>0%</strong></td><td>55% → <strong>55%</strong></td></tr>
+<tr><td>Soft toy</td><td>54% → <strong>49%</strong></td><td>72% → <strong>89%</strong></td><td>7% → <strong>0%</strong></td><td>30% → <strong>37%</strong></td></tr>
+<tr><td>Warm cinematic</td><td>43% → <strong>38%</strong></td><td>51% → <strong>57%</strong></td><td>21% → <strong>9%</strong></td><td>8% → <strong>0%</strong></td></tr>
+<tr><td>Dark survival</td><td>52% → <strong>47%</strong></td><td>39% → <strong>27%</strong></td><td>39% → <strong>51%</strong></td><td>12% → <strong>4%</strong></td></tr>
+<tr><td>Low poly</td><td>39% → <strong>31%</strong></td><td>70% → <strong>66%</strong></td><td>4% → <strong>1%</strong></td><td>12% → <strong>0%</strong></td></tr>
+</tbody>
+</table></div>
+
+    <ul>
+      <li><strong>Bright studs is the closest match.</strong> Vivid colour is identical, and the rest is within a few points.</li>
+      <li><strong>Soft toy started far too pale.</strong> It had 30% colour strength and 10% vivid before it was fixed.</li>
+      <li><strong>Dark survival started too black and grey,</strong> then too orange. It is still darker than the real ones.</li>
+      <li><strong>Warm cinematic is the weakest.</strong> It depends on wood and brick textures that failed to download on the day, so those surfaces look flat in the pictures.</li>
+    </ul>
+    <p>Matching colours is not the same as matching quality. The real games have custom models, animation and
+    effects that this kit does not.</p>
+<figure class="m">
+<img src="../assets/media/shots/style-studs-playtest.jpg" width="1200" height="820" style="height:auto" loading="lazy" alt="The bright studs museum seen from inside a running game, with glowing eyes on the idol and the menus on screen.">
+<figcaption><span class="n">Fig 16.12</span> Bright studs in a running playtest. The glow on the eyes only appears when the game is running.</figcaption>
+</figure>
+
+    <h2 id="problems">9 · Problems worth knowing about</h2>
+<div class="tw"><table>
+<thead><tr><th>What happened</th><th>Why</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>Wood, brick and grass looked flat</td><td>Roblox's material textures are downloads, and the connection was dropping</td><td>Check the console for failed downloads before changing your materials</td></tr>
+<tr><td>The sign had no text</td><td>Lettering in the world takes a few seconds to appear after a build</td><td>Wait, then take the screenshot again</td></tr>
+<tr><td>A script could not turn on the 2022 materials</td><td>Roblox blocks scripts from changing it</td><td>Set it in <code>default.project.json</code>, as the starter now does</td></tr>
+<tr><td>AI-made models failed every time</td><td>Roblox's generator returned errors or its download failed</td><td>Have a version made from simple blocks ready, as the idol here is</td></tr>
+<tr><td>Exhibits were black shapes at night</td><td>The lamps were behind them</td><td>Add a hidden light in front</td></tr>
+<tr><td>Cinematic turned orange</td><td>Warm lamps, warm walls and extra contrast all added up</td><td>Warm up one thing, not all three</td></tr>
+</tbody>
+</table></div>
+
+    <h2 id="unproven">10 · What this does not prove</h2>
+    <ul>
+      <li><strong>That a style makes a game popular.</strong> Successful games use these looks. So do thousands that failed.</li>
+      <li><strong>Phones.</strong> The shop panel is 446 pixels tall and will not fit many phones held sideways. It needs scaling before release.</li>
+      <li><strong>Working menus.</strong> The buttons do nothing yet, and the cash and prices are examples.</li>
+      <li><strong>Four of the five in a running game.</strong> Only bright studs was playtested. The others were seen in the editor.</li>
+      <li><strong>Creatures, animation, sound and effects.</strong> None were built.</li>
+      <li><strong>Anime.</strong> Researched, not attempted.</li>
+    </ul>
+
+    <h2 id="choose">11 · Which one to choose</h2>
+<div class="tw"><table>
+<thead><tr><th>If you are making</th><th>Start with</th><th>Because</th></tr></thead>
+<tbody>
+<tr><td>A tycoon, steal or collecting game</td><td>Bright studs</td><td>It is what players of those games already expect, and it is the fastest to build</td></tr>
+<tr><td>Pets, cooking or something cosy</td><td>Soft toy</td><td>Friendly shapes suit it, but budget for creature models</td></tr>
+<tr><td>Survival or horror</td><td>Dark survival</td><td>Darkness hides simple building</td></tr>
+<tr><td>A shop, job or story game</td><td>Warm cinematic</td><td>Lighting makes plain rooms feel real</td></tr>
+<tr><td>Fishing or exploring</td><td>Low poly</td><td>It stays readable over long distances</td></tr>
+</tbody>
+</table></div>
+
+    <p>Whichever you pick, keep one thing players have not seen before. Copying the style gets you understood.
+    It does not get you noticed. For the game underneath, start with <a href="14-fast-path.html">The Fast Path</a>
+    and <a href="15-first-build.html">The First Build</a>.</p>
+
+    <h2 id="sources">12 · Sources</h2>
+    <ul>
+      <li>Roblox's live "Top Playing Now" chart and each game's public page, read 18 Dec 2026. Every game is linked in section 3.</li>
+      <li><a href="https://create.roblox.com/docs/ui/styling">Roblox docs: UI styling</a> and <a href="https://create.roblox.com/docs/ui/styling/css-comparisons">how it compares with CSS</a></li>
+      <li><a href="https://create.roblox.com/docs/ui/appearance-modifiers">Roblox docs: outlines, gradients and corners</a></li>
+      <li>UI packs: <a href="https://devforum.roblox.com/t/updated-plugin-epic-ui-pack-user-interface-assets/2206337">Epic UI Pack</a>, <a href="https://zxgly.itch.io/free-roblox-ui-pack">Zxgly Cartoony</a>, <a href="https://altraeon.itch.io/simulator-ui-pack">Altraeon simulator</a></li>
+    </ul>
+  </main>
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#short">The short version</a>
+    <a href="#method">How this was done</a>
+    <a href="#charts">What top games use</a>
+    <a href="#styles">The five styles</a>
+    <a href="#studs">· Bright studs</a>
+    <a href="#toy">· Soft toy</a>
+    <a href="#cinematic">· Warm cinematic</a>
+    <a href="#dark">· Dark survival</a>
+    <a href="#lowpoly">· Low poly</a>
+    <a href="#ui">Menus and buttons</a>
+    <a href="#icons">Store pictures</a>
+    <a href="#kit">The style kit</a>
+    <a href="#close">How close?</a>
+    <a href="#problems">Problems</a>
+    <a href="#unproven">Not proven</a>
+    <a href="#choose">Which to choose</a>
+    <a href="#sources">Sources</a>
+  </aside>
+</div>
+
+<script src="../assets/js/media.js"></script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

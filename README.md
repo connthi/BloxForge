@@ -29,6 +29,7 @@ other developers.
 | 13 | [The Idea Bank](pages/13-idea-bank.html) | Scored game concepts |
 | 14 | [The Fast Path](pages/14-fast-path.html) | Shortest route to a playable game, and what changed by December 2026 |
 | 15 | [The First Build](pages/15-first-build.html) | Field notes: what building and playtesting the first game was actually like |
+| 16 | [Art Styles](pages/16-art-styles.html) | What top games look like, and five styles rebuilt with full recipes |
 
 ---
 
