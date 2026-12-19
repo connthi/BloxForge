@@ -58,6 +58,10 @@ PAGES: list[dict] = [
          kicker="Chapter 21", title="Making It Feel Alive",
          desc="How still screens in a Roblox game became living moments: reveals, midnight, fight endings, quiet music, and the bugs only real play exposed."),
 
+    dict(path="pages/22-getting-ready-to-launch.html", group="Start", label="22 &#183; Getting ready to launch",
+         kicker="Chapter 22", title="Getting Ready to Launch",
+         desc="The last steps before a Roblox launch: trailer, covers, shop icons, tracking, an eight-player test with one person, and which publishing steps only the owner can do."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),

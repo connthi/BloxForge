@@ -35,6 +35,7 @@ other developers.
 | 19 | [The Build Lab](pages/19-build-lab.html) | How to make a Roblox game feel interactive: a playable prototype, a reusable game feel kit, and every bug that only showed up in a running game. |
 | 20 | [What Top Games Sell](pages/20-what-top-games-sell.html) | Real game pass prices from 428 live Roblox games: what the top earners sell, how much they charge, and a starting shop for a small tycoon. |
 | 21 | [Making It Feel Alive](pages/21-making-it-feel-alive.html) | How still screens in a Roblox game became living moments: reveals, midnight, fight endings, quiet music, and the bugs only real play exposed. |
+| 22 | [Getting Ready to Launch](pages/22-getting-ready-to-launch.html) | The last steps before a Roblox launch: trailer, covers, shop icons, tracking, an eight-player test with one person, and which publishing steps only the owner can do. |
 
 ---
 

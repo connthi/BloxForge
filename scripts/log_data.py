@@ -29,9 +29,9 @@ START_DATE = datetime.date(2026, 8, 9)
 # the last thing that should ever be out of date.
 STATUS = [
     ("Games shipped", "0", "pending",
-     "Nothing published yet. Phase 0 is stack verification."),
+     "The first game is a private test, and its launch list is down to what only a person can do."),
     ("Revenue", "$0", "pending",
-     "No place, no passes, no Creator Store listing."),
+     "The first game has 4 passes and 19 products set up. No player can buy them yet."),
     ("Studio MCP bridge", "Working", "ok",
      "Connected 18 Dec 2026. An agent opened the starter game and played it through to a rebirth."),
     ("Products for sale", "0", "pending",
@@ -40,6 +40,22 @@ STATUS = [
 
 # Newest first.
 LOG = [
+    dict(
+        id="2026-12-19-launch-prep",
+        date="19 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game"],
+        title="From finished to ready",
+        body=[
+            "<strong>Saviors vs Nightmares</strong> got its trailer, five covers, 23 shop icons, a daily "
+            "reward and tracking. Eight simulated players filled a server without slowing it down.",
+            "A careful pass also found seven problems in a game that looked finished, "
+            "including a paid chat tag that never showed up. What is left needs a person: an age check, "
+            "a real phone and real testers.",
+        ],
+        proof=[("pages/22-getting-ready-to-launch.html", "Read it &rarr;"),
+               ("missing", "private test, no players")],
+    ),
     dict(
         id="2026-12-19-feel-alive",
         date="19 Dec 2026",
