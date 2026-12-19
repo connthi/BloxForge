@@ -41,6 +41,22 @@ STATUS = [
 # Newest first.
 LOG = [
     dict(
+        id="2026-12-19-feel-alive",
+        date="19 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game"],
+        title="Still screens out, living moments in",
+        body=[
+            "<strong>Saviors vs Nightmares</strong>, a monster tycoon, went from working to alive. "
+            "Monsters burst out of their cards, lightning strikes your manor on a rebirth, and "
+            "midnight builds up for ten seconds before the clock strikes.",
+            "The new chapter covers the recipe, the sound levels and the seven bugs that only "
+            "showed up on film. The game is a private test, so no player has judged it yet.",
+        ],
+        proof=[("pages/21-making-it-feel-alive.html", "Watch it &rarr;"),
+               ("missing", "private test, no players")],
+    ),
+    dict(
         id="2026-12-18-build-lab",
         date="18 Dec 2026",
         status="ok",

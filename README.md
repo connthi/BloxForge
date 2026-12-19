@@ -34,6 +34,7 @@ other developers.
 | 18 | [Getting Players](pages/18-getting-players.html) | How Roblox decides which games to recommend, what ads cost, how to use short video, and a launch plan for a solo developer on a small budget. |
 | 19 | [The Build Lab](pages/19-build-lab.html) | How to make a Roblox game feel interactive: a playable prototype, a reusable game feel kit, and every bug that only showed up in a running game. |
 | 20 | [What Top Games Sell](pages/20-what-top-games-sell.html) | Real game pass prices from 428 live Roblox games: what the top earners sell, how much they charge, and a starting shop for a small tycoon. |
+| 21 | [Making It Feel Alive](pages/21-making-it-feel-alive.html) | How still screens in a Roblox game became living moments: reveals, midnight, fight endings, quiet music, and the bugs only real play exposed. |
 
 ---
 

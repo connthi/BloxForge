@@ -54,6 +54,10 @@ PAGES: list[dict] = [
          kicker="Chapter 20", title="What Top Games Sell",
          desc="Real game pass prices from 428 live Roblox games: what the top earners sell, how much they charge, and a starting shop for a small tycoon."),
 
+    dict(path="pages/21-making-it-feel-alive.html", group="Start", label="21 &#183; Making it feel alive",
+         kicker="Chapter 21", title="Making It Feel Alive",
+         desc="How still screens in a Roblox game became living moments: reveals, midnight, fight endings, quiet music, and the bugs only real play exposed."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),
