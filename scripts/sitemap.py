@@ -62,6 +62,10 @@ PAGES: list[dict] = [
          kicker="Chapter 22", title="Getting Ready to Launch",
          desc="The last steps before a Roblox launch: trailer, covers, shop icons, tracking, an eight-player test with one person, and which publishing steps only the owner can do."),
 
+    dict(path="pages/23-clips-codes-and-community.html", group="Start", label="23 &#183; Clips, codes and community",
+         kicker="Chapter 23", title="Clips, Codes and Community",
+         desc="What to prepare before anyone can play your Roblox game: short videos, codes, friend rewards, a banner, a community and a first group of testers."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),

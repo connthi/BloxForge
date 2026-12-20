@@ -41,6 +41,21 @@ STATUS = [
 # Newest first.
 LOG = [
     dict(
+        id="2026-12-19-clips-codes",
+        date="19 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game"],
+        title="Thirteen videos before the first player",
+        body=[
+            "<strong>Saviors vs Nightmares</strong> now has 13 short videos, codes, a reward for inviting "
+            "friends, a channel banner and a plan for what to post and when.",
+            "Testing found one more hidden problem: the thank-you for joining a friend appeared during the "
+            "victory scene, when nobody could see it.",
+        ],
+        proof=[("pages/23-clips-codes-and-community.html", "Read it &rarr;"),
+               ("missing", "nothing posted yet")],
+    ),
+    dict(
         id="2026-12-19-launch-prep",
         date="19 Dec 2026",
         status="ok",
