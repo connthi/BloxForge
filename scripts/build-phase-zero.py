@@ -261,6 +261,7 @@ def main() -> None:
     <a href="21-making-it-feel-alive.html"><span class="dot"></span>21 &#183; Making it feel alive</a>
     <a href="22-getting-ready-to-launch.html"><span class="dot"></span>22 &#183; Getting ready to launch</a>
     <a href="23-clips-codes-and-community.html"><span class="dot"></span>23 &#183; Clips, codes and community</a>
+    <a href="24-a-voice-for-the-videos.html"><span class="dot"></span>24 &#183; A voice for the videos</a>
 
     <div class="grp">Get started</div>
     <a href="01-strategy.html"><span class="dot"></span>01 &#183; Strategy</a>

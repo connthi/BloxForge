@@ -66,6 +66,10 @@ PAGES: list[dict] = [
          kicker="Chapter 23", title="Clips, Codes and Community",
          desc="What to prepare before anyone can play your Roblox game: short videos, codes, friend rewards, a banner, a community and a first group of testers."),
 
+    dict(path="pages/24-a-voice-for-the-videos.html", group="Start", label="24 &#183; A voice for the videos",
+         kicker="Chapter 24", title="A Voice for the Videos",
+         desc="Two testers, wheels copied from the videos players already know, and a storyteller narrator made with a free voice model on a Mac. What worked, what went muddy, and how it was fixed."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),

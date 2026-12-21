@@ -41,6 +41,22 @@ STATUS = [
 # Newest first.
 LOG = [
     dict(
+        id="2026-12-20-voice",
+        date="20 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game"],
+        title="The videos got a narrator",
+        body=[
+            "Two friends tested <strong>Saviors vs Nightmares</strong>. The first one's list is fixed. The second "
+            "said it feels like a one day game, so the roster is planned to grow from 24 monsters to 64.",
+            "The short videos now have a horror-storyteller voice made with a free model on the Mac, and the "
+            "midnight wheels now look like the videos the game is based on. It took a fix for a voice that "
+            "slowly went muffled.",
+        ],
+        proof=[("pages/24-a-voice-for-the-videos.html", "Read it &rarr;"),
+               ("missing", "nothing posted yet")],
+    ),
+    dict(
         id="2026-12-19-clips-codes",
         date="19 Dec 2026",
         status="ok",
