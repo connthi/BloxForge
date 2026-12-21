@@ -41,6 +41,22 @@ STATUS = [
 # Newest first.
 LOG = [
     dict(
+        id="2026-12-21-forty-monsters",
+        date="21 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game"],
+        title="Forty new monsters, drawn overnight",
+        body=[
+            "The <strong>Saviors vs Nightmares</strong> roster now has all 40 new monsters drawn, in eight drops of five, "
+            "each with a little story scene that shows on its pedestal and card but stays out of fights.",
+            "The owner caught the quality slipping after two drops, so detail now climbs with rarity and every drop is "
+            "checked against the original cast. The Mac locked overnight, so the cards were drawn in Blender from data "
+            "the game saved. None of it is in the live game yet.",
+        ],
+        proof=[("pages/25-forty-new-monsters.html", "Read it &rarr;"),
+               ("missing", "not in the live game yet")],
+    ),
+    dict(
         id="2026-12-20-voice",
         date="20 Dec 2026",
         status="ok",

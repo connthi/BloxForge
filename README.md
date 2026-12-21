@@ -38,6 +38,7 @@ other developers.
 | 22 | [Getting Ready to Launch](pages/22-getting-ready-to-launch.html) | The last steps before a Roblox launch: trailer, covers, shop icons, tracking, an eight-player test with one person, and which publishing steps only the owner can do. |
 | 23 | [Clips, Codes and Community](pages/23-clips-codes-and-community.html) | What to prepare before anyone can play your Roblox game: short videos, codes, friend rewards, a banner, a community and a first group of testers. |
 | 24 | [A Voice for the Videos](pages/24-a-voice-for-the-videos.html) | Two testers, wheels copied from the videos players already know, and a storyteller narrator made with a free voice model on a Mac. |
+| 25 | [Forty New Monsters](pages/25-forty-new-monsters.html) | 40 new monsters drawn by an agent in eight drops overnight: a detail budget by rarity, story props kept out of fights, and cards drawn with the screen locked. |
 
 ---
 

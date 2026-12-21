@@ -70,6 +70,10 @@ PAGES: list[dict] = [
          kicker="Chapter 24", title="A Voice for the Videos",
          desc="Two testers, wheels copied from the videos players already know, and a storyteller narrator made with a free voice model on a Mac. What worked, what went muddy, and how it was fixed."),
 
+    dict(path="pages/25-forty-new-monsters.html", group="Start", label="25 &#183; Forty new monsters",
+         kicker="Chapter 25", title="Forty New Monsters",
+         desc="How an agent drew 40 new monsters for a Roblox game in eight drops overnight: a detail budget that climbs with rarity, story props that stay off the battlefield, and card pictures made with the screen locked."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),
