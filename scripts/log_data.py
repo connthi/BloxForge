@@ -41,6 +41,21 @@ STATUS = [
 # Newest first.
 LOG = [
     dict(
+        id="2026-12-22-christmas",
+        date="22 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game"],
+        title="A Christmas update, built overnight",
+        body=[
+            "<strong>Saviors vs Nightmares</strong> now has ten winter monsters you unlock with challenges, like rolling 50 "
+            "times or surviving 10 nights. Four come out for Christmas, and fans vote on the order of the rest.",
+            "The boxing glove has company: a sword, frying pan, baseball bat, paintball gun and bow, each with one twist and a "
+            "Robux version that keeps your levels. Three narrated videos are ready to post. None of it is live yet.",
+        ],
+        proof=[("pages/26-a-christmas-update.html", "Read it &rarr;"),
+               ("missing", "not in the live game yet")],
+    ),
+    dict(
         id="2026-12-21-forty-monsters",
         date="21 Dec 2026",
         status="ok",

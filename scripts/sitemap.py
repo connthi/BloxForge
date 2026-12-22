@@ -74,6 +74,10 @@ PAGES: list[dict] = [
          kicker="Chapter 25", title="Forty New Monsters",
          desc="How an agent drew 40 new monsters for a Roblox game in eight drops overnight: a detail budget that climbs with rarity, story props that stay off the battlefield, and card pictures made with the screen locked."),
 
+    dict(path="pages/26-a-christmas-update.html", group="Start", label="26 &#183; A Christmas update",
+         kicker="Chapter 26", title="A Christmas Update",
+         desc="A Christmas update built overnight: winter monsters you unlock with challenges, a fan vote run through narrated videos, and five weapons with one twist each and a Robux version that is mostly about looks."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),

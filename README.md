@@ -39,6 +39,7 @@ other developers.
 | 23 | [Clips, Codes and Community](pages/23-clips-codes-and-community.html) | What to prepare before anyone can play your Roblox game: short videos, codes, friend rewards, a banner, a community and a first group of testers. |
 | 24 | [A Voice for the Videos](pages/24-a-voice-for-the-videos.html) | Two testers, wheels copied from the videos players already know, and a storyteller narrator made with a free voice model on a Mac. |
 | 25 | [Forty New Monsters](pages/25-forty-new-monsters.html) | 40 new monsters drawn by an agent in eight drops overnight: a detail budget by rarity, story props kept out of fights, and cards drawn with the screen locked. |
+| 26 | [A Christmas Update](pages/26-a-christmas-update.html) | Winter monsters unlocked by challenges, a fan vote run through narrated videos, and five weapons with one twist each. |
 
 ---
 
