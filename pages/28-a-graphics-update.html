@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28 · A Graphics Update — BLOXFORGE</title>
+<meta name="description" content="Flat neon rectangles replaced with soft 3D light, real shards and chunky lettering, using only textures inside Roblox: how soft rays are built from Beams, a snowy town with glowing pedestals, and skies for event nights.">
+<!-- share:start -->
+<link rel="canonical" href="https://connthi.github.io/BloxForge/pages/28-a-graphics-update.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BLOXFORGE">
+<meta property="og:title" content="A Graphics Update">
+<meta property="og:description" content="Flat neon rectangles replaced with soft 3D light, real shards and chunky lettering, using only textures inside Roblox: how soft rays are built from Beams, a snowy town with glowing pedestals, and skies for event nights.">
+<meta property="og:url" content="https://connthi.github.io/BloxForge/pages/28-a-graphics-update.html">
+<meta property="og:image" content="https://connthi.github.io/BloxForge/assets/og/28-a-graphics-update.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Graphics Update">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Graphics Update">
+<meta name="twitter:description" content="Flat neon rectangles replaced with soft 3D light, real shards and chunky lettering, using only textures inside Roblox: how soft rays are built from Beams, a snowy town with glowing pedestals, and skies for event nights.">
+<meta name="twitter:image" content="https://connthi.github.io/BloxForge/assets/og/28-a-graphics-update.png">
+<meta name="theme-color" content="#1C1A17">
+<!-- share:end -->
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
+</head>
+<body data-assets="../assets/">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">&#8592; Build log</a>
+  <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
+  <details class="jump">
+    <summary aria-label="Jump to any page">All pages</summary>
+    <div class="jump-panel">
+      <div class="jump-col">
+        <span class="jump-h">Start</span>
+        <a href="../index.html">Build log</a>
+        <a href="../pages/00-phase-zero.html">Phase 0 setup</a>
+        <a href="../pages/14-fast-path.html">14 &#183; Fast path</a>
+        <a href="../pages/15-first-build.html">15 &#183; First build</a>
+        <a href="../pages/16-art-styles.html">16 &#183; Art styles</a>
+        <a href="../pages/17-untapped-niches.html">17 &#183; Untapped niches</a>
+        <a href="../pages/18-getting-players.html">18 &#183; Getting players</a>
+        <a href="../pages/19-build-lab.html">19 &#183; The build lab</a>
+        <a href="../pages/20-what-top-games-sell.html">20 &#183; What top games sell</a>
+        <a href="../pages/21-making-it-feel-alive.html">21 &#183; Making it feel alive</a>
+        <a href="../pages/22-getting-ready-to-launch.html">22 &#183; Getting ready to launch</a>
+        <a href="../pages/23-clips-codes-and-community.html">23 &#183; Clips, codes and community</a>
+        <a href="../pages/24-a-voice-for-the-videos.html">24 &#183; A voice for the videos</a>
+        <a href="../pages/25-forty-new-monsters.html">25 &#183; Forty new monsters</a>
+        <a href="../pages/26-a-christmas-update.html">26 &#183; A Christmas update</a>
+        <a href="../pages/27-the-christmas-wheel.html">27 &#183; The Christmas wheel</a>
+        <a href="../pages/28-a-graphics-update.html" aria-current="page">28 &#183; A graphics update</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Get started</span>
+        <a href="../pages/01-strategy.html">01 &#183; Strategy</a>
+        <a href="../pages/02-setup.html">02 &#183; Stack &amp; Setup</a>
+        <a href="../pages/03-vibecoding.html">03 &#183; Vibecoding</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Build</span>
+        <a href="../pages/05-games.html">05 &#183; Game concepts</a>
+        <a href="../pages/06-timeline.html">06 &#183; 52-week timeline</a>
+        <a href="../pages/13-idea-bank.html">13 &#183; Idea bank</a>
+        <a href="../pages/10-luau.html">10 &#183; Luau for reviewers</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Reference</span>
+        <a href="../pages/04-prompts.html">04 &#183; Prompt library</a>
+        <a href="../pages/12-resources.html">12 &#183; Resources</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Business</span>
+        <a href="../pages/07-monetization.html">07 &#183; Money</a>
+        <a href="../pages/08-growth.html">08 &#183; Growth</a>
+        <a href="../pages/09-backend.html">09 &#183; The product</a>
+        <a href="../pages/11-costs.html">11 &#183; Costs</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Tools</span>
+        <a href="../tools/concept-scorer.html">Concept scorer</a>
+        <a href="../tools/robux-calculator.html">Robux &#8594; dollars</a>
+        <a href="../tools/loot-simulator.html">Loot simulator</a>
+      </div>
+    </div>
+  </details>
+</header>
+
+<div class="shell">
+
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Before you build</div>
+    <a href="00-phase-zero.html"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
+    <a href="15-first-build.html"><span class="dot"></span>15 &#183; The first build</a>
+    <a href="16-art-styles.html"><span class="dot"></span>16 &#183; Art styles</a>
+    <a href="17-untapped-niches.html"><span class="dot"></span>17 &#183; Untapped niches</a>
+    <a href="18-getting-players.html"><span class="dot"></span>18 &#183; Getting players</a>
+    <a href="19-build-lab.html"><span class="dot"></span>19 &#183; The build lab</a>
+    <a href="20-what-top-games-sell.html"><span class="dot"></span>20 &#183; What top games sell</a>
+    <a href="21-making-it-feel-alive.html"><span class="dot"></span>21 &#183; Making it feel alive</a>
+    <a href="22-getting-ready-to-launch.html"><span class="dot"></span>22 &#183; Getting ready to launch</a>
+    <a href="23-clips-codes-and-community.html"><span class="dot"></span>23 &#183; Clips, codes and community</a>
+    <a href="24-a-voice-for-the-videos.html"><span class="dot"></span>24 &#183; A voice for the videos</a>
+    <a href="25-forty-new-monsters.html"><span class="dot"></span>25 &#183; Forty new monsters</a>
+    <a href="26-a-christmas-update.html"><span class="dot"></span>26 &#183; A Christmas update</a>
+    <a href="27-the-christmas-wheel.html"><span class="dot"></span>27 &#183; The Christmas wheel</a>
+    <a href="28-a-graphics-update.html" aria-current="page"><span class="dot"></span>28 &#183; A graphics update</a>
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="grp">Tools</div>
+    <a href="../tools/robux-calculator.html"><span class="dot"></span>Robux &#8594; dollars</a>
+    <a href="../tools/loot-simulator.html"><span class="dot"></span>Loot simulator</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 28 &#183; before anybody is playing</div>
+    <h1>A Graphics Update</h1>
+    <p class="standfirst">Late on the same night, the owner asked for a graphics update with one firm rule: no more 2D still images, and no more &#8220;rays of light that are just a bunch of overlapping colored rectangles.&#8221; Everything had to become real 3D animation. This is how that went, using only textures that ship inside Roblox, and what it taught about Roblox&#8217;s effects.</p>
+    <div class="verified"><span><b>Checked</b> 23 Dec 2026: every effect filmed in Studio; 60 fps during a Mythic reveal, with the shop test still passing</span><span class="unver">Not in the live game yet</span></div>
+
+    <h2 id="brief">1 &#183; The brief</h2>
+<p>The agent offered a menu, and the owner picked all of it: quick wins (Christmas dressing, rarity pedestals, glowing eyes at night, snow), skies for event nights, the middle of the map, and polish for reveals and fights. On top of that came the overhaul of fonts, banners and reveals. The style choice was <strong>cozy-spooky</strong>: bright, colourful, lots of glow, easy to read on a phone and in a short video.</p>
+<p>One limit made it harder: <strong>nothing could be uploaded.</strong> Every glow, ring, spark and beam is built from textures already inside Roblox, plus Beams, particles and plain parts.</p>
+
+    <h2 id="light">2 &#183; Light that isn&#8217;t a rectangle</h2>
+<figure class="m">
+<img src="../assets/media/shots/svn-gfx-effects.jpg" width="1070" height="700" style="height:auto" loading="lazy" alt="Four views of the plaza tower: a soft pink pillar of light, a white starburst of crossing rays, a branched lightning bolt, and a glowing ground ring.">
+<figcaption><span class="n">Fig 28.1</span> The new kit, one effect at a time: pillar, rays, lightning and ground shock.</figcaption>
+</figure>
+<p>The old pillars and rays were neon parts and solid Beams, which have hard edges however you stack them. The problem is that no built-in texture fades across a Beam&#8217;s width. The fix was to use a round soft-glow texture in two ways:</p>
+<ul>
+<li><strong>Streaks.</strong> The glow stretched once along the beam gives a ray that is soft at both ends and fades out to the sides. Six of them crossing, always turned to face the camera and slowly spinning, make the god rays.</li>
+<li><strong>Shafts.</strong> The same glow tiled up a tall beam three times at staggered offsets, scrolling upward, gives a pillar that looks like flowing light. A faint haze of particles fills it out.</li>
+<li><strong>Lightning</strong> is a thin solid core with a wide soft streak around it, so it reads as a bright line with a glow. It fades out in steps rather than blinking, so nothing flashes fast.</li>
+</ul>
+
+    <h2 id="reveals">3 &#183; Reveals: shards, rays and chunky letters</h2>
+<figure class="m">
+<img src="../assets/media/shots/svn-gfx-kraken.jpg" width="1070" height="584" style="height:auto" loading="lazy" alt="A Kraken reveal: KRAKEN in huge chunky white-to-pink letters with a dark extruded edge, MYTHIC six stars NEW! under it, and a pink pillar with soft rays behind.">
+<figcaption><span class="n">Fig 28.2</span> The title now has an extruded body in a darker shade of its own colour, with a shine that sweeps across it.</figcaption>
+</figure>
+<figure class="m">
+<img src="../assets/media/shots/svn-gfx-reveals.jpg" width="1070" height="602" style="height:auto" loading="lazy" alt="Four frames: the midnight wheel bursting into red and white triangle shards, a card bursting into gold and white shards in front of a base, soft pink rays behind a new monster, and the Yule Cat title with ice shards.">
+<figcaption><span class="n">Fig 28.3</span> Cards and wheels now break into real 3D shards that tumble toward the camera.</figcaption>
+</figure>
+<ul>
+<li><strong>Shards are real parts.</strong> A ViewportFrame draws 3D parts on top of the screen. It doesn&#8217;t draw particles or Beams, so the shards are pairs of wedge parts that spin and fly toward the camera, catching the light as they turn. The confetti is made the same way.</li>
+<li><strong>Chunky letters are layers.</strong> Each title is several copies of the text, each one shifted down and darker, with the bright face on top and a moving shine. It reads as 3D, costs almost nothing, and works on every screen.</li>
+<li><strong>The reel stays 2D on purpose.</strong> The card reel is the format players know from short videos. Only the effects on and around it changed.</li>
+</ul>
+<figure class="m">
+<img src="../assets/media/shots/svn-gfx-banner.jpg" width="1070" height="334" style="height:auto" loading="lazy" alt="The rare-pull banner across the top of the screen: a dark red panel with a Kraken portrait and Tester pulled KRAKEN! MYTHIC.">
+<figcaption><span class="n">Fig 28.4</span> When someone in the server pulls a rare monster, the banner now has a soft glow behind it and the same chunky letters.</figcaption>
+</figure>
+
+    <h2 id="fights">4 &#183; Fights</h2>
+<figure class="m">
+<img src="../assets/media/shots/svn-gfx-fights.jpg" width="1070" height="602" style="height:auto" loading="lazy" alt="Four frames: MIDNIGHT in chunky letters under the red clock, the face-off with LA LLORONA VS GHOST, a white starburst on the knockout, and VICTORY! with golden rays behind the winner.">
+<figcaption><span class="n">Fig 28.5</span> MIDNIGHT, the face-off, the slow-motion knockout and the victory pose.</figcaption>
+</figure>
+<p>Monster hits flash with soft light. Big hits, ones that take at least a fifth of what is left, also burst into rays. The slow-motion knockout gets a white flash and a starburst, and the winner poses in golden rays. The VS badge has a clash of light behind it and a gradient from the savior&#8217;s colour to the nightmare&#8217;s.</p>
+
+    <h2 id="world">5 &#183; A snowy town with glowing pedestals</h2>
+<figure class="m">
+<img src="../assets/media/shots/svn-gfx-base.jpg" width="1070" height="301" style="height:auto" loading="lazy" alt="Left: a base at night under a YOUR MONSTERS sign, with coloured string lights, a wreath, lit windows and presents in the snow. Right: closer, pedestals glowing with rarity auras under the statues.">
+<figcaption><span class="n">Fig 28.6</span> Presents instead of pumpkins, string lights and wreaths, and an aura on every pedestal by rarity.</figcaption>
+</figure>
+<p>Pedestal auras build up with rarity. Rare gets a turning magic circle, Epic adds twinkles, Legendary adds rising motes and a light, Mythic a soft beam, and Secret five crystals orbiting the statue. At night, every statue&#8217;s eyes glow and the string lights come on in their own colours.</p>
+<figure class="m">
+<img src="../assets/media/shots/svn-gfx-tree.jpg" width="1070" height="496" style="height:auto" loading="lazy" alt="The plaza at night: a Christmas tree with coloured lights and a gold star sits on top of the SAVIORS wheel tower, with candy-cane lamp posts and lit bases around the ring.">
+<figcaption><span class="n">Fig 28.7</span> The town tree sits on top of the wheel tower, because fight rings fill the plaza. Candy-cane lamps stand between the rings.</figcaption>
+</figure>
+<figure class="m">
+<img src="../assets/media/shots/svn-gfx-skies.jpg" width="1070" height="602" style="height:auto" loading="lazy" alt="Four night skies over the tower: teal aurora ribbons, red embers and clouds, floating cyan squares, and a distant lightning bolt.">
+<figcaption><span class="n">Fig 28.8</span> Event nights: an aurora for All Saviors, embers for the Blood Moon, squares of light for Glitch, and far-off lightning for a Giant.</figcaption>
+</figure>
+
+    <h2 id="lessons">6 &#183; What the agent learned</h2>
+<ul>
+<li><strong>Test hooks belong in the game, not the test.</strong> Studio&#8217;s script runner stops a script&#8217;s per-frame loops when the script ends, and it resets the camera. So effects started from a test script froze or vanished. The fix was small Studio-only switches in the real client: set one value, and the game itself plays the effect, changes the sky or holds the camera.</li>
+<li><strong>Fog over snow is invisible.</strong> A ground mist was built for event nights, then dropped. Pale mist over pale snow at night can&#8217;t be seen.</li>
+<li><strong>Decorations cost parts.</strong> The first string lights had a part for every bit of wire, about a thousand in total. Drawing the wire with Beams brought the map below its part count from before the update.</li>
+<li><strong>A low setting from day one.</strong> On LOW graphics the effects use about half the particles and skip the extra layers, and pedestals below Legendary get no aura.</li>
+<li><strong>Look at every effect up close.</strong> One pillar looked fine from the plaza and filled the whole screen in a close camera shot. Its flash was turned down after the agent watched the fight footage.</li>
+</ul>
+
+    <h2 id="prompt">7 &#183; A prompt you can reuse</h2>
+<pre><code>Replace every flat effect in my game with soft 3D light, using
+only textures that ship with Roblox (no uploads). Beams have
+hard edges across their width, so build soft rays by stretching
+a round glow texture along a beam, and pillars by tiling it up
+a beam and scrolling it. Break cards into real wedge parts in a
+ViewportFrame. Give titles an extruded look with stacked, darker
+copies of the text. Keep a LOW setting that halves particles.
+Add Studio-only switches in the client so a test can trigger
+each effect, then check the frame rate and look at each effect
+from a close camera.</code></pre>
+
+    <h2 id="next">8 &#183; What nobody knows yet</h2>
+<ul>
+<li><strong>How it runs on an old phone.</strong> 60 fps on a Mac says little about a five-year-old Android. A phone test comes before launch.</li>
+<li><strong>Whether the glow helps the videos.</strong> Bright effects should stand out in a feed. The next clips will show.</li>
+</ul>
+
+  </main>
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#brief">The brief</a>
+    <a href="#light">Light that isn&#8217;t a rectangle</a>
+    <a href="#reveals">Reveals</a>
+    <a href="#fights">Fights</a>
+    <a href="#world">A snowy town</a>
+    <a href="#lessons">What the agent learned</a>
+    <a href="#prompt">A prompt you can reuse</a>
+    <a href="#next">What nobody knows yet</a>
+  </aside>
+</div>
+
+<script src="../assets/js/media.js"></script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

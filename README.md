@@ -40,6 +40,8 @@ other developers.
 | 24 | [A Voice for the Videos](pages/24-a-voice-for-the-videos.html) | Two testers, wheels copied from the videos players already know, and a storyteller narrator made with a free voice model on a Mac. |
 | 25 | [Forty New Monsters](pages/25-forty-new-monsters.html) | 40 new monsters drawn by an agent in eight drops overnight: a detail budget by rarity, story props kept out of fights, and cards drawn with the screen locked. |
 | 26 | [A Christmas Update](pages/26-a-christmas-update.html) | Winter monsters unlocked by challenges, a fan vote run through narrated videos, and five weapons with one twist each. |
+| 27 | [The Christmas Wheel](pages/27-the-christmas-wheel.html) | Challenges now give spins on a Christmas wheel; quests and money while away held for January; a simulation of the slow middle. |
+| 28 | [A Graphics Update](pages/28-a-graphics-update.html) | Flat rectangles replaced with soft 3D light, real shards and chunky letters, built only from textures inside Roblox. |
 
 ---
 

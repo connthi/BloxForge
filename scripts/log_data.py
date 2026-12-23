@@ -31,7 +31,7 @@ STATUS = [
     ("Games shipped", "0", "pending",
      "The first game is a private test, and its launch list is down to what only a person can do."),
     ("Revenue", "$0", "pending",
-     "The first game has 4 passes and 19 products set up. No player can buy them yet."),
+     "The first game has 4 passes and 19 products set up, plus Christmas spins and Robux weapons designed but not created yet. No player can buy any of them yet."),
     ("Studio MCP bridge", "Working", "ok",
      "Connected 18 Dec 2026. An agent opened the starter game and played it through to a rebirth."),
     ("Products for sale", "0", "pending",
@@ -40,6 +40,36 @@ STATUS = [
 
 # Newest first.
 LOG = [
+    dict(
+        id="2026-12-23-graphics",
+        date="23 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game"],
+        title="A graphics update: real light instead of rectangles",
+        body=[
+            "Every flat effect in <strong>Saviors vs Nightmares</strong> is now soft 3D light: pillars and god rays built from "
+            "Roblox&#8217;s own glow texture, cards that break into real shards, and titles with chunky extruded letters.",
+            "The town went Christmas: snow, presents, string lights, a tree on the wheel tower, pedestals that glow by rarity, "
+            "and a different sky for each event night. Nothing was uploaded, and it runs at 60 fps. Not live yet.",
+        ],
+        proof=[("pages/28-a-graphics-update.html", "Read it &rarr;"),
+               ("missing", "not in the live game yet")],
+    ),
+    dict(
+        id="2026-12-23-christmas-wheel",
+        date="23 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game"],
+        title="The Christmas monsters moved onto their own wheel",
+        body=[
+            "Challenges now give spins on a separate Christmas wheel instead of handing over a monster, with three small "
+            "quests a day and Santa guaranteed for finishing every milestone. All 40 new monsters join the normal wheel at once.",
+            "Daily quests, a monster book and money while you&#8217;re away are built and held for January. A simulation of 200 "
+            "players found the slow stretch after the first hour.",
+        ],
+        proof=[("pages/27-the-christmas-wheel.html", "Read it &rarr;"),
+               ("missing", "not in the live game yet")],
+    ),
     dict(
         id="2026-12-22-christmas",
         date="22 Dec 2026",

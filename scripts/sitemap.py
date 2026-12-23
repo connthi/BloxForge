@@ -78,6 +78,14 @@ PAGES: list[dict] = [
          kicker="Chapter 26", title="A Christmas Update",
          desc="A Christmas update built overnight: winter monsters you unlock with challenges, a fan vote run through narrated videos, and five weapons with one twist each and a Robux version that is mostly about looks."),
 
+    dict(path="pages/27-the-christmas-wheel.html", group="Start", label="27 &#183; The Christmas wheel",
+         kicker="Chapter 27", title="The Christmas Wheel",
+         desc="Christmas monsters moved from one-time challenge prizes to a Christmas wheel with spins from quests, daily quests and money while away held for January, and a simulation that found the slow middle of a tycoon."),
+
+    dict(path="pages/28-a-graphics-update.html", group="Start", label="28 &#183; A graphics update",
+         kicker="Chapter 28", title="A Graphics Update",
+         desc="Flat neon rectangles replaced with soft 3D light, real shards and chunky lettering, using only textures inside Roblox: how soft rays are built from Beams, a snowy town with glowing pedestals, and skies for event nights."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),
