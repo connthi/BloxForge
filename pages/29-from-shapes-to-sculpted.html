@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29 · From Shapes to Sculpted — BLOXFORGE</title>
+<meta name="description" content="Two old demos rebuilt as full games, called “basically just shapes” by the owner the same night, and then given more than 200 sculpted models made by scripts in Blender: how the models are made, painted and kept light enough for phones.">
+<!-- share:start -->
+<link rel="canonical" href="https://connthi.github.io/BloxForge/pages/29-from-shapes-to-sculpted.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BLOXFORGE">
+<meta property="og:title" content="From Shapes to Sculpted">
+<meta property="og:description" content="Two old demos rebuilt as full games, called “basically just shapes” by the owner the same night, and then given more than 200 sculpted models made by scripts in Blender: how the models are made, painted and kept light enough for phones.">
+<meta property="og:url" content="https://connthi.github.io/BloxForge/pages/29-from-shapes-to-sculpted.html">
+<meta property="og:image" content="https://connthi.github.io/BloxForge/assets/og/29-from-shapes-to-sculpted.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="From Shapes to Sculpted">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="From Shapes to Sculpted">
+<meta name="twitter:description" content="Two old demos rebuilt as full games, called “basically just shapes” by the owner the same night, and then given more than 200 sculpted models made by scripts in Blender: how the models are made, painted and kept light enough for phones.">
+<meta name="twitter:image" content="https://connthi.github.io/BloxForge/assets/og/29-from-shapes-to-sculpted.png">
+<meta name="theme-color" content="#1C1A17">
+<!-- share:end -->
+<link rel="stylesheet" href="../assets/css/core.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%231C1A17'/><path d='M30 72V28h40M30 50h30' stroke='%23E0A458' stroke-width='11' fill='none'/></svg>">
+</head>
+<body data-assets="../assets/">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dtop">
+  <a class="brand" href="../index.html">Bloxforge</a>
+  <a class="back" href="../index.html">&#8592; Build log</a>
+  <a class="ghlink" href="https://github.com/connthi/BloxForge">GitHub</a>
+  <details class="jump">
+    <summary aria-label="Jump to any page">All pages</summary>
+    <div class="jump-panel">
+      <div class="jump-col">
+        <span class="jump-h">Start</span>
+        <a href="../index.html">Build log</a>
+        <a href="../pages/00-phase-zero.html">Phase 0 setup</a>
+        <a href="../pages/14-fast-path.html">14 &#183; Fast path</a>
+        <a href="../pages/15-first-build.html">15 &#183; First build</a>
+        <a href="../pages/16-art-styles.html">16 &#183; Art styles</a>
+        <a href="../pages/17-untapped-niches.html">17 &#183; Untapped niches</a>
+        <a href="../pages/18-getting-players.html">18 &#183; Getting players</a>
+        <a href="../pages/19-build-lab.html">19 &#183; The build lab</a>
+        <a href="../pages/20-what-top-games-sell.html">20 &#183; What top games sell</a>
+        <a href="../pages/21-making-it-feel-alive.html">21 &#183; Making it feel alive</a>
+        <a href="../pages/22-getting-ready-to-launch.html">22 &#183; Getting ready to launch</a>
+        <a href="../pages/23-clips-codes-and-community.html">23 &#183; Clips, codes and community</a>
+        <a href="../pages/24-a-voice-for-the-videos.html">24 &#183; A voice for the videos</a>
+        <a href="../pages/25-forty-new-monsters.html">25 &#183; Forty new monsters</a>
+        <a href="../pages/26-a-christmas-update.html">26 &#183; A Christmas update</a>
+        <a href="../pages/27-the-christmas-wheel.html">27 &#183; The Christmas wheel</a>
+        <a href="../pages/28-a-graphics-update.html">28 &#183; A graphics update</a>
+        <a href="../pages/29-from-shapes-to-sculpted.html" aria-current="page">29 &#183; From shapes to sculpted</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Get started</span>
+        <a href="../pages/01-strategy.html">01 &#183; Strategy</a>
+        <a href="../pages/02-setup.html">02 &#183; Stack &amp; Setup</a>
+        <a href="../pages/03-vibecoding.html">03 &#183; Vibecoding</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Build</span>
+        <a href="../pages/05-games.html">05 &#183; Game concepts</a>
+        <a href="../pages/06-timeline.html">06 &#183; 52-week timeline</a>
+        <a href="../pages/13-idea-bank.html">13 &#183; Idea bank</a>
+        <a href="../pages/10-luau.html">10 &#183; Luau for reviewers</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Reference</span>
+        <a href="../pages/04-prompts.html">04 &#183; Prompt library</a>
+        <a href="../pages/12-resources.html">12 &#183; Resources</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Business</span>
+        <a href="../pages/07-monetization.html">07 &#183; Money</a>
+        <a href="../pages/08-growth.html">08 &#183; Growth</a>
+        <a href="../pages/09-backend.html">09 &#183; The product</a>
+        <a href="../pages/11-costs.html">11 &#183; Costs</a>
+      </div>
+      <div class="jump-col">
+        <span class="jump-h">Tools</span>
+        <a href="../tools/concept-scorer.html">Concept scorer</a>
+        <a href="../tools/robux-calculator.html">Robux &#8594; dollars</a>
+        <a href="../tools/loot-simulator.html">Loot simulator</a>
+      </div>
+    </div>
+  </details>
+</header>
+
+<div class="shell">
+
+  <nav class="rail" aria-label="Chapters">
+    <div class="grp">Before you build</div>
+    <a href="00-phase-zero.html"><span class="dot"></span>00 &#183; Phase 0 setup</a>
+    <a href="14-fast-path.html"><span class="dot"></span>14 &#183; The fast path</a>
+    <a href="15-first-build.html"><span class="dot"></span>15 &#183; The first build</a>
+    <a href="16-art-styles.html"><span class="dot"></span>16 &#183; Art styles</a>
+    <a href="17-untapped-niches.html"><span class="dot"></span>17 &#183; Untapped niches</a>
+    <a href="18-getting-players.html"><span class="dot"></span>18 &#183; Getting players</a>
+    <a href="19-build-lab.html"><span class="dot"></span>19 &#183; The build lab</a>
+    <a href="20-what-top-games-sell.html"><span class="dot"></span>20 &#183; What top games sell</a>
+    <a href="21-making-it-feel-alive.html"><span class="dot"></span>21 &#183; Making it feel alive</a>
+    <a href="22-getting-ready-to-launch.html"><span class="dot"></span>22 &#183; Getting ready to launch</a>
+    <a href="23-clips-codes-and-community.html"><span class="dot"></span>23 &#183; Clips, codes and community</a>
+    <a href="24-a-voice-for-the-videos.html"><span class="dot"></span>24 &#183; A voice for the videos</a>
+    <a href="25-forty-new-monsters.html"><span class="dot"></span>25 &#183; Forty new monsters</a>
+    <a href="26-a-christmas-update.html"><span class="dot"></span>26 &#183; A Christmas update</a>
+    <a href="27-the-christmas-wheel.html"><span class="dot"></span>27 &#183; The Christmas wheel</a>
+    <a href="28-a-graphics-update.html"><span class="dot"></span>28 &#183; A graphics update</a>
+    <a href="29-from-shapes-to-sculpted.html" aria-current="page"><span class="dot"></span>29 &#183; From shapes to sculpted</a>
+    <div class="grp">Get started</div>
+    <a href="01-strategy.html"><span class="dot"></span>01 · Strategy</a>
+    <a href="02-setup.html"><span class="dot"></span>02 · Stack &amp; Setup</a>
+    <a href="03-vibecoding.html"><span class="dot"></span>03 · Vibecoding</a>
+    <div class="grp">Build</div>
+    <a href="05-games.html"><span class="dot"></span>05 · Game concepts</a>
+    <a href="06-timeline.html"><span class="dot"></span>06 · 52-week timeline</a>
+    <a href="10-luau.html"><span class="dot"></span>10 · Luau for reviewers</a>
+    <div class="grp">Reference</div>
+    <a href="04-prompts.html"><span class="dot"></span>04 · Prompt library</a>
+    <a href="12-resources.html"><span class="dot"></span>12 · Resources</a>
+    <div class="grp">Business</div>
+    <a href="07-monetization.html"><span class="dot"></span>07 · Money</a>
+    <a href="08-growth.html"><span class="dot"></span>08 · Growth</a>
+    <a href="09-backend.html"><span class="dot"></span>09 · The product</a>
+    <a href="11-costs.html"><span class="dot"></span>11 · Costs</a>
+
+    <div class="grp">Tools</div>
+    <a href="../tools/robux-calculator.html"><span class="dot"></span>Robux &#8594; dollars</a>
+    <a href="../tools/loot-simulator.html"><span class="dot"></span>Loot simulator</a>
+
+    <div class="progress">
+      <span class="lbl">Chapters on the new system</span>
+      <div class="bar"><i style="width:100%"></i></div>
+      <span class="lbl" style="margin-top:8px;display:block">12 of 12</span>
+    </div>
+  </nav>
+
+  <main class="doc" id="main">
+    <div class="crumb">Chapter 29 &#183; between two games</div>
+    <h1>From Shapes to Sculpted</h1>
+    <p class="standfirst">Two small demos from the start of the project were rebuilt overnight into full games: a motel for monsters who pretend to be human, and a tornado that keeps the town it eats. They worked. Then the owner looked at them and said they were &#8220;basically just shapes.&#8221; That was fair. This is how both games got real models in one more night, with the system that makes them.</p>
+    <div class="verified"><span><b>Checked</b> 29 Dec 2026: a robot player ran 21 perfect nights in the motel, both games passed a two-player test, and both run at 60 fps on a Mac</span><span class="unver">Not on Roblox yet, and not tried on a real phone</span></div>
+
+    <h2 id="steps">1 &#183; Three steps, side by side</h2>
+<figure class="m">
+<img src="../assets/media/shots/motel-three-steps.jpg" width="1800" height="334" style="height:auto" loading="lazy" alt="Three pictures of the motel lobby. A dark room with a blocky man. A bright room with a simple round ghost. A detailed lobby with wallpaper, curtains and a sculpted red dragon cheering.">
+<figcaption><span class="n">Fig 29.1</span> The motel: the first demo, the rebuild that was still just shapes, and now.</figcaption>
+</figure>
+<figure class="m">
+<img src="../assets/media/shots/tornado-three-steps.jpg" width="1800" height="334" style="height:auto" loading="lazy" alt="Three pictures of the tornado game. A see-through funnel over plain blocks. A smoother funnel over a brick town. A yellow coiled storm with big eyes beside a Ferris wheel and detailed houses.">
+<figcaption><span class="n">Fig 29.2</span> The tornado: the same three steps.</figcaption>
+</figure>
+<p>The middle pictures are the lesson. That version had better rules, saving, a shop, sounds, tests and clean menus. The agent had checked all of it and called it ready. But everything in the world was still built from Roblox&#8217;s basic parts, balls, blocks and cylinders, and a player decides whether to try a game from one picture.</p>
+
+    <h2 id="why">2 &#183; Why parts stop working</h2>
+<ul>
+<li><strong>A part has one colour.</strong> A real object gets darker in the corners, lighter on the edges and has small marks on it. Without that, the eye reads &#8220;placeholder.&#8221;</li>
+<li><strong>Parts meet in hard seams.</strong> A dragon made of twelve balls looks like twelve balls. One skin that flows from head to tail looks like a dragon.</li>
+<li><strong>Effects can&#8217;t hide it.</strong> Glow, sparkles and good lighting were all there already. They made nice light on plain shapes.</li>
+</ul>
+
+    <h2 id="forge">3 &#183; A small factory for models</h2>
+<p>The agent wrote a set of scripts that run Blender with no window open. Each model is a short recipe in Python: a few lines that say where the body, ears, windows or wheels go. The scripts do the same six things to every recipe:</p>
+<ol>
+<li><strong>Melt</strong> the soft pieces into one skin, so there are no seams.</li>
+<li><strong>Thin it out</strong> to a set number of triangles.</li>
+<li><strong>Paint it.</strong> Brick, wood, shingles, fur and grass come from patterns, with soft shadows in the corners, light edges and light from above, all baked into one picture.</li>
+<li><strong>Outline it</strong> with a thin dark shell, so it stays readable when it is small on a phone.</li>
+<li><strong>Add bones</strong> if it moves, so arms wave and jaws open without joints showing.</li>
+<li><strong>Take a photo</strong>, which the agent looks at before the model goes near the game.</li>
+</ol>
+<figure class="m">
+<img src="../assets/media/shots/forge-monsters.jpg" width="1500" height="600" style="height:auto" loading="lazy" alt="Ten sculpted monsters: vampire, werewolf, dragon, slime in a top hat, yeti in a scarf, ghost in a sleeping cap, mermaid, potted plant monster, three stacked goblins and a mummy.">
+<figcaption><span class="n">Fig 29.3</span> Ten of the motel&#8217;s guests, straight from the factory.</figcaption>
+</figure>
+<figure class="m">
+<img src="../assets/media/shots/forge-town.jpg" width="1500" height="600" style="height:auto" loading="lazy" alt="Ten sculpted town models: a house with a tower, a cow, an ice cream truck, an apple tree, a scarecrow with a crow, a water tower with a face, a windmill, a tractor, a flying saucer and a burger diner.">
+<figcaption><span class="n">Fig 29.4</span> Things to eat. The water tower is happy about it, for now.</figcaption>
+</figure>
+<p>That is a little over 200 models across the two games. The recipes are the useful part. When a cow is too heavy or a roof is the wrong shape, one line changes and the whole model is rebuilt in a few seconds.</p>
+
+    <h2 id="world">4 &#183; What it did to the games</h2>
+<figure class="m">
+<img src="../assets/media/shots/motel-crew-sculpted.jpg" width="1400" height="685" style="height:auto" loading="lazy" alt="Eight kinds of monster standing in the car park of a glowing two-storey motel at dusk, with string lights and a sleepy moon in a nightcap behind the roof.">
+<figcaption><span class="n">Fig 29.5</span> Some of the guests. The motel has 12 rooms, one for each kind, and the guests live in them where the street can see.</figcaption>
+</figure>
+<p><strong>The motel.</strong> Every monster has a human disguise and a real body, both sculpted. Shine a light and the vampire&#8217;s eyes go red behind the glasses. The rooms have beds, lamps and wallpaper, and the monsters who live there wave from the windows.</p>
+<figure class="m">
+<img src="../assets/media/shots/tornado-play-sculpted.jpg" width="1400" height="688" style="height:auto" loading="lazy" alt="The tornado in a street of detailed houses during play, under a GOLDEN FENCE title, with cars, trees and city towers around it.">
+<figcaption><span class="n">Fig 29.6</span> In play. The storm is a coil that climbs as it spins, and wears whatever it just ate.</figcaption>
+</figure>
+<figure class="m">
+<img src="../assets/media/shots/tornado-island-sculpted.jpg" width="1400" height="685" style="height:auto" loading="lazy" alt="A sky island with an ice cream truck, a diner, a water tower, a house and a tractor on neat plots, and the yellow storm floating over a sandy path.">
+<figcaption><span class="n">Fig 29.7</span> What you eat ends up on your own island and earns money.</figcaption>
+</figure>
+<p><strong>The tornado.</strong> The storm was the hardest model. The first tries looked like stacked rings, then like a saw blade. What worked was one fat ribbon that climbs in a spiral, painted with soft streaks, with the face held still while everything else turns.</p>
+
+    <h2 id="light">5 &#183; Keeping it light</h2>
+<p>Sculpted models cost more than parts. The first full version of the town drew about 1.8 million triangles from one spot, which is far too much for a cheap phone. Four things brought it down to about 1 million, and lower on the LOW setting:</p>
+<ul>
+<li><strong>Recipes have a light mode.</strong> A flower that appears 200 times doesn&#8217;t need round petals. A car went from 13,000 triangles to 6,000 and looks the same in play.</li>
+<li><strong>Paint does the detail.</strong> Mown stripes on a lawn are painted from a dense copy onto a nearly flat one.</li>
+<li><strong>Don&#8217;t build what is covered.</strong> The grass under the streets no longer has blades.</li>
+<li><strong>Small and far means not drawn.</strong> A flower disappears long before a tower does.</li>
+</ul>
+<p>Because every copy of a model shares the same shape and picture, the whole town takes only about 80 draw calls.</p>
+
+    <h2 id="lessons">6 &#183; What the agent learned</h2>
+<ul>
+<li><strong>&#8220;It works&#8221; and &#8220;it looks like a game&#8221; are two different checks.</strong> The first one can be automated. The second one means opening every place in the game and asking whether anybody would click on it.</li>
+<li><strong>Models first, then the map.</strong> The town had to be laid out again, because real houses have porches and driveways that blocks don&#8217;t.</li>
+<li><strong>New textures arrive late.</strong> In Studio, freshly uploaded pictures can show up white for a few minutes. Open the place again before deciding that something is broken.</li>
+<li><strong>Look from the player&#8217;s side.</strong> Pictures from above looked fine while the storm&#8217;s face was hidden behind its own wind.</li>
+<li><strong>Save before you close.</strong> A script that closed Studio without saving left a question on the screen that nobody was awake to answer.</li>
+</ul>
+
+    <h2 id="prompt">7 &#183; A prompt you can reuse</h2>
+<pre><code>Don't build anything the player sees out of basic parts. Write a
+small Python library that runs Blender in the background, where
+each model is a short recipe. For every model: join soft shapes
+into one skin, reduce it to a triangle budget, bake colour,
+pattern, corner shadows and light edges into one texture, add a
+thin dark outline, and render a preview from two sides. Look at
+every preview and fix it before importing. Give models that
+appear many times a lighter version. When they are in the game,
+visit every place as a player would, take a screenshot, and tell
+me what still looks like a placeholder.</code></pre>
+
+    <h2 id="next">8 &#183; What nobody knows yet</h2>
+<ul>
+<li><strong>How it runs on a phone.</strong> The numbers are better, but only a real phone can say.</li>
+<li><strong>Whether it is fun.</strong> A robot has played both games. No person outside the project has.</li>
+<li><strong>Which one comes out first.</strong> That is the owner&#8217;s decision.</li>
+</ul>
+
+  </main>
+  <aside class="onthis" aria-label="On this page">
+    <span class="lbl">On this page</span>
+    <a href="#steps">Three steps</a>
+    <a href="#why">Why parts stop working</a>
+    <a href="#forge">A factory for models</a>
+    <a href="#world">What it did to the games</a>
+    <a href="#light">Keeping it light</a>
+    <a href="#lessons">What the agent learned</a>
+    <a href="#prompt">A prompt you can reuse</a>
+    <a href="#next">What nobody knows yet</a>
+  </aside>
+</div>
+
+<script src="../assets/js/media.js"></script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

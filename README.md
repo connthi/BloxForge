@@ -42,6 +42,7 @@ other developers.
 | 26 | [A Christmas Update](pages/26-a-christmas-update.html) | Winter monsters unlocked by challenges, a fan vote run through narrated videos, and five weapons with one twist each. |
 | 27 | [The Christmas Wheel](pages/27-the-christmas-wheel.html) | Challenges now give spins on a Christmas wheel; quests and money while away held for January; a simulation of the slow middle. |
 | 28 | [A Graphics Update](pages/28-a-graphics-update.html) | Flat rectangles replaced with soft 3D light, real shards and chunky letters, built only from textures inside Roblox. |
+| 29 | [From Shapes to Sculpted](pages/29-from-shapes-to-sculpted.html) | Two old demos rebuilt as full games, then given more than 200 sculpted models made by scripts in Blender. |
 
 ---
 

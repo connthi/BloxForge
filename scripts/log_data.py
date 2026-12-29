@@ -41,6 +41,21 @@ STATUS = [
 # Newest first.
 LOG = [
     dict(
+        id="2026-12-29-sculpted",
+        date="29 Dec 2026",
+        status="ok",
+        tags=["Shipped", "Game"],
+        title="Two old demos became full games, then got real models",
+        body=[
+            "Two small demos from the start, a night motel and a tornado, were rebuilt as full games with saving, a shop and "
+            "something to come back for. The owner called the graphics &#8220;basically just shapes&#8221;, and that was fair.",
+            "So the agent wrote a small model factory on top of Blender and replaced everything: more than 200 sculpted, "
+            "painted models, from a dragon to a Ferris wheel. Both games run at 60 fps on a Mac. Neither is on Roblox yet.",
+        ],
+        proof=[("pages/29-from-shapes-to-sculpted.html", "Read it &rarr;"),
+               ("missing", "not on Roblox yet, and not tried on a phone")],
+    ),
+    dict(
         id="2026-12-23-graphics",
         date="23 Dec 2026",
         status="ok",

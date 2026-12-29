@@ -86,6 +86,10 @@ PAGES: list[dict] = [
          kicker="Chapter 28", title="A Graphics Update",
          desc="Flat neon rectangles replaced with soft 3D light, real shards and chunky lettering, using only textures inside Roblox: how soft rays are built from Beams, a snowy town with glowing pedestals, and skies for event nights."),
 
+    dict(path="pages/29-from-shapes-to-sculpted.html", group="Start", label="29 &#183; From shapes to sculpted",
+         kicker="Chapter 29", title="From Shapes to Sculpted",
+         desc="Two old demos rebuilt as full games, called “basically just shapes” by the owner the same night, and then given more than 200 sculpted models made by scripts in Blender: how the models are made, painted and kept light enough for phones."),
+
     dict(path="pages/01-strategy.html", group="Get started", label="01 &#183; Strategy",
          kicker="Chapter 01", title="The Strategy",
          desc="The business model, the three revenue lines, the honest maths on what this actually requires, and the decision gates that say when to stop."),
